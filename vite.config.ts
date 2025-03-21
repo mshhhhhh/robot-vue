@@ -32,9 +32,7 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
         // 将默认编辑器从 VS Code 更改为 WebStorm
         launchEditor: 'webstorm',
       }),
-      UnoCSS({
-        hmrTopLevelAwait: false,
-      }),
+      UnoCSS(),
       AutoImport({
         // 自动导入 Vue 相关函数，如：ref, reactive, toRef 等
         imports: ['vue', '@vueuse/core', 'pinia', 'vue-router', 'vue-i18n'],
