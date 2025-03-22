@@ -4,7 +4,7 @@
     <el-row :gutter="20">
 
       <!-- 用户列表 -->
-      <el-col :lg="20" :xs="24">
+      <el-col>
         <div class="search-bar">
           <el-form ref="queryFormRef" :model="queryParams" :inline="true">
             <el-form-item label="关键字" prop="keywords">
