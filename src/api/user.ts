@@ -244,6 +244,9 @@ export interface UserPageQuery extends PageQuery {
 
   /** 开始时间 */
   createTime?: [string, string];
+
+  /** 0老师/1学生 */
+  flag: number;
 }
 
 /** 用户分页对象 */

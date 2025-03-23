@@ -70,19 +70,6 @@
                 删除
               </el-button>
             </div>
-            <div>
-              <el-button
-                v-hasPerm="'sys:user:import'"
-                icon="upload"
-                @click="handleOpenImportDialog"
-              >
-                导入
-              </el-button>
-
-              <el-button v-hasPerm="'sys:user:export'" icon="download" @click="handleExport">
-                导出
-              </el-button>
-            </div>
           </div>
 
           <el-table v-loading="loading" :data="pageData" @selection-change="handleSelectionChange">
@@ -217,8 +204,6 @@
       </template>
     </el-drawer>
 
-    <!-- 用户导入 -->
-    <UserImport v-model="importDialogVisible" @import-success="handleQuery()" />
   </div>
 </template>
 
@@ -226,8 +211,6 @@
 import UserAPI,  {type UserForm,type UserPageQuery,type UserPageVO } from "@/api/user";
 
 import RoleAPI from "@/api/role";
-
-import UserImport from "./components/UserImport.vue";
 
 defineOptions({
   name: "User",
@@ -279,8 +262,7 @@ const selectIds = ref<number[]>([]);
 
 // 角色下拉数据源
 const roleOptions = ref<OptionType[]>();
-// 导入弹窗显示状态
-const importDialogVisible = ref(false);
+
 
 // 查询
 function handleQuery() {
@@ -419,33 +401,6 @@ function handleDelete(id?: number) {
   );
 }
 
-// 打开导入弹窗
-function handleOpenImportDialog() {
-  importDialogVisible.value = true;
-}
-
-// 导出用户
-function handleExport() {
-  UserAPI.export(queryParams).then((response: any) => {
-    const fileData = response.data;
-    const fileName = decodeURI(response.headers["content-disposition"].split(";")[1].split("=")[1]);
-    const fileType =
-      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8";
-
-    const blob = new Blob([fileData], { type: fileType });
-    const downloadUrl = window.URL.createObjectURL(blob);
-
-    const downloadLink = document.createElement("a");
-    downloadLink.href = downloadUrl;
-    downloadLink.download = fileName;
-
-    document.body.appendChild(downloadLink);
-    downloadLink.click();
-
-    document.body.removeChild(downloadLink);
-    window.URL.revokeObjectURL(downloadUrl);
-  });
-}
 
 onMounted(() => {
   handleQuery();
