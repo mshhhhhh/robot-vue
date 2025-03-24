@@ -24,7 +24,7 @@
 <script setup lang="ts">
 import { LayoutEnum } from '@/enums/LayoutEnum'
 import { useSettingsStore, usePermissionStore, useAppStore } from '@/store'
-
+// 都不能科技部
 import NavbarRight from '../NavBar/components/NavbarRight.vue'
 
 const appStore = useAppStore()
