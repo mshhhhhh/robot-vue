@@ -1,17 +1,16 @@
 <template>
+ <!-- 整理页面布局 -->
   <div class="wh-full" :class="classObj">
     <!-- 遮罩层 -->
-    <div
-      v-if="isMobile && isOpenSidebar"
+    <!-- <div
+      v-if="isOpenSidebar"
       class="wh-full fixed-lt z-999 bg-black bg-opacity-30"
       @click="handleOutsideClick"
-    />
-
+    /> -->
     <!-- 公用侧边栏 -->
     <Sidebar class="sidebar-container" />
-
     <!-- 混合布局 -->
-    <div v-if="layout === LayoutEnum.MIX" class="mix-container">
+    <!-- <div v-if="layout === LayoutEnum.MIX" class="mix-container">
       <div class="mix-container-sidebar">
         <el-scrollbar>
           <SidebarMenu :menu-list="mixLeftMenus" :base-path="activeTopMenuPath" />
@@ -25,15 +24,14 @@
         <TagsView v-if="showTagsView" />
         <AppMain />
         <Settings v-if="defaultSettings.showSettings" />
-        <!-- 返回顶部 -->
+      
         <el-backtop target=".app-main">
           <svg-icon icon-class="backtop" size="24px" />
         </el-backtop>
       </div>
-    </div>
-
+    </div> -->
     <!-- 左侧和顶部布局 -->
-    <div v-else :class="{ hasTagsView: showTagsView }" class="main-container">
+    <div  :class="{ hasTagsView: showTagsView }" class="main-container">
       <NavBar v-if="layout === LayoutEnum.LEFT" />
       <TagsView v-if="showTagsView" />
       <AppMain />
@@ -51,34 +49,29 @@ import { useAppStore, useSettingsStore, usePermissionStore } from '@/store'
 import defaultSettings from '@/settings'
 import { DeviceEnum } from '@/enums/DeviceEnum'
 import { LayoutEnum } from '@/enums/LayoutEnum'
-
 import NavBar from './components/NavBar/index.vue'
-
 const appStore = useAppStore()
 const settingsStore = useSettingsStore()
 const permissionStore = usePermissionStore()
-
-// 获取窗口宽度
-const width = useWindowSize().width
-
-const WIDTH_DESKTOP = 992 // 响应式布局容器固定宽度  大屏（>=1200px） 中屏（>=992px） 小屏（>=768px）
-const isMobile = computed(() => appStore.device === DeviceEnum.MOBILE) // 是否为手机
-const isOpenSidebar = computed(() => appStore.sidebar.opened) // 是否打开侧边栏
+// const width = useWindowSize().width// 获取窗口宽度
+// const WIDTH_DESKTOP = 992 // 响应式布局容器固定宽度  大屏（>=1200px） 中屏（>=992px） 小屏（>=768px）
+// const isMobile = computed(() => appStore.device === DeviceEnum.MOBILE) // 是否为手机
+// const isOpenSidebar = computed(() => appStore.sidebar.opened) // 是否打开侧边栏
 const showTagsView = computed(() => settingsStore.tagsView) // 是否显示tagsView
 const layout = computed(() => settingsStore.layout) // 布局模式 left top mix
-const activeTopMenuPath = computed(() => appStore.activeTopMenuPath) // 顶部菜单激活path
-const mixLeftMenus = computed(() => permissionStore.mixLeftMenus) // 混合布局左侧菜单
+// const activeTopMenuPath = computed(() => appStore.activeTopMenuPath) // 顶部菜单激活path
+// const mixLeftMenus = computed(() => permissionStore.mixLeftMenus) // 混合布局左侧菜单
 
-watch(
-  () => activeTopMenuPath.value,
-  (newVal: string) => {
-    permissionStore.setMixLeftMenus(newVal)
-  },
-  {
-    deep: true,
-    immediate: true,
-  },
-)
+// watch(
+//   () => activeTopMenuPath.value,
+//   (newVal: string) => {
+//     permissionStore.setMixLeftMenus(newVal)
+//   },
+//   {
+//     deep: true,
+//     immediate: true,
+//   },
+// )
 
 const classObj = computed(() => ({
   hideSidebar: !appStore.sidebar.opened,
@@ -87,29 +80,29 @@ const classObj = computed(() => ({
   [`layout-${settingsStore.layout}`]: true,
 }))
 
-watchEffect(() => {
-  appStore.toggleDevice(width.value < WIDTH_DESKTOP ? DeviceEnum.MOBILE : DeviceEnum.DESKTOP)
-  if (width.value >= WIDTH_DESKTOP) {
-    appStore.openSideBar()
-  } else {
-    appStore.closeSideBar()
-  }
-})
+// watchEffect(() => {
+//   appStore.toggleDevice(width.value < WIDTH_DESKTOP ? DeviceEnum.MOBILE : DeviceEnum.DESKTOP)
+//   if (width.value >= WIDTH_DESKTOP) {
+//     appStore.openSideBar()
+//   } else {
+//     appStore.closeSideBar()
+//   }
+// })
 
-function handleOutsideClick() {
-  appStore.closeSideBar()
-}
+// function handleOutsideClick() {
+//   appStore.closeSideBar()
+// }
 
-function toggleSidebar() {
-  appStore.toggleSidebar()
-}
+// function toggleSidebar() {
+//   appStore.toggleSidebar()
+// }
 
-const route = useRoute()
-watch(route, () => {
-  if (isMobile.value && isOpenSidebar.value) {
-    appStore.closeSideBar()
-  }
-})
+// const route = useRoute()
+// watch(route, () => {
+//   if (isMobile.value && isOpenSidebar.value) {
+//     appStore.closeSideBar()
+//   }
+// })
 </script>
 
 <style lang="scss" scoped>

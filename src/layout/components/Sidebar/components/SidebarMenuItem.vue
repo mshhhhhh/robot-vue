@@ -84,6 +84,7 @@ const props = defineProps({
   },
 });
 
+
 // 可见的唯一子节点
 const onlyOneChild = ref();
 
@@ -95,14 +96,19 @@ const onlyOneChild = ref();
  * @returns 是否仅有一个可见子节点
  */
 function hasOneShowingChild(children: RouteRecordRaw[] = [], parent: RouteRecordRaw) {
+
+  
   // 过滤出可见子节点
   const showingChildren = children.filter((route: RouteRecordRaw) => {
     if (!route.meta?.hidden) {
       onlyOneChild.value = route;
+      // console.log("onlyOneChild", onlyOneChild.value);
+      
       return true;
     }
     return false;
   });
+// console.log("showingChildren", showingChildren);
 
   // 仅有一个或无子节点
   if (showingChildren.length === 1) {
