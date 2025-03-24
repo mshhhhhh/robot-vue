@@ -3,6 +3,7 @@
     <!-- github 角标 -->
     <github-corner class="github-corner" />
 
+
     <el-card shadow="never" class="mt-2">
       <el-row>
         <el-col :span="16" :xs="24">
@@ -259,11 +260,11 @@ const greetings = computed(() => {
   if (hours >= 6 && hours < 8) {
     return '晨起披衣出草堂，轩窗已自喜微凉🌅！'
   } else if (hours >= 8 && hours < 12) {
-    return '上午好，' + userStore.userInfo.nickname + '！'
+    return '上午好，' + userStore.userInfo.name + '！'
   } else if (hours >= 12 && hours < 18) {
-    return '下午好，' + userStore.userInfo.nickname + '！'
+    return '下午好，' + userStore.userInfo.name + '！'
   } else if (hours >= 18 && hours < 24) {
-    return '晚上好，' + userStore.userInfo.nickname + '！'
+    return '晚上好，' + userStore.userInfo.name + '！'
   } else {
     return '偷偷向银河要了一把碎星，只等你闭上眼睛撒入你的梦中，晚安🌛！'
   }

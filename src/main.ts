@@ -2,6 +2,8 @@ import { createApp } from 'vue'
 import App from './App.vue'
 import setupPlugins from '@/plugins'
 
+// 本地 SVG 加载方式由 vite-plugin-svg-icons 切换为 @unocss/preset-icons
+import 'uno.css'
 // 本地SVG图标
 import 'virtual:svg-icons-register'
 // 暗黑主题样式
