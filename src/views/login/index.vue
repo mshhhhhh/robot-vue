@@ -31,13 +31,16 @@
                   <el-tag>{{ defaultSettings.version }}</el-tag>
                 </el-dropdown-item>
                 <el-dropdown-item @click="setLoginCredentials('root', '123456')">
-                  超级管理员：root/123456
+                  管理员：root/123456
                 </el-dropdown-item>
-                <el-dropdown-item @click="setLoginCredentials('admin', '123456')">
-                  系统管理员：admin/123456
+                <el-dropdown-item @click="setLoginCredentials('teacher', '123456')">
+                  教师：teacher/123456
                 </el-dropdown-item>
-                <el-dropdown-item @click="setLoginCredentials('test', '123456')">
-                  测试小游客：test/123456
+                <el-dropdown-item @click="setLoginCredentials('captain', '123456')">
+                  队长：captain/123456
+                </el-dropdown-item>
+                <el-dropdown-item @click="setLoginCredentials('student', '123456')">
+                  学生：student/123456
                 </el-dropdown-item>
               </el-dropdown-menu>
             </template>
