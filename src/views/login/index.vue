@@ -10,7 +10,7 @@
           inactive-icon="Sunny"
           @change="toggleTheme"
         />
-        <lang-select class="ml-2 cursor-pointer" />
+        <!-- <lang-select class="ml-2 cursor-pointer" /> -->
       </div>
     </div>
 
@@ -19,7 +19,7 @@
       <el-form ref="loginFormRef" :model="loginData" :rules="loginRules">
         <div class="form-title">
           <h2>{{ defaultSettings.title }}</h2>
-          <el-dropdown style="position: absolute; right: 0">
+          <!-- <el-dropdown style="position: absolute; right: 0">
             <div class="cursor-pointer">
               <el-icon>
                 <arrow-down />
@@ -41,7 +41,7 @@
                 </el-dropdown-item>
               </el-dropdown-menu>
             </template>
-          </el-dropdown>
+          </el-dropdown> -->
         </div>
 
         <!-- 用户名 -->
@@ -53,7 +53,7 @@
             <el-input
               ref="username"
               v-model="loginData.username"
-              :placeholder="t('login.username')"
+              placeholder="请输入用户名"
               name="username"
               size="large"
               class="h-[48px]"
@@ -62,7 +62,7 @@
         </el-form-item>
 
         <!-- 密码 -->
-        <el-tooltip :visible="isCapslock" :content="t('login.capsLock')" placement="right">
+        <el-tooltip :visible="isCapslock" content="大写锁定已打开" placement="right">
           <el-form-item prop="password">
             <div class="input-wrapper">
               <el-icon class="mx-2">
@@ -70,16 +70,17 @@
               </el-icon>
               <el-input
                 v-model="loginData.password"
-                :placeholder="t('login.password')"
+                placeholder="请输入密码"
                 type="password"
                 name="password"
                 size="large"
                 class="h-[48px] pr-2"
                 show-password
-                @keyup="checkCapslock"
-                @keyup.enter="handleLoginSubmit"
+               @keyup="checkCapslock"
               />
             </div>
+            <!-- 
+                @keyup.enter="handleLoginSubmit" -->
           </el-form-item>
         </el-tooltip>
 
@@ -92,7 +93,7 @@
               auto-complete="off"
               size="large"
               class="flex-1"
-              :placeholder="t('login.captchaCode')"
+              placeholder="请输入验证码"
               @keyup.enter="handleLoginSubmit"
             />
 
@@ -102,11 +103,11 @@
 
         <div class="flex-x-between w-full py-1">
           <el-checkbox>
-            {{ t('login.rememberMe') }}
+           记住我
           </el-checkbox>
 
           <el-link type="primary" href="/forget-password">
-            {{ t('login.forgetPassword') }}
+            忘记密码
           </el-link>
         </div>
 
@@ -118,11 +119,11 @@
           class="w-full"
           @click.prevent="handleLoginSubmit"
         >
-          {{ t('login.login') }}
+         登录
         </el-button>
 
         <!-- 第三方登录 -->
-        <el-divider>
+        <!-- <el-divider>
           <el-text size="small">{{ t('login.otherLoginMethods') }}</el-text>
         </el-divider>
         <div class="third-party-login">
@@ -130,42 +131,36 @@
           <svg-icon icon-class="qq" class="icon" />
           <svg-icon icon-class="github" class="icon" />
           <svg-icon icon-class="gitee" class="icon" />
-        </div>
+        </div> -->
       </el-form>
     </div>
 
     <!-- 登录页底部 -->
-    <div class="login-footer">
+    <!-- <div class="login-footer">
       <el-text size="small">
         备案信息
         <a href="http://beian.miit.gov.cn/" target="_blank">备案号</a>
       </el-text>
-    </div>
+    </div> -->
   </div>
 </template>
 
 <script setup lang="ts">
 import { type LocationQuery, useRoute } from 'vue-router'
-import { useI18n } from 'vue-i18n'
-
-import AuthAPI, { type LoginData } from '@/api/auth'
 import router from '@/router'
-
 import type { FormInstance } from 'element-plus'
-
 import defaultSettings from '@/settings'
 import { ThemeEnum } from '@/enums/ThemeEnum'
-
 import { useSettingsStore, useUserStore, useDictStore } from '@/store'
+import AuthAPI, { type LoginData } from '@/api/auth'
 
 const userStore = useUserStore()
 const settingsStore = useSettingsStore()
 const dictStore = useDictStore()
-
 const route = useRoute()
-const { t } = useI18n()
-const loginFormRef = ref<FormInstance>()
 
+
+const loginFormRef = ref<FormInstance>()
 const isDark = ref(settingsStore.theme === ThemeEnum.DARK) // 是否暗黑模式
 const loading = ref(false) // 按钮 loading 状态
 const isCapslock = ref(false) // 是否大写锁定
@@ -177,33 +172,33 @@ const loginData = ref<LoginData>({
   captchaKey: '',
   captchaCode: '',
 })
-
+//登录表单验证规则
 const loginRules = computed(() => {
   return {
     username: [
       {
         required: true,
         trigger: 'blur',
-        message: t('login.message.username.required'),
+        message: "请输入用户名",
       },
     ],
     password: [
       {
         required: true,
         trigger: 'blur',
-        message: t('login.message.password.required'),
+        message: "请输入密码",
       },
       {
         min: 6,
-        message: t('login.message.password.min'),
+        message: "密码长度不能小于6位",
         trigger: 'blur',
-      },
+      }, 
     ],
     captchaCode: [
       {
         // required: true,
         trigger: 'blur',
-        message: t('login.message.captchaCode.required'),
+        message: '请输入验证码',
       },
     ],
   }
@@ -243,6 +238,7 @@ async function handleLoginSubmit() {
     }
   })
 }
+
 
 /**
  * 解析 redirect 字符串 为 path 和  queryParams

@@ -1,4 +1,4 @@
-import request from "@/utils/request.ts";
+import request from '@/utils/request'
 
 const DICT_BASE_URL = "/api/v1/dict";
 
