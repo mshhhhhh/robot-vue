@@ -32,7 +32,7 @@
     </div> -->
     <!-- 左侧和顶部布局 -->
     <div  :class="{ hasTagsView: showTagsView }" class="main-container">
-      <NavBar v-if="layout === LayoutEnum.LEFT" />
+      <NavBar />
       <TagsView v-if="showTagsView" />
       <AppMain />
       <Settings v-if="defaultSettings.showSettings" />
@@ -167,77 +167,77 @@ const classObj = computed(() => ({
   }
 }
 
-.layout-mix {
-  .sidebar-container {
-    width: 100% !important;
-    height: $navbar-height;
+// .layout-mix {
+//   .sidebar-container {
+//     width: 100% !important;
+//     height: $navbar-height;
 
-    :deep(.el-scrollbar) {
-      flex: 1;
-      height: $navbar-height;
-    }
+//     :deep(.el-scrollbar) {
+//       flex: 1;
+//       height: $navbar-height;
+//     }
 
-    :deep(.el-menu-item),
-    :deep(.el-sub-menu__title),
-    :deep(.el-menu--horizontal) {
-      height: $navbar-height;
-      line-height: $navbar-height;
-    }
+//     :deep(.el-menu-item),
+//     :deep(.el-sub-menu__title),
+//     :deep(.el-menu--horizontal) {
+//       height: $navbar-height;
+//       line-height: $navbar-height;
+//     }
 
-    :deep(.el-menu--horizontal.el-menu) {
-      border: none;
-    }
-  }
+//     :deep(.el-menu--horizontal.el-menu) {
+//       border: none;
+//     }
+//   }
 
-  .mix-container {
-    display: flex;
-    height: 100%;
-    padding-top: $navbar-height;
+//   .mix-container {
+//     display: flex;
+//     height: 100%;
+//     padding-top: $navbar-height;
 
-    .mix-container-sidebar {
-      position: relative;
-      width: $sidebar-width;
-      height: 100%;
-      background-color: var(--menu-background);
+//     .mix-container-sidebar {
+//       position: relative;
+//       width: $sidebar-width;
+//       height: 100%;
+//       background-color: var(--menu-background);
 
-      :deep(.el-scrollbar) {
-        // 50px 是底部收缩按钮的高度
-        height: calc(100vh - $navbar-height - 50px);
-      }
+//       :deep(.el-scrollbar) {
+//         // 50px 是底部收缩按钮的高度
+//         height: calc(100vh - $navbar-height - 50px);
+//       }
 
-      :deep(.el-menu) {
-        height: 100%;
-        border: none;
-      }
+//       :deep(.el-menu) {
+//         height: 100%;
+//         border: none;
+//       }
 
-      .sidebar-toggle {
-        position: absolute;
-        bottom: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-        height: 50px;
-        line-height: 50px;
-        box-shadow: 0 0 6px -2px var(--el-color-primary);
+//       .sidebar-toggle {
+//         position: absolute;
+//         bottom: 0;
+//         display: flex;
+//         align-items: center;
+//         justify-content: center;
+//         width: 100%;
+//         height: 50px;
+//         line-height: 50px;
+//         box-shadow: 0 0 6px -2px var(--el-color-primary);
 
-        div:hover {
-          background-color: var(--menu-background);
-        }
+//         div:hover {
+//           background-color: var(--menu-background);
+//         }
 
-        :deep(svg) {
-          color: var(--el-color-primary) !important;
-        }
-      }
-    }
+//         :deep(svg) {
+//           color: var(--el-color-primary) !important;
+//         }
+//       }
+//     }
 
-    .main-container {
-      flex: 1;
-      min-width: 0;
-      margin-left: 0;
-    }
-  }
-}
+//     .main-container {
+//       flex: 1;
+//       min-width: 0;
+//       margin-left: 0;
+//     }
+//   }
+// }
 
 .hideSidebar {
   .main-container {
