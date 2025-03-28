@@ -1,6 +1,6 @@
 <template>
     <div>
-审批管理页面
+设备详情页面
     </div>
 </template>
 
@@ -11,4 +11,4 @@ import { ref } from "vue"
 
 <style lang="less" scoped>
 
-</style>
+</style>s

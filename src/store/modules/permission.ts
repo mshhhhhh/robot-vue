@@ -23,11 +23,11 @@ export const usePermissionStore = defineStore('permission', () => {
     return new Promise<RouteRecordRaw[]>((resolve, reject) => {
       MenuAPI.getRoutes()
         .then((data) => {
-          console.log("data", data);
-          
+          console.log('data', data)
           const dynamicRoutes = transformRoutes(data)
-          routes.value = constantRoutes.concat(dynamicRoutes)//静态路由和动态
+          routes.value = constantRoutes.concat(dynamicRoutes) //静态路由和动态
           isRoutesLoaded.value = true
+          console.log('路由加载完成', routes.value)
           resolve(dynamicRoutes)
         })
         .catch((error) => {
@@ -80,16 +80,23 @@ export const usePermissionStore = defineStore('permission', () => {
  */
 const transformRoutes = (routes: RouteVO[]) => {
   const asyncRoutes: RouteRecordRaw[] = []
+
   routes.forEach((route) => {
+    console.log('路由', route)
+
     const tmpRoute = { ...route } as RouteRecordRaw
-   
-    
+
+    //  console.log("转换路由", tmpRoute);
+
     // 顶级目录，替换为 Layout 组件
     if (tmpRoute.component?.toString() == 'Layout') {
       tmpRoute.component = Layout
     } else {
       // 其他菜单，根据组件路径动态加载组件
-      const component = modules[`../../views/${tmpRoute.component}.vue`]
+
+      const component = modules[`../../views/administrator/${tmpRoute.component}.vue`]
+      console.log('组件', component)
+
       if (component) {
         tmpRoute.component = component
       } else {

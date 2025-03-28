@@ -37,6 +37,8 @@ export const useUserStore = defineStore('userInfo', () => {
             return
           }
           Object.assign(userInfo.value, { ...data })
+          console.log('用户信息', userInfo.value);
+
           resolve(data)
         })
         .catch((error) => {

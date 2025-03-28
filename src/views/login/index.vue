@@ -19,7 +19,7 @@
       <el-form ref="loginFormRef" :model="loginData" :rules="loginRules">
         <div class="form-title">
           <h2>{{ defaultSettings.title }}</h2>
-          <!-- <el-dropdown style="position: absolute; right: 0">
+          <el-dropdown style="position: absolute; right: 0">
             <div class="cursor-pointer">
               <el-icon>
                 <arrow-down />
@@ -31,17 +31,20 @@
                   <el-tag>{{ defaultSettings.version }}</el-tag>
                 </el-dropdown-item>
                 <el-dropdown-item @click="setLoginCredentials('root', '123456')">
-                  超级管理员：root/123456
+                  管理员：root/123456
                 </el-dropdown-item>
-                <el-dropdown-item @click="setLoginCredentials('admin', '123456')">
-                  系统管理员：admin/123456
+                <el-dropdown-item @click="setLoginCredentials('teacher', '123456')">
+                  教师：teacher/123456
                 </el-dropdown-item>
-                <el-dropdown-item @click="setLoginCredentials('test', '123456')">
-                  测试小游客：test/123456
+                <el-dropdown-item @click="setLoginCredentials('captain', '123456')">
+                队长：captain/123456
+                </el-dropdown-item>
+                <el-dropdown-item @click="setLoginCredentials('student', '123456')">
+                学生：student/123456
                 </el-dropdown-item>
               </el-dropdown-menu>
             </template>
-          </el-dropdown> -->
+          </el-dropdown>
         </div>
 
         <!-- 用户名 -->
@@ -79,7 +82,7 @@
                @keyup="checkCapslock"
               />
             </div>
-            <!-- 
+            <!--
                 @keyup.enter="handleLoginSubmit" -->
           </el-form-item>
         </el-tooltip>
@@ -167,7 +170,7 @@ const isCapslock = ref(false) // 是否大写锁定
 const captchaBase64 = ref() // 验证码图片Base64字符串
 
 const loginData = ref<LoginData>({
-  username: 'admin',
+  username: 'root',
   password: '123456',
   captchaKey: '',
   captchaCode: '',
@@ -192,7 +195,7 @@ const loginRules = computed(() => {
         min: 6,
         message: "密码长度不能小于6位",
         trigger: 'blur',
-      }, 
+      },
     ],
     captchaCode: [
       {

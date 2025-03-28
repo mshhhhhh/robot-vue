@@ -1,6 +1,6 @@
 import type { NavigationGuardNext, RouteLocationNormalized, RouteRecordRaw } from 'vue-router'
 
-import NProgress from '@/utils/nprogress.ts'
+import NProgress from '@/utils/nprogress'
 import { getToken } from '@/utils/auth'
 
 import router from '@/router'
