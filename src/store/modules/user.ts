@@ -23,7 +23,7 @@ export const useUserStore = defineStore('userInfo', () => {
     })
   }
 
-  // 获取信息(用户姓名、头像、角色集合、权限集合)
+  // 获取信息(用户昵称、头像、角色集合、权限集合)
   function getUserInfo() {
     return new Promise<UserInfo>((resolve, reject) => {
       UserAPI.getInfo()
@@ -37,6 +37,8 @@ export const useUserStore = defineStore('userInfo', () => {
             return
           }
           Object.assign(userInfo.value, { ...data })
+          console.log('用户信息', userInfo.value);
+
           resolve(data)
         })
         .catch((error) => {

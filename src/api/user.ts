@@ -6,7 +6,7 @@ const UserAPI = {
   /**
    * 获取当前登录用户信息
    *
-   * @returns 登录用户姓名、头像信息，包括角色和权限
+   * @returns 登录用户昵称、头像信息，包括角色和权限
    */
   getInfo() {
     return request<any, UserInfo>({
@@ -216,8 +216,8 @@ export interface UserInfo {
   /** 用户名 */
   username?: string;
 
-  /** 姓名 */
-  name?: string;
+  /** 昵称 */
+  nickname?: string;
 
   /** 头像URL */
   avatar?: string;
@@ -244,9 +244,6 @@ export interface UserPageQuery extends PageQuery {
 
   /** 开始时间 */
   createTime?: [string, string];
-
-  /** 0老师/1学生 */
-  flag: number;
 }
 
 /** 用户分页对象 */
@@ -265,8 +262,8 @@ export interface UserPageVO {
   id?: number;
   /** 手机号 */
   mobile?: string;
-  /** 用户姓名 */
-  name?: string;
+  /** 用户昵称 */
+  nickname?: string;
   /** 角色名称，多个使用英文逗号(,)分割 */
   roleNames?: string;
   /** 用户状态(1:启用;0:禁用) */
@@ -289,8 +286,8 @@ export interface UserForm {
   id?: number;
   /** 手机号 */
   mobile?: string;
-  /** 姓名 */
-  name?: string;
+  /** 昵称 */
+  nickname?: string;
   /** 角色ID集合 */
   roleIds?: number[];
   /** 用户状态(1:正常;0:禁用) */
@@ -307,8 +304,8 @@ export interface UserProfileVO {
   /** 用户名 */
   username?: string;
 
-  /** 姓名 */
-  name?: string;
+  /** 昵称 */
+  nickname?: string;
 
   /** 头像URL */
   avatar?: string;
@@ -340,8 +337,8 @@ export interface UserProfileForm {
   /** 用户名 */
   username?: string;
 
-  /** 姓名 */
-  name?: string;
+  /** 昵称 */
+  nickname?: string;
 
   /** 头像URL */
   avatar?: string;

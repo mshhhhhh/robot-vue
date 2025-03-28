@@ -22,7 +22,7 @@
       </div>
     </el-tooltip>
 
-    <el-tooltip content="混合模式" placement="bottom">
+    <!-- <el-tooltip content="混合模式" placement="bottom">
       <div
         class="layout-item mix"
         :class="{ 'is-active': modelValue === LayoutEnum.MIX }"
@@ -31,7 +31,7 @@
         <div />
         <div />
       </div>
-    </el-tooltip>
+    </el-tooltip> -->
   </div>
 </template>
 

@@ -1,8 +1,11 @@
 <template>
+  <!-- 系统Logo+标题 -->
   <div class="logo">
     <transition enter-active-class="animate__animated animate__fadeInLeft">
       <router-link :key="+collapse" class="wh-full flex-center" to="/">
+      <!-- logo图片 -->
         <img :src="logo" class="w20px h20px" />
+        <!-- 系统标题 -->
         <span v-if="!collapse" class="title">
           {{ defaultSettings.title }}
         </span>

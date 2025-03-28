@@ -17,7 +17,8 @@ export const useAppStore = defineStore('app', () => {
   // 侧边栏状态
   const sidebarStatus = useStorage('sidebarStatus', SidebarStatusEnum.CLOSED)
   const sidebar = reactive({
-    opened: sidebarStatus.value === SidebarStatusEnum.OPENED,
+    // opened: sidebarStatus.value === SidebarStatusEnum.OPENED,
+    opened: true,
     withoutAnimation: false,
   })
 
@@ -39,18 +40,6 @@ export const useAppStore = defineStore('app', () => {
   function toggleSidebar() {
     sidebar.opened = !sidebar.opened
     sidebarStatus.value = sidebar.opened ? SidebarStatusEnum.OPENED : SidebarStatusEnum.CLOSED
-  }
-
-  // 关闭侧边栏
-  function closeSideBar() {
-    sidebar.opened = false
-    sidebarStatus.value = SidebarStatusEnum.CLOSED
-  }
-
-  // 打开侧边栏
-  function openSideBar() {
-    sidebar.opened = true
-    sidebarStatus.value = SidebarStatusEnum.OPENED
   }
 
   // 切换设备
@@ -94,8 +83,6 @@ export const useAppStore = defineStore('app', () => {
     changeSize,
     changeLanguage,
     toggleSidebar,
-    closeSideBar,
-    openSideBar,
     activeTopMenuPath,
   }
 })
