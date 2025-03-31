@@ -1,6 +1,5 @@
 <template>
   <div>
-    老师管理页面
     <!-- 搜索组件 -->
     <page-search
       ref="searchRef"
@@ -53,6 +52,7 @@
 </template>
 
 <script setup lang="ts">
+import UserAPI from '@/api/user'
 import usePage from "@/components/CURD/usePage";
 import type { IObject, IOperatData } from "@/components/CURD/types";
 import contentConfig from "./config/content";//获取表格配置
@@ -61,7 +61,6 @@ import editModalConfig from "./config/edit";
 const {
   searchRef,
   contentRef,
-  addModalRef,
   editModalRef,
   handleQueryClick,
   handleResetClick,
@@ -80,8 +79,8 @@ async function handleEditClick(row: IObject) {
   // 加载角色下拉数据源
   // editModalConfig.formItems[4]!.options = await RoleAPI.getOptions();
   // 根据id获取数据进行填充
-  // const data = await UserAPI.getFormData(row.id);
-  // editModalRef.value?.setFormData(data);
+  const data = await UserAPI.getFormData(row.id);
+  editModalRef.value?.setFormData(data);
 }
 
 // 其他操作列
@@ -107,15 +106,15 @@ async function handleOperatClick(data: IOperatData) {
     // 打开抽屉
     editModalRef.value?.setModalVisible();
     // 修改抽屉标题
-    // editModalConfig.drawer = { ...editModalConfig.drawer, title: "用户详情" };
+    editModalConfig.drawer = { ...editModalConfig.drawer, title: "用户详情" };
     // 加载部门下拉数据源
     // editModalConfig.formItems[2]!.attrs!.data = await DeptAPI.getOptions();
     // 加载角色下拉数据源
     // editModalConfig.formItems[4]!.options = await RoleAPI.getOptions();
     // 根据id获取数据进行填充
-    // const formData = await UserAPI.getFormData(data.row.id);
+    const formData = await UserAPI.getFormData(data.row.id);
     // 设置表单数据
-    // editModalRef.value?.setFormData(formData);
+    editModalRef.value?.setFormData(formData);
   }
 }
 </script>

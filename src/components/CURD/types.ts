@@ -198,7 +198,7 @@ export interface IModalConfig<T = any> {
   pageName?: string;
   // 主键名(主要用于编辑数据,默认为id)
   pk?: string;
-  // 组件类型
+  // 组件类型(drawer-抽屉类型,dialog-对话框类型)
   component?: "dialog" | "drawer";
   // dialog组件属性
   dialog?: Partial<Omit<DialogProps, "modelValue">>;

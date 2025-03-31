@@ -914,6 +914,7 @@ function getFilterParams() {
 // 获取列表数据
 let lastFormData = {}
 function fetchPageData(formData: IObject = {}, isRestart = false) {
+  console.log('fetchPageData', formData);
   loading.value = true
   // 上一次搜索条件
   lastFormData = formData
@@ -962,10 +963,27 @@ function exportPageData(formData: IObject = {}) {
     ElMessage.error('未配置exportAction')
   }
 }
+// 浏览器保存文件
+function saveXlsx(fileData: BlobPart, fileName: string) {
+  const fileType =
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8";
 
-// fetchPageData
+  const blob = new Blob([fileData], { type: fileType });
+  const downloadUrl = window.URL.createObjectURL(blob);
+
+  const downloadLink = document.createElement("a");
+  downloadLink.href = downloadUrl;
+  downloadLink.download = fileName;
+
+  document.body.appendChild(downloadLink);
+  downloadLink.click();
+
+  document.body.removeChild(downloadLink);
+  window.URL.revokeObjectURL(downloadUrl);
+}
+
 // 暴露的属性和方法
-defineExpose({ exportPageData, getFilterParams })
+defineExpose({ exportPageData, getFilterParams,fetchPageData })
 </script>
 
 <style lang="scss" scoped></style>

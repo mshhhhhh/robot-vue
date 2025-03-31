@@ -30,11 +30,11 @@ function handleClipboard() {
     navigator.clipboard
       .writeText(props.text)
       .then(() => {
-        ElMessage.success("Copy successfully");
+        ElMessage.success("复制成功");
       })
       .catch((error) => {
-        ElMessage.warning("Copy failed");
-        console.log("[CopyButton] Copy failed", error);
+        ElMessage.warning("复制失败");
+        console.log("[CopyButton] 复制失败", error);
       });
   } else {
     // 兼容性处理（useClipboard 有兼容性问题）
