@@ -1,6 +1,6 @@
 <template>
     <div>
-设备详情页面
+      学生设备详情页面
     </div>
 </template>
 

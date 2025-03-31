@@ -1,5 +1,6 @@
 <template>
   <div>
+    管理员
     <!-- 搜索组件 -->
     <page-search
       ref="searchRef"

@@ -1,6 +1,6 @@
 <template>
     <div>
-分配任务页面
+      学生分配任务页面
     </div>
 </template>
 

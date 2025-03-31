@@ -1,6 +1,6 @@
 <template>
     <div>
-公告管理页面
+      学生公告管理页面
     </div>
 </template>
 

@@ -1,6 +1,6 @@
 <template>
     <div>
-公告管理页面
+      管理员公告管理页面
     </div>
 </template>
 

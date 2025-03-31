@@ -1,6 +1,6 @@
 <template>
     <div>
-成员管理页面
+      学生成员管理页面
     </div>
 </template>
 

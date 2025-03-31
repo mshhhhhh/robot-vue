@@ -1,6 +1,6 @@
 <template>
   <div>
-归档项目
+    教师归档项目
   </div>
 </template>
 
