@@ -1,6 +1,6 @@
 <template>
   <div>
-    审批管理页面
+    管理员审批管理页面
     <page-search
       ref="searchRef"
       :search-config="searchConfig"

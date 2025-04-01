@@ -71,7 +71,6 @@ declare module 'vue' {
     Fullscreen: typeof import('./../components/Fullscreen/index.vue')['default']
     GithubCorner: typeof import('./../components/GithubCorner/index.vue')['default']
     Hamburger: typeof import('./../layout/components/Hamburger/index.vue')['default']
-    IconSelect: typeof import('./../components/IconSelect/index.vue')['default']
     LangSelect: typeof import('./../components/LangSelect/index.vue')['default']
     LayoutSelect: typeof import('./../layout/components/Settings/components/LayoutSelect.vue')['default']
     MenuSearch: typeof import('./../components/MenuSearch/index.vue')['default']
@@ -96,7 +95,6 @@ declare module 'vue' {
     SvgIcon: typeof import('./../components/SvgIcon/index.vue')['default']
     TagsView: typeof import('./../layout/components/TagsView/index.vue')['default']
     ThemeColorPicker: typeof import('./../layout/components/Settings/components/ThemeColorPicker.vue')['default']
-    UserImport: typeof import('./../views/user/components/UserImport.vue')['default']
     UserProfile: typeof import('./../layout/components/NavBar/components/UserProfile.vue')['default']
     VisitTrend: typeof import('./../layout/components/AppMain/VisitTrend/index.vue')['default']
   }
