@@ -94,7 +94,7 @@ const transformRoutes = (routes: RouteVO[]) => {
     } else {
       // 其他菜单，根据组件路径动态加载组件
 
-      const component = modules[`../../views/administrator/${tmpRoute.component}.vue`]
+      const component = modules[`../../views/${tmpRoute.component}.vue`]
       console.log('组件', component)
 
       if (component) {

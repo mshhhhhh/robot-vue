@@ -1,11 +1,11 @@
 <template>
     <div>
-项目信息页面
+项目管理页面
     </div>
 </template>
 
 <script setup>
-import { ref } from "vue" 
+import { ref } from "vue"
 
 </script>
 
