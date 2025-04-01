@@ -47,6 +47,18 @@ const searchConfig: ISearchConfig = {
         },
       },
     },
+    {
+      type: 'input',
+      label: '教师旗下成员',
+      prop: 'keywords',
+      attrs: {
+        placeholder: '请输入教师姓名',
+        clearable: true,
+        style: {
+          width: '200px',
+        },
+      },
+    },
   ],
 }
 
