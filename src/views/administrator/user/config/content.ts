@@ -121,7 +121,6 @@ const contentConfig: IContentConfig = {
       templet: 'custom',
       slotName: 'gender',
     },
-    // { label: "部门", align: "center", prop: "deptName", width: 120 },
     {
       label: '角色',
       align: 'center',

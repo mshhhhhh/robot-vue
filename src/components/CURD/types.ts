@@ -52,6 +52,8 @@ export interface ISearchConfig {
   isExpandable?: boolean;
   // 默认展示的表单项数量
   showNumber?: number;
+  // 是否默认固定搜索框
+  fixed?: boolean;
 }
 
 export interface IContentConfig<T = any> {

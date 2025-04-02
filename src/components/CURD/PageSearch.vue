@@ -1,6 +1,6 @@
 <template>
   <el-card
-    v-show="visible"
+    v-show="visible||isfixed"
     v-hasPerm="[`${searchConfig.pageName}:query`]"
     shadow="never"
     class="mb-[10px]"
@@ -132,6 +132,8 @@ const emit = defineEmits<{
 const queryFormRef = ref<FormInstance>();
 // 是否显示
 const visible = ref(false);
+// 是否固定
+const isfixed = ref(props.searchConfig.fixed ?? false);
 // 响应式的formItems
 const formItems = reactive(props.searchConfig.formItems);
 // 是否可展开/收缩
