@@ -17,8 +17,8 @@ const contentConfig: IContentConfig = {
   },
   indexAction: function (params) {
     // 获取列表数据
-    console.log('indexAction分页获取数据', params)
-
+    // 新增变量
+    params.flag = 0;
     return UserAPI.getPage(params)
   },
   deleteAction: UserAPI.deleteByIds,//删除数据
@@ -112,7 +112,7 @@ const contentConfig: IContentConfig = {
     { label: '编号', align: 'center', prop: 'id', width: 100, show: false },
     { label: '用户名', align: 'center', prop: 'username' },
     { label: '头像', align: 'center', prop: 'avatar', templet: 'image' },
-    { label: '姓名', align: 'center', prop: 'nickname', width: 120 },
+    { label: '姓名', align: 'center', prop: 'name', width: 120 },
     {
       label: '性别',
       align: 'center',
@@ -124,14 +124,14 @@ const contentConfig: IContentConfig = {
     {
       label: '角色',
       align: 'center',
-      prop: 'roleNames',
+      prop: 'role',
       width: 120,
       columnKey: 'roleIds',
       filters: [],
       filterMultiple: true,
       filterJoin: ',',
       async initFn(colItem) {
-        colItem.filters=[{
+        colItem.filters = [{
           text: "老师",
           value: "1",
         }, {
@@ -141,10 +141,6 @@ const contentConfig: IContentConfig = {
           text: "队长",
           value: "3",
         }]
-        // const roleOptions = await RoleAPI.getOptions();
-        // colItem.filters = roleOptions.map((item) => {
-        //   return { text: item.label, value: item.value };
-        // });
       },
     },
     {

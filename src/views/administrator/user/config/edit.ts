@@ -31,7 +31,7 @@ const modalConfig: IModalConfig = {
     },
     {
       label: "姓名",
-      prop: "nickname",
+      prop: "name",
       rules: [{ required: true, message: "姓名不能为空", trigger: "blur" }],
       type: "input",
       attrs: {
@@ -48,7 +48,7 @@ const modalConfig: IModalConfig = {
     },
     {
       label: "角色",
-      prop: "roleIds",
+      prop: "role",
       rules: [{ required: true, message: "用户角色不能为空", trigger: "blur" }],
       type: "select",
       attrs: {

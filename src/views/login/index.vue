@@ -165,7 +165,7 @@ const isCapslock = ref(false) // 是否大写锁定
 const captchaBase64 = ref() // 验证码图片Base64字符串
 
 const loginData = ref<LoginData>({
-  username: 'root',
+  username: 'admin',
   password: '123456',
   captchaKey: '',
   captchaCode: '',

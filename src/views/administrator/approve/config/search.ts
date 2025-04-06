@@ -9,49 +9,12 @@ const searchConfig: ISearchConfig = {
       label: "关键字",
       prop: "keywords",
       attrs: {
-        placeholder: "用户名/昵称/手机号",
+        placeholder: "请输入审批编号/标题",
         clearable: true,
         style: {
           width: "200px",
         },
       },
-    },
-    {
-      type: "tree-select",
-      label: "部门",
-      prop: "deptId",
-      attrs: {
-        placeholder: "请选择",
-        data: [],
-        filterable: true,
-        "check-strictly": true,
-        "render-after-expand": false,
-        clearable: true,
-        style: {
-          width: "150px",
-        },
-      },
-      async initFn(formItem) {
-        // formItem.attrs.data = await DeptAPI.getOptions();
-        // 注意:如果initFn函数不是箭头函数,this会指向此配置项对象,那么也就可以用this来替代形参formItem
-        // this.attrs!.data = await DeptAPI.getOptions();
-      },
-    },
-    {
-      type: "select",
-      label: "状态",
-      prop: "status",
-      attrs: {
-        placeholder: "全部",
-        clearable: true,
-        style: {
-          width: "100px",
-        },
-      },
-      options: [
-        { label: "启用", value: 1 },
-        { label: "禁用", value: 0 },
-      ],
     },
     {
       type: "date-picker",
@@ -69,6 +32,7 @@ const searchConfig: ISearchConfig = {
       },
     },
   ],
+  fixed: true,
 };
 
 export default searchConfig;
