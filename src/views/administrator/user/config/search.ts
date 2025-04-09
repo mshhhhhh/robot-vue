@@ -6,9 +6,9 @@ const searchConfig: ISearchConfig = {
     {
       type: 'input',
       label: '关键字',
-      prop: 'keywords',
+      prop: 'name',
       attrs: {
-        placeholder: '用户名/昵称/手机号',
+        placeholder: '请输入姓名',
         clearable: true,
         style: {
           width: '200px',
@@ -35,7 +35,7 @@ const searchConfig: ISearchConfig = {
     {
       type: 'date-picker',
       label: '创建时间',
-      prop: 'createAt',
+      prop: 'times',
       attrs: {
         type: 'daterange',
         'range-separator': '~',
@@ -48,18 +48,29 @@ const searchConfig: ISearchConfig = {
       },
     },
     {
-      type: 'input',
+      type: 'select',
       label: '教师旗下成员',
-      prop: 'keywords',
+      prop: 'teacherName',
       attrs: {
-        placeholder: '请输入教师姓名',
+        placeholder: '请选择教师姓名',
         clearable: true,
         style: {
           width: '200px',
         },
       },
+      options: [],
+      async initFn(colItem) {
+        // 到时候替换教师列表
+        colItem.options=[
+          { label: '启用', value: 1 },
+          { label: '禁用', value: 0 },
+        ]
+        // colItem.options = roleOptions.map((item) => {
+        //   return { label: item.label, value: item.value };
+        // });
+      },
     },
-  ],
-}
 
+]
+}
 export default searchConfig

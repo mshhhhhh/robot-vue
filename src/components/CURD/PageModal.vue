@@ -296,6 +296,8 @@ function setFormData(data: IObject) {
   for (const key in formData) {
     if (formData.hasOwnProperty(key) && key in data) {
       formData[key] = data[key]
+      console.log('formData', formData);
+
     }
   }
   if (data?.hasOwnProperty(pk)) {

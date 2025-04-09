@@ -1,7 +1,8 @@
 import axios from 'axios'
 import type { InternalAxiosRequestConfig, AxiosResponse } from 'axios'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { getToken } from '@/utils/auth.ts'
+import { getToken } from '@/utils/auth'
+console.log(import.meta.env.VITE_APP_API_URL);
 
 // 创建 axios 实例
 const service = axios.create({

@@ -903,6 +903,8 @@ function handleFilterChange(newFilters: any) {
     }
   }
   filterParams = { ...filterParams, ...filters }
+  console.log("角色筛选",filterParams);
+
   emit('filterChange', filterParams)
 }
 
@@ -914,7 +916,6 @@ function getFilterParams() {
 // 获取列表数据
 let lastFormData = {}
 function fetchPageData(formData: IObject = {}, isRestart = false) {
-  console.log('fetchPageData', formData);
   loading.value = true
   // 上一次搜索条件
   lastFormData = formData

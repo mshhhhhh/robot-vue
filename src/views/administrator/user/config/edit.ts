@@ -24,7 +24,7 @@ const modalConfig: IModalConfig = {
       rules: [{ required: true, message: "用户名不能为空", trigger: "blur" }],
       type: "input",
       attrs: {
-        placeholder: "请输入用户名",
+        placeholder: "无",
         readonly: true,
       },
 
@@ -35,7 +35,7 @@ const modalConfig: IModalConfig = {
       rules: [{ required: true, message: "姓名不能为空", trigger: "blur" }],
       type: "input",
       attrs: {
-        placeholder: "请输入用户姓名",
+        placeholder: "无",
       },
     },
     {
@@ -48,14 +48,14 @@ const modalConfig: IModalConfig = {
     },
     {
       label: "角色",
-      prop: "role",
+      prop: "roleIds",
       rules: [{ required: true, message: "用户角色不能为空", trigger: "blur" }],
       type: "select",
       attrs: {
-        placeholder: "请选择",
+        placeholder: "无",
         multiple: true,
       },
-      options: [{ label: "教师", value: 1 }, { label: "学生", value: 2 }, { label: "队长", value: 3 }],
+      options: [{ label: "教师", value: 2 }, { label: "学生", value: 4 }, { label: "队长", value: 3 }],
       initialValue: [],
     },
     {
@@ -75,7 +75,7 @@ const modalConfig: IModalConfig = {
         },
       ],
       attrs: {
-        placeholder: "请输入手机号码",
+        placeholder: "无",
         maxlength: 11,
       },
     },
@@ -96,7 +96,7 @@ const modalConfig: IModalConfig = {
       ],
       type: "input",
       attrs: {
-        placeholder: "请输入邮箱",
+        placeholder: "无",
         maxlength: 50,
       },
     },
@@ -112,27 +112,43 @@ const modalConfig: IModalConfig = {
       },
     },
     {
-      label: "学院专业",
-      prop: "schoolMajor",
+      label: "负责教师",
+      prop: "teacherName",
       type: "input",
       attrs: {
-        placeholder: "请输入学院专业",
+        placeholder: "无",
+      },
+    },
+    {
+      label: "学院",
+      prop: "institute",
+      type: "input",
+      attrs: {
+        placeholder: "无",
+      },
+    },
+    {
+      label: "专业",
+      prop: "major",
+      type: "input",
+      attrs: {
+        placeholder: "无",
       },
     },
     {
       label: "班级",
-      prop: "class",
+      prop: "grade",
       type: "input",
       attrs: {
-        placeholder: "请输入班级",
+        placeholder: "无",
       },
     },
     {
       label: "个人简介",
-      prop: "profile",
+      prop: "introduction",
       type: "input",
       attrs: {
-        placeholder: "请输入个人简介",
+        placeholder: "无",
         type: "textarea",
         maxlength: '500',
         showWordlimit: true,

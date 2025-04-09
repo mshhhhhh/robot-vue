@@ -10,12 +10,13 @@ function usePage() {
   // 搜索组件的搜索按钮-包含搜索组件和表格组件的检索条件
   function handleQueryClick(queryParams: IObject) {
     const filterParams = contentRef.value?.getFilterParams();//获取表格的过滤条件
+    console.log('搜索',{ ...queryParams, ...filterParams });
     contentRef.value?.fetchPageData({ ...queryParams, ...filterParams }, true);//fetchPageData带着参数请求接口获取表格数据
   }
   // 搜索组件的重置按钮-只是针对搜索组件的重置
   function handleResetClick(queryParams: IObject) {
     const filterParams = contentRef.value?.getFilterParams();
-    // contentRef.value?.fetchPageData({ ...queryParams, ...filterParams }, true);
+    contentRef.value?.fetchPageData({ ...queryParams, ...filterParams }, true);
   }
   // 新增
   function handleAddClick() {
@@ -43,10 +44,12 @@ function usePage() {
   function handleSearchClick() {
     searchRef.value?.toggleVisible();
   }
-  // 涮选数据
+  // 筛选数据
   function handleFilterChange(filterParams: IObject) {
     const queryParams = searchRef.value?.getQueryParams();
-    // contentRef.value?.fetchPageData({ ...queryParams, ...filterParams }, true);
+    console.log('筛选',{ ...queryParams, ...filterParams });
+
+    contentRef.value?.fetchPageData({ ...queryParams, ...filterParams }, true);
   }
 
   return {

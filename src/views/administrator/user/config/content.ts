@@ -126,17 +126,17 @@ const contentConfig: IContentConfig = {
       align: 'center',
       prop: 'role',
       width: 120,
-      columnKey: 'roleIds',
+      columnKey: 'roleId',
       filters: [],
       filterMultiple: true,
       filterJoin: ',',
       async initFn(colItem) {
         colItem.filters = [{
-          text: "老师",
-          value: "1",
+          text: "教师",
+          value: "2",
         }, {
           text: "学生",
-          value: "2",
+          value: "4",
         }, {
           text: "队长",
           value: "3",
@@ -179,7 +179,6 @@ const contentConfig: IContentConfig = {
           name: 'detail',
           text: '详情',
         },
-        'edit',
         'delete',
         {
           name: 'reset_pwd',
