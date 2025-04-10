@@ -204,6 +204,15 @@ const UserAPI = {
       method: "get",
     });
   },
+   /**
+   *  获取教师下拉列表
+   */
+   getTeachersOptions() {
+    return request({
+      url: `${USER_BASE_URL}/teachers`,
+      method: "get",
+    });
+  },
 };
 
 export default UserAPI;

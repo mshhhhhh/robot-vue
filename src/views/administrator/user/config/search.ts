@@ -1,5 +1,5 @@
 import type { ISearchConfig } from '@/components/CURD/types'
-
+import UserAPI from '@/api/user'
 const searchConfig: ISearchConfig = {
   pageName: 'sys:user',
   formItems: [
@@ -50,7 +50,7 @@ const searchConfig: ISearchConfig = {
     {
       type: 'select',
       label: '教师旗下成员',
-      prop: 'teacherName',
+      prop: 'teacherId',
       attrs: {
         placeholder: '请选择教师姓名',
         clearable: true,
@@ -60,14 +60,7 @@ const searchConfig: ISearchConfig = {
       },
       options: [],
       async initFn(colItem) {
-        // 到时候替换教师列表
-        colItem.options=[
-          { label: '启用', value: 1 },
-          { label: '禁用', value: 0 },
-        ]
-        // colItem.options = roleOptions.map((item) => {
-        //   return { label: item.label, value: item.value };
-        // });
+        colItem.options = await UserAPI.getTeachersOptions()
       },
     },
 
