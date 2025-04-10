@@ -25,12 +25,23 @@ export const constantRoutes: RouteRecordRaw[] = [
   },
 
   {
+    path: '/guide',
+    component: () => import('@/views/guidePage/index.vue'),
+    meta: { hidden: true },
+  },
+
+  // 默认首页改为 /guide
+  {
     path: '/',
+    redirect: '/guide',
+  },
+
+  {
+    path: '/dashboard',
     component: Layout,
-    redirect: '/dashboard',
     children: [
       {
-        path: 'dashboard',
+        path: '',
         component: () => import('@/views/dashboard/index.vue'),
         name: 'Dashboard',
         meta: { title: 'dashboard', icon: 'homepage', affix: true },

@@ -47,6 +47,15 @@ const AuthAPI = {
       method: 'get',
     })
   },
+  /** 注册接口*/
+  register(data: UserForm) {
+    return request<any, LoginResult>({
+      url: '/api/v1/users',
+      method: 'post',
+      data,
+    })
+  }
+
 }
 
 export default AuthAPI
@@ -61,6 +70,31 @@ export interface LoginData {
   captchaKey: string
   /** 验证码 */
   captchaCode: string
+}
+/** 注册请求参数 */
+export interface UserForm {
+  /** 学号/工号 */
+  username: string
+  /** 姓名 */
+  name: string
+    /** 性别 */
+    gender: number
+  /** 密码 */
+  password: string
+  /** 邮箱 */
+  email: string
+  /** 手机号 */
+  phone: string
+/** 学院 */
+  institute: string
+  /** 专业 */
+  major: string
+  /** 班级 */
+  grade: string
+  /** 个人简介 */
+  introduction: string
+
+
 }
 
 /** 登录响应 */
