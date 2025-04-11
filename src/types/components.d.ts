@@ -100,6 +100,7 @@ declare module 'vue' {
     SvgIcon: typeof import('./../components/SvgIcon/index.vue')['default']
     TagsView: typeof import('./../layout/components/TagsView/index.vue')['default']
     ThemeColorPicker: typeof import('./../layout/components/Settings/components/ThemeColorPicker.vue')['default']
+    Tree: typeof import('./../components/tree/index.vue')['default']
     UserProfile: typeof import('./../layout/components/NavBar/components/UserProfile.vue')['default']
     VisitTrend: typeof import('./../layout/components/AppMain/VisitTrend/index.vue')['default']
   }
