@@ -23,11 +23,7 @@
           {{ scope.row[scope.prop] == 1 ? '启用' : '禁用' }}
         </el-tag>
       </template>
-      <!-- 性别插槽 -->
-      <template #gender="scope">
-        {{ scope.row[scope.prop] === 1 ? '男' : '女' }}
-        <!-- <DictLabel v-model="scope.row[scope.prop]" code="gender" /> -->
-      </template>
+
       <!-- 手机号插槽 -->
       <template #mobile="scope">
         <el-text>{{ scope.row[scope.prop] }}</el-text>

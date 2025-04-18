@@ -1,6 +1,5 @@
 import UserAPI from '@/api/user'
-// import RoleAPI from "@/api/system/role";
-// import type { UserPageQuery } from "@/api/system/user";
+
 import type { IContentConfig } from '@/components/CURD/types'
 
 const contentConfig: IContentConfig = {
@@ -18,10 +17,10 @@ const contentConfig: IContentConfig = {
   indexAction: function (params) {
     // 获取列表数据
     // 新增变量
-    params.flag = 0;
+    params.flag = 0
     return UserAPI.getPage(params)
   },
-  deleteAction: UserAPI.deleteByIds,//删除数据
+  deleteAction: UserAPI.deleteByIds, //删除数据
   // importAction(file) {
   //   return UserAPI.import(1, file);
   // },
@@ -131,16 +130,20 @@ const contentConfig: IContentConfig = {
       filterMultiple: true,
       filterJoin: ',',
       async initFn(colItem) {
-        colItem.filters = [{
-          text: "教师",
-          value: "2",
-        }, {
-          text: "学生",
-          value: "4",
-        }, {
-          text: "队长",
-          value: "3",
-        }]
+        colItem.filters = [
+          {
+            text: '教师',
+            value: '2',
+          },
+          {
+            text: '学生',
+            value: '4',
+          },
+          {
+            text: '队长',
+            value: '3',
+          },
+        ]
       },
     },
     {

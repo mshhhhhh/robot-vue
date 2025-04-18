@@ -1,6 +1,4 @@
-import UserAPI from '@/api/user'
-// import RoleAPI from "@/api/system/role";
-// import type { UserPageQuery } from "@/api/system/user";
+import ResourceAPI from '@/api/equipment'
 import type { IContentConfig } from '@/components/CURD/types'
 
 const contentConfig: IContentConfig = {
@@ -16,7 +14,7 @@ const contentConfig: IContentConfig = {
     pageSizes: [10, 20, 30, 50],
   },
   indexAction: function (params) {
-    return UserAPI.getPage(params)
+    return ResourceAPI.getPage(params)
   },
   // deleteAction: UserAPI.deleteByIds,
   // importAction(file) {

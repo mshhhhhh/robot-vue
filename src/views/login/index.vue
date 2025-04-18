@@ -77,7 +77,7 @@
                     </el-form-item>
                   </el-tooltip>
                 </div>
-                <div class="inputBox">
+                <!-- <div class="inputBox">
                   <el-form-item prop="captchaCode">
                     <el-input
                       v-model="loginData.captchaCode"
@@ -91,7 +91,7 @@
 
                     <el-image :src="captchaBase64" class="captcha-img" @click="getCaptcha" />
                   </el-form-item>
-                </div>
+                </div> -->
                 <div class="inputBox">
                   <!-- 登录按钮 -->
                   <div
@@ -250,10 +250,7 @@ import AuthAPI, { type LoginData } from '@/api/auth'
 import { Search } from '@element-plus/icons-vue'
 import usePage from '@/components/CURD/usePage'
 import editModalConfig from './config/edit'
-const {
-  editModalRef,
-  handleSubmitClick,
-} = usePage()
+const { editModalRef, handleSubmitClick } = usePage()
 const userStore = useUserStore()
 const settingsStore = useSettingsStore()
 const dictStore = useDictStore()
@@ -363,7 +360,7 @@ function parseRedirect(): {
   url.searchParams.forEach((value, key) => {
     queryParams[key] = value
   })
-console.log("等",path, queryParams);
+  console.log('等', path, queryParams)
 
   return { path, queryParams }
 }

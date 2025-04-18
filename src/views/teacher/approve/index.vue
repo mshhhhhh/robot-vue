@@ -2,14 +2,7 @@
   <div class="approve-page">
     <div class="container">
       <div class="content">
-        <Card
-          v-for="(item, index) in cardList"
-          class="item"
-          :url="item.url"
-          :title="item.title"
-          :key="index"
-          @handleClick="handleClick"
-        />
+        <Card class="item" :spanList="cardList" @handleClick="handleClick" />
       </div>
     </div>
   </div>
@@ -26,7 +19,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import card1 from '@/assets/images/login-bg.jpg'
-import Card from './Card.vue'
+import Card from './components/index.vue'
 const cardList = [
   {
     url: card1,
