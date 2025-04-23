@@ -10,7 +10,6 @@ function usePage() {
   // 搜索组件的搜索按钮-包含搜索组件和表格组件的检索条件
   function handleQueryClick(queryParams: IObject) {
     const filterParams = contentRef.value?.getFilterParams() //获取表格的过滤条件
-    console.log('搜索', queryParams)
     contentRef.value?.fetchPageData({ ...queryParams, ...filterParams }, true) //fetchPageData带着参数请求接口获取表格数据
   }
   // 搜索组件的重置按钮-只是针对搜索组件的重置

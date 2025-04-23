@@ -1,5 +1,5 @@
 import request from "@/utils/request";
-
+import qs from 'qs';
 const USER_BASE_URL = "/api/v1/users";
 
 const UserAPI = {
@@ -25,6 +25,7 @@ const UserAPI = {
       url: `${USER_BASE_URL}/page`,
       method: "get",
       params: queryParams,
+      paramsSerializer: params => qs.stringify(params, { arrayFormat: 'repeat' })
     });
   },
 
@@ -204,10 +205,10 @@ const UserAPI = {
       method: "get",
     });
   },
-   /**
-   *  获取教师下拉列表
-   */
-   getTeachersOptions() {
+  /**
+  *  获取教师下拉列表
+  */
+  getTeachersOptions() {
     return request({
       url: `${USER_BASE_URL}/teachers`,
       method: "get",

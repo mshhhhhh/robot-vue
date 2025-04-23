@@ -39,24 +39,24 @@ const contentConfig: IContentConfig = {
   cols: [
     { type: 'selection', width: 50, align: 'center' },
     { label: '编号', align: 'center', prop: 'id', width: 100, show: false },
-    { label: '设备名称', align: 'center', prop: 'username' },
-    { label: '存放位置', align: 'center', prop: 'avatar', templet: 'image' },
-    { label: '总数量', align: 'center', prop: 'nickname', width: 120 },
+    { label: '设备名称', align: 'center', prop: 'name' },
+    { label: '存放位置', align: 'center', prop: 'location' },
+    { label: '总数量', align: 'center', prop: 'number', width: 120 },
     {
       label: '剩余数量',
       align: 'center',
-      prop: 'gender',
+      prop: 'remainNum',
       width: 100,
     },
     {
       label: '是否为消耗品',
       align: 'center',
-      prop: 'status',
+      prop: 'isSupplies',
       templet: 'custom',
       slotName: 'status',
     },
     { label: '录入时间', align: 'center', prop: 'createTime', width: 180 },
-    { label: '更新时间', align: 'center', prop: 'createTime', width: 180 },
+    { label: '更新时间', align: 'center', prop: 'updateTime', width: 180 },
     {
       label: '操作',
       align: 'center',
@@ -64,11 +64,7 @@ const contentConfig: IContentConfig = {
       width: 280,
       templet: 'tool',
       operat: [
-        {
-          icon: 'Document',
-          name: 'detail',
-          text: '详情',
-        },
+
         'edit',
         'delete',
       ],

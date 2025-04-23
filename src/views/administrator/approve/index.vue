@@ -8,13 +8,23 @@
   />
   <div class="approve-page">
     <el-tabs v-model="activeName" class="demo-tabs" @tab-click="handleClick">
-      <el-tab-pane :label="item.label" :name="item.value" v-for="(item, index) in tabsList" :key="index">
+      <el-tab-pane
+        :label="item.label"
+        :name="item.value"
+        v-for="(item, index) in tabsList"
+        :key="index"
+      >
         <el-card shadow="always">
           <div class="card-header">待审批</div>
           <div class="content">
             <el-popover placement="right" :width="400">
               <template #reference>
-                <div class="left"><img src="https://foruda.gitee.com/images/1723603502796844527/03cdca2a_716974.gif" alt="" /></div>
+                <div class="left">
+                  <img
+                    src="https://foruda.gitee.com/images/1723603502796844527/03cdca2a_716974.gif"
+                    alt=""
+                  />
+                </div>
               </template>
               <el-descriptions :column="2">
                 <el-descriptions-item label="姓名">kooriookami</el-descriptions-item>
@@ -53,13 +63,38 @@
 import type { TabsPaneContext } from 'element-plus'
 import usePage from '@/components/CURD/usePage'
 import searchConfig from './config/search'
-
-const { searchRef, handleQueryClick, handleResetClick } = usePage()
+import ApproveAPI from '@/api/approve'
+const { searchRef, handleResetClick } = usePage()
 const activeName = ref(0)
+const data = reactive({
+  pageNum: 1,
+  pageSize: 10,
+  dataList: [],
+})
 const handleClick = (tab: TabsPaneContext, event: Event) => {
   console.log(tab, event)
 }
-const tabsList = [{value: 0, label: '全部'}, {value: 1, label: '待审批'}, {value: 2, label: '已通过'}, {value: 3, label: '已拒绝'}]
+const tabsList = [
+  { value: 0, label: '全部' },
+  { value: 1, label: '待审批' },
+  { value: 2, label: '已通过' },
+  { value: 3, label: '已拒绝' },
+]
+const handleQueryClick = (queryParams) => {
+  console.log('审批', queryParams)
+  getList(queryParams)
+}
+const getList = async (val) => {
+  let params = {
+    flag: 0,
+    pageNum: data.pageNum,
+    pageSize: data.pageSize,
+    ...val,
+  }
+  const res = await ApproveAPI.getPage(params)
+  console.log('dfvufd', res)
+}
+getList('')
 </script>
 
 <style lang="scss" scoped>

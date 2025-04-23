@@ -11,7 +11,13 @@ const ResourceAPI = {
       params,
     })
   },
-
+  // 获取详情
+  getForm(resourceId: number) {
+    return request({
+      url: `${BASE_URL}/${resourceId}/form`,
+      method: 'get',
+    })
+  },
   /**
    * 添加用户
    *

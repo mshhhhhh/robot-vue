@@ -1,4 +1,4 @@
-// import DeptAPI from "@/api/system/dept";
+
 import type { ISearchConfig } from "@/components/CURD/types";
 
 const searchConfig: ISearchConfig = {
@@ -7,9 +7,9 @@ const searchConfig: ISearchConfig = {
     {
       type: "input",
       label: "关键字",
-      prop: "keywords",
+      prop: "title",
       attrs: {
-        placeholder: "请输入审批编号/标题",
+        placeholder: "请输入审批标题",
         clearable: true,
         style: {
           width: "200px",
@@ -19,7 +19,7 @@ const searchConfig: ISearchConfig = {
     {
       type: "date-picker",
       label: "创建时间",
-      prop: "createAt",
+      prop: "times",
       attrs: {
         type: "daterange",
         "range-separator": "~",
