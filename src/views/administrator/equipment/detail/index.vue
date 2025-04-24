@@ -22,16 +22,6 @@
           {{ scope.row[scope.prop] == true ? '是' : '否' }}
         </el-tag>
       </template>
-
-      <!-- 手机号插槽 -->
-      <template #mobile="scope">
-        <el-text>{{ scope.row[scope.prop] }}</el-text>
-        <copy-button
-          v-if="scope.row[scope.prop]"
-          :text="scope.row[scope.prop]"
-          style="margin-left: 2px"
-        />
-      </template>
     </page-content>
     <!-- 新增 -->
     <page-modal ref="addModalRef" :modal-config="addModalConfig" @submit-click="handleSubmitClick">
@@ -84,10 +74,6 @@ async function handleAddClick() {
 async function handleEditClick(row: IObject) {
   editModalRef.value?.handleDisabled(false)
   editModalRef.value?.setModalVisible()
-  // 加载部门下拉数据源
-  // editModalConfig.formItems[2]!.attrs!.data = await DeptAPI.getOptions();
-  // 加载角色下拉数据源
-  // editModalConfig.formItems[4]!.options = await RoleAPI.getOptions();
   // 根据id获取数据进行填充
   console.log('设备', row)
 

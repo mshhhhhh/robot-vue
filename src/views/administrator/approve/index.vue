@@ -7,94 +7,170 @@
     @reset-click="handleResetClick"
   />
   <div class="approve-page">
-    <el-tabs v-model="activeName" class="demo-tabs" @tab-click="handleClick">
+    <el-tabs v-model="activeName" class="demo-tabs">
       <el-tab-pane
         :label="item.label"
         :name="item.value"
         v-for="(item, index) in tabsList"
         :key="index"
       >
-        <el-card shadow="always">
-          <div class="card-header">待审批</div>
+        <el-card
+          shadow="always"
+          v-for="(item, index) in data.dataList"
+          :key="index"
+          v-if="data.dataList.length"
+        >
+          <div class="card-header">{{ formatStatus(item.status) }}</div>
           <div class="content">
             <el-popover placement="right" :width="400">
               <template #reference>
                 <div class="left">
-                  <img
-                    src="https://foruda.gitee.com/images/1723603502796844527/03cdca2a_716974.gif"
-                    alt=""
-                  />
+                  <img :src="item.avatar" alt="" />
                 </div>
               </template>
               <el-descriptions :column="2">
-                <el-descriptions-item label="姓名">kooriookami</el-descriptions-item>
-                <el-descriptions-item label="手机号">18100000000</el-descriptions-item>
-                <el-descriptions-item label="负责教师">Suzhou</el-descriptions-item>
+                <el-descriptions-item label="姓名">{{ item.name }}</el-descriptions-item>
+                <el-descriptions-item label="手机号">{{ item.mobile }}</el-descriptions-item>
+                <el-descriptions-item label="负责教师">{{ item.teacherName }}</el-descriptions-item>
                 <el-descriptions-item label="学号">
-                  <el-tag size="small">School</el-tag>
+                  <el-tag size="small">{{ item.username }}</el-tag>
                 </el-descriptions-item>
               </el-descriptions>
             </el-popover>
             <div class="right">
-              <el-descriptions title="待审批单号" :column="4">
+              <el-descriptions :title="item.title" :column="4">
                 <template #extra>
-                  <el-button type="success" plain>同意</el-button>
-                  <el-button type="danger" plain>拒绝</el-button>
+                  <el-button type="success" plain @click="handleApprove(item.id)">同意</el-button>
+                  <el-button type="danger" plain @click="handleReject(item.id)">拒绝</el-button>
                 </template>
-                <el-descriptions-item label="借用时间">kooriookami</el-descriptions-item>
-                <el-descriptions-item label="预计归还时间">18100000000</el-descriptions-item>
-                <el-descriptions-item label="借用设备名称">Suzhou</el-descriptions-item>
+                <el-descriptions-item label="申请时间">{{ item.createTime }}</el-descriptions-item>
+                <el-descriptions-item label="借用天数">{{ item.days }}</el-descriptions-item>
+                <el-descriptions-item label="借用设备名称">{{
+                  item.resourceName
+                }}</el-descriptions-item>
                 <el-descriptions-item label="借用设备总数">
-                  <el-tag size="small">School</el-tag>
+                  <el-tag size="small">{{ item.num }}</el-tag>
                 </el-descriptions-item>
                 <el-descriptions-item label="申请说明">
-                  No.1188, Wuzhong Avenue, Wuzhong District, Suzhou, Jiangsu Province
+                  {{ item.applyReason }}
                 </el-descriptions-item>
               </el-descriptions>
             </div>
           </div>
         </el-card>
+        <el-pagination
+          v-if="data.dataList.length"
+          v-model:current-page="data.pageNum"
+          v-model:page-size="data.pageSize"
+          class="mt-[20px] m-[10px]"
+          background
+          layout=" ->,total, prev, pager, next, jumper"
+          :total="data.total"
+          @current-change="handleCurrentChange"
+        />
+        <el-empty description="无数据" v-else style="height: calc(100vh - 300px)" />
       </el-tab-pane>
     </el-tabs>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { TabsPaneContext } from 'element-plus'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import usePage from '@/components/CURD/usePage'
 import searchConfig from './config/search'
 import ApproveAPI from '@/api/approve'
 const { searchRef, handleResetClick } = usePage()
-const activeName = ref(0)
+const activeName = ref('')
 const data = reactive({
   pageNum: 1,
   pageSize: 10,
+  total: 0,
   dataList: [],
 })
-const handleClick = (tab: TabsPaneContext, event: Event) => {
-  console.log(tab, event)
-}
+
 const tabsList = [
-  { value: 0, label: '全部' },
-  { value: 1, label: '待审批' },
-  { value: 2, label: '已通过' },
-  { value: 3, label: '已拒绝' },
+  { value: '', label: '全部' },
+  { value: '0', label: '待审批' },
+  { value: '1', label: '已通过' },
+  { value: '2', label: '已拒绝' },
 ]
+const statusMap = {
+  '0': '待审批',
+  '1': '已通过',
+  '2': '已拒绝',
+}
+// 分页
+const handleCurrentChange = (currentPage: number) => {
+  getList(currentPage)
+}
+const formatStatus = (status: string | number) => {
+  return statusMap[status] || '未知状态'
+}
 const handleQueryClick = (queryParams) => {
   console.log('审批', queryParams)
   getList(queryParams)
 }
+watch(activeName, (val) => {
+  console.log('切换后 activeName 变成：', val)
+  getList('')
+})
 const getList = async (val) => {
   let params = {
+    status: activeName.value,
     flag: 0,
     pageNum: data.pageNum,
     pageSize: data.pageSize,
     ...val,
   }
   const res = await ApproveAPI.getPage(params)
-  console.log('dfvufd', res)
+  console.log('审批', res.list)
+  data.dataList = res.list
+  data.total = res.total
 }
 getList('')
+const handleApprove = (id) => {
+  ElMessageBox.confirm('确定同意该申请？', '提示', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    type: 'warning',
+  }).then(async () => {
+    const res = await ApproveAPI.approveForm(id)
+    console.log('审批通过', res)
+    if (res.code === 200) {
+      ElMessage({
+        type: 'success',
+        message: '审批通过成功',
+      })
+      getList('')
+    } else {
+      ElMessage({
+        type: 'info',
+        message: '审批通过失败',
+      })
+    }
+  })
+}
+const handleReject = (id) => {
+  ElMessageBox.confirm('确定拒绝该申请？', '提示', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    type: 'warning',
+  }).then(async () => {
+    const res = await ApproveAPI.refuseForm(id)
+
+    if (res.code === 200) {
+      ElMessage({
+        type: 'success',
+        message: '审批拒绝成功',
+      })
+    } else {
+      ElMessage({
+        type: 'info',
+        message: '审批拒绝失败',
+      })
+    }
+  })
+}
 </script>
 
 <style lang="scss" scoped>

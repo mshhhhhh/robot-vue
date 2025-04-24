@@ -9,7 +9,7 @@ const contentConfig: IContentConfig = {
   },
   pagination: {
     background: true,
-    layout: '->,prev,pager,next,jumper,total,sizes',
+    layout: '->,total, prev, pager, next, jumper',
     // pageSize: 10,
     pageSizes: [10, 20, 30, 50],
   },
@@ -63,11 +63,7 @@ const contentConfig: IContentConfig = {
       fixed: 'right',
       width: 280,
       templet: 'tool',
-      operat: [
-
-        'edit',
-        'delete',
-      ],
+      operat: ['edit', 'delete'],
     },
   ],
 }
