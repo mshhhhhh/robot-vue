@@ -72,6 +72,14 @@
       </el-tab-pane>
     </el-tabs>
   </div>
+  <el-dialog v-model="dialogFormVisible" title="删除" width="500">
+    <template #footer>
+      <div class="dialog-footer">
+        <el-button @click="dialogFormVisible = false">取消</el-button>
+        <el-button type="primary" @click="handelDelect"> 确定 </el-button>
+      </div>
+    </template>
+  </el-dialog>
 </template>
 
 <script setup lang="ts">
@@ -81,6 +89,8 @@ import searchConfig from './config/search'
 import ApproveAPI from '@/api/approve'
 const { searchRef, handleResetClick } = usePage()
 const activeName = ref('')
+const dialogFormVisible = ref(false)
+const approveId = ref(0)
 const data = reactive({
   pageNum: 1,
   pageSize: 10,
@@ -123,11 +133,10 @@ const getList = async (val) => {
     ...val,
   }
   const res = await ApproveAPI.getPage(params)
-  console.log('审批', res.list)
-  data.dataList = res.list
-  data.total = res.total
+  data.dataList = res.data.list
+  data.total = res.data.total
 }
-getList('')
+
 const handleApprove = (id) => {
   ElMessageBox.confirm('确定同意该申请？', '提示', {
     confirmButtonText: '确定',
@@ -150,27 +159,27 @@ const handleApprove = (id) => {
     }
   })
 }
-const handleReject = (id) => {
-  ElMessageBox.confirm('确定拒绝该申请？', '提示', {
-    confirmButtonText: '确定',
-    cancelButtonText: '取消',
-    type: 'warning',
-  }).then(async () => {
-    const res = await ApproveAPI.refuseForm(id)
-
-    if (res.code === 200) {
-      ElMessage({
-        type: 'success',
-        message: '审批拒绝成功',
-      })
-    } else {
-      ElMessage({
-        type: 'info',
-        message: '审批拒绝失败',
-      })
-    }
-  })
+const handelDelect = async () => {
+  const res = await ApproveAPI.refuseForm(approveId.value)
+  if (res.code === 200) {
+    ElMessage({
+      type: 'success',
+      message: '审批拒绝成功',
+    })
+  } else {
+    ElMessage({
+      type: 'info',
+      message: '审批拒绝失败',
+    })
+  }
 }
+const handleReject = (id) => {
+  dialogFormVisible.value = true
+  approveId.value = id
+}
+onMounted(() => {
+  getList('')
+})
 </script>
 
 <style lang="scss" scoped>

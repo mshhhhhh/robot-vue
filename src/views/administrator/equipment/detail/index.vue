@@ -35,9 +35,6 @@
       :modal-config="editModalConfig"
       @submit-click="handleSubmitClick"
     >
-      <template #gender="scope">
-        <Dict v-model="scope.formData[scope.prop]" code="gender" v-bind="scope.attrs" />
-      </template>
     </page-modal>
   </div>
 </template>
@@ -50,6 +47,7 @@ import contentConfig from './config/content' //获取表格配置
 import searchConfig from './config/search'
 import editModalConfig from './config/edit'
 import addModalConfig from './config/add'
+import { log } from 'node:console'
 const {
   searchRef,
   contentRef,
@@ -75,9 +73,8 @@ async function handleEditClick(row: IObject) {
   editModalRef.value?.handleDisabled(false)
   editModalRef.value?.setModalVisible()
   // 根据id获取数据进行填充
-  console.log('设备', row)
-
   const data = await ResourceAPI.getForm(row.id)
+  console.log('编辑', row, data)
   editModalRef.value?.setFormData(data)
 }
 // 其他工具栏

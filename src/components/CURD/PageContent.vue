@@ -903,7 +903,7 @@ function handleFilterChange(newFilters: any) {
     }
   }
   filterParams = { ...filterParams, ...filters }
-  console.log("角色筛选",filterParams);
+  console.log('角色筛选', filterParams)
 
   emit('filterChange', filterParams)
 }
@@ -966,25 +966,24 @@ function exportPageData(formData: IObject = {}) {
 }
 // 浏览器保存文件
 function saveXlsx(fileData: BlobPart, fileName: string) {
-  const fileType =
-    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8";
+  const fileType = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8'
 
-  const blob = new Blob([fileData], { type: fileType });
-  const downloadUrl = window.URL.createObjectURL(blob);
+  const blob = new Blob([fileData], { type: fileType })
+  const downloadUrl = window.URL.createObjectURL(blob)
 
-  const downloadLink = document.createElement("a");
-  downloadLink.href = downloadUrl;
-  downloadLink.download = fileName;
+  const downloadLink = document.createElement('a')
+  downloadLink.href = downloadUrl
+  downloadLink.download = fileName
 
-  document.body.appendChild(downloadLink);
-  downloadLink.click();
+  document.body.appendChild(downloadLink)
+  downloadLink.click()
 
-  document.body.removeChild(downloadLink);
-  window.URL.revokeObjectURL(downloadUrl);
+  document.body.removeChild(downloadLink)
+  window.URL.revokeObjectURL(downloadUrl)
 }
 
 // 暴露的属性和方法
-defineExpose({ exportPageData, getFilterParams,fetchPageData })
+defineExpose({ exportPageData, getFilterParams, fetchPageData })
 </script>
 
 <style lang="scss" scoped></style>

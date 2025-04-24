@@ -31,7 +31,7 @@ function usePage() {
   function handleSubmitClick() {
     //根据检索条件刷新列表数据
     const queryParams = searchRef.value?.getQueryParams()
-    // contentRef.value?.fetchPageData(queryParams, true);
+    contentRef.value?.fetchPageData(queryParams, true);
   }
   // 导出
   function handleExportClick() {

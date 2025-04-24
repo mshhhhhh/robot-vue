@@ -16,7 +16,7 @@ const contentConfig: IContentConfig = {
   indexAction: function (params) {
     return ResourceAPI.getPage(params)
   },
-  // deleteAction: UserAPI.deleteByIds,
+  deleteAction: ResourceAPI.delete,
   // importAction(file) {
   //   return UserAPI.import(1, file);
   // },
@@ -39,9 +39,9 @@ const contentConfig: IContentConfig = {
   cols: [
     { type: 'selection', width: 50, align: 'center' },
     { label: '编号', align: 'center', prop: 'id', width: 100, show: false },
-    { label: '设备名称', align: 'center', prop: 'name' },
-    { label: '存放位置', align: 'center', prop: 'location' },
-    { label: '总数量', align: 'center', prop: 'number', width: 120 },
+    { label: '设备名称', align: 'center', prop: 'name', width: 100, },
+    { label: '存放位置', align: 'center', prop: 'location', width: 100, },
+    { label: '总数量', align: 'center', prop: 'number', width: 100 },
     {
       label: '剩余数量',
       align: 'center',
@@ -54,6 +54,7 @@ const contentConfig: IContentConfig = {
       prop: 'isSupplies',
       templet: 'custom',
       slotName: 'status',
+      width: 200,
     },
     { label: '录入时间', align: 'center', prop: 'createTime', width: 180 },
     { label: '更新时间', align: 'center', prop: 'updateTime', width: 180 },

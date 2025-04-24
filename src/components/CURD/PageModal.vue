@@ -252,6 +252,7 @@ const formData = reactive<IObject>({})
 const formRules: FormRules = {}
 const formDisable = ref(false)
 const prepareFuncs = []
+
 for (const item of formItems) {
   item.initFn && item.initFn(item)
   formData[item.prop] = item.initialValue ?? ''
@@ -296,8 +297,7 @@ function setFormData(data: IObject) {
   for (const key in formData) {
     if (formData.hasOwnProperty(key) && key in data) {
       formData[key] = data[key]
-      console.log('formData', formData);
-
+      console.log('formData', formData)
     }
   }
   if (data?.hasOwnProperty(pk)) {
@@ -312,6 +312,8 @@ function setFormItemData(key: string, value: any) {
 
 // 显示modal
 function setModalVisible(data: IObject = {}) {
+  console.log('执行力')
+
   modalVisible.value = true
   // nextTick解决赋值后重置表单无效问题
   nextTick(() => {
@@ -348,6 +350,7 @@ const handleSubmit = useThrottleFn(() => {
 // 隐藏弹窗
 function handleClose() {
   modalVisible.value = false
+  console.log('handleClose', modalVisible.value)
 }
 
 // 关闭弹窗

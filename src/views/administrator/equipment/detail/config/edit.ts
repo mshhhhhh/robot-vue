@@ -1,4 +1,4 @@
-// import UserAPI, { type UserForm } from "@/api/system/user";
+import ResourceAPI from "@/api/equipment";
 import type { IModalConfig } from "@/components/CURD/types";
 import { DeviceEnum } from "@/enums/DeviceEnum";
 import { useAppStore } from "@/store";
@@ -11,11 +11,11 @@ const modalConfig: IModalConfig = {
     size: useAppStore().device === DeviceEnum.MOBILE ? "80%" : 500,
   },
   pk: "id",
-  // formAction: function (data) {
-  //   return UserAPI.update(data.id as number, data);
-  // },
+  formAction: function (data) {
+
+    return ResourceAPI.update(data.id as number, data);
+  },
   beforeSubmit(data) {
-    console.log("提交之前处理", data);
   },
   formItems: [
     {
@@ -52,7 +52,7 @@ const modalConfig: IModalConfig = {
       attrs: {
         activeText: "是",
         inactiveText: "否",
-        activeValue: false,
+        activeValue: true,
         inactiveValue: false,
       },
     },

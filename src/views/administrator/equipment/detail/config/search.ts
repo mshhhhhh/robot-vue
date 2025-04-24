@@ -1,25 +1,29 @@
-// import DeptAPI from "@/api/system/dept";
+import ResourceAPI from "@/api/equipment";
 import type { ISearchConfig } from "@/components/CURD/types";
 
 const searchConfig: ISearchConfig = {
   pageName: "sys:user",
   formItems: [
     {
-      type: "input",
-      label: "关键字",
-      prop: "keywords",
+      type: 'select',
+      label: '设备列表',
+      prop: 'name',
       attrs: {
-        placeholder: "请输入设备名称",
+        placeholder: '请选择设备名称',
         clearable: true,
         style: {
-          width: "200px",
+          width: '200px',
         },
+      },
+      options: [],
+      async initFn(colItem) {
+        colItem.options = await ResourceAPI.getSelect()
       },
     },
     {
       type: "select",
       label: "是否为消耗品",
-      prop: "status",
+      prop: "isSupplies",
       attrs: {
         placeholder: "全部",
         clearable: true,
@@ -28,14 +32,14 @@ const searchConfig: ISearchConfig = {
         },
       },
       options: [
-        { label: "启用", value: 1 },
-        { label: "禁用", value: 0 },
+        { label: "是", value: 1 },
+        { label: "否", value: 0 },
       ],
     },
     {
       type: "date-picker",
       label: "录入时间",
-      prop: "createAt",
+      prop: "times",
       attrs: {
         type: "daterange",
         "range-separator": "~",
@@ -46,6 +50,7 @@ const searchConfig: ISearchConfig = {
           width: "240px",
         },
       },
+
     },
   ],
 };
