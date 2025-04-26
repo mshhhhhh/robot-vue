@@ -19,6 +19,7 @@
           v-for="(item, index) in data.dataList"
           :key="index"
           v-if="data.dataList.length"
+          style="margin-bottom: 10px"
         >
           <div class="card-header">{{ formatStatus(item.status) }}</div>
           <div class="content">
@@ -40,8 +41,20 @@
             <div class="right">
               <el-descriptions :title="item.title" :column="4">
                 <template #extra>
-                  <el-button type="success" plain @click="handleApprove(item.id)">同意</el-button>
-                  <el-button type="danger" plain @click="handleReject(item.id)">拒绝</el-button>
+                  <el-button
+                    type="success"
+                    plain
+                    @click="handleApprove(item.id)"
+                    :disabled="item.status !== 0"
+                    >同意</el-button
+                  >
+                  <el-button
+                    type="danger"
+                    plain
+                    @click="handleReject(item.id)"
+                    :disabled="item.status !== 0"
+                    >拒绝</el-button
+                  >
                 </template>
                 <el-descriptions-item label="申请时间">{{ item.createTime }}</el-descriptions-item>
                 <el-descriptions-item label="借用天数">{{ item.days }}</el-descriptions-item>
@@ -73,6 +86,7 @@
     </el-tabs>
   </div>
   <el-dialog v-model="dialogFormVisible" title="删除" width="500">
+    <el-input v-model="data.textarea" :rows="2" type="textarea" placeholder="请输入拒绝理由" />
     <template #footer>
       <div class="dialog-footer">
         <el-button @click="dialogFormVisible = false">取消</el-button>
@@ -96,6 +110,7 @@ const data = reactive({
   pageSize: 10,
   total: 0,
   dataList: [],
+  textarea: '',
 })
 
 const tabsList = [
@@ -117,7 +132,6 @@ const formatStatus = (status: string | number) => {
   return statusMap[status] || '未知状态'
 }
 const handleQueryClick = (queryParams) => {
-  console.log('审批', queryParams)
   getList(queryParams)
 }
 watch(activeName, (val) => {
@@ -133,8 +147,10 @@ const getList = async (val) => {
     ...val,
   }
   const res = await ApproveAPI.getPage(params)
-  data.dataList = res.data.list
-  data.total = res.data.total
+  data.dataList = res.list
+  console.log('列表数据', res)
+
+  data.total = res.total
 }
 
 const handleApprove = (id) => {

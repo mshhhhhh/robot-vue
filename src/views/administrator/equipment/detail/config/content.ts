@@ -10,23 +10,18 @@ const contentConfig: IContentConfig = {
   pagination: {
     background: true,
     layout: '->,total, prev, pager, next, jumper',
-    // pageSize: 10,
-    pageSizes: [10, 20, 30, 50],
+    pageSize: 20,
+    pageSizes: [20, 40, 60, 80],
   },
   indexAction: function (params) {
     return ResourceAPI.getPage(params)
   },
   deleteAction: ResourceAPI.delete,
-  // importAction(file) {
-  //   return UserAPI.import(1, file);
-  // },
-  // exportAction: UserAPI.export,
-  // importTemplate: UserAPI.downloadTemplate,
-  importsAction(data) {
-    // 模拟导入数据
-    console.log('importsAction', data)
-    return Promise.resolve()
+  importAction(file) {
+    return ResourceAPI.import(file);
   },
+  // exportAction: UserAPI.export,
+  importTemplate: ResourceAPI.template,
   // exportsAction: async function (params) {
   //   // 模拟获取到的是全量数据
   //   const res = await UserAPI.getPage(params);

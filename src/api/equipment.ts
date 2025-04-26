@@ -1,7 +1,7 @@
 import request from '@/utils/request'
 import qs from 'qs';
 const BASE_URL = '/api/v1/resource'
-
+const BASE_URL_RECORD = '/api/v1/userResource'
 const ResourceAPI = {
   // 获取设备列表
   getPage(params) {
@@ -49,32 +49,32 @@ const ResourceAPI = {
       method: 'get',
     })
   },
-  // // 导入设备列表
-  // import(file) {
-  //   const formData = new FormData();
-  //   formData.append('file', file);
-  //   return request({
-  //     url: `${BASE_URL}/import`,
-  //     method: 'post',
-  //     data: formData,
-  //   })
-  // },
-  // // 下载导入模板
-  // downloadTemplate() {
-  //   return request({
-  //     url: `${BASE_URL}/import/template`,
-  //     method: 'get',
-  //     responseType: 'blob',
-  //   })
-  // // 导出设备列表
-  // exportPageData(params) {
-  //   return request({
-  //     url: `${BASE_URL}/export`,
-  //     method: 'get',
-  //     responseType: 'blob',
-  //     params,
-  //   })
-  // }
+  // 导入设备模板
+  template() {
+    return request({
+      url: `${BASE_URL}/template`,
+      method: 'get',
+      responseType: 'blob',
+    })
+  },
+  // 导入设备
+  import(file: FormData) {
+    return request({
+      url: `${BASE_URL}/import`,
+      method: 'post',
+      data: file, // 直接将 FormData 作为 data 传递
+      // 注意不要手动设置 'Content-Type'，浏览器会自动设置 multipart/form-data
+    })
+  },
+  // 设备借用记录
+  getRecordPage(params) {
+    return request({
+      url: `${BASE_URL_RECORD}/page`,
+      method: 'get',
+      params,
+      paramsSerializer: params => qs.stringify(params, { arrayFormat: 'repeat' })
+    })
+  }
 
 }
 

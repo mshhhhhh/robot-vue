@@ -1,29 +1,57 @@
 <template>
-  <el-dialog v-model="props.show" title="Shipping address" width="800">
-    <div v-if="props.type === 'detail'">
-      <el-table :data="gridData">
-        <el-table-column property="date" label="Date" width="150" />
-        <el-table-column property="name" label="Name" width="200" />
-        <el-table-column property="address" label="Address" />
+  <el-dialog v-model="props.show" title="成员信息" width="800" v-if="props.type === 'detail'">
+    <div>
+      <el-table :data="props.data">
+        <el-table-column property="username" label="学号" />
+        <el-table-column property="name" label="姓名" />
+        <el-table-column property="email" label="邮箱" />
+        <el-table-column property="mobile" label="手机号" />
+        <el-table-column property="gender" label="性别">
+          <template #default="scope">
+            <span>
+              {{ scope.row.gender ? '男' : '女' }}
+            </span>
+          </template>
+        </el-table-column>
+        <el-table-column property="isCaptain" label="是否为队长">
+          <template #default="scope">
+            <span>
+              {{ scope.row.isCaptain ? '是' : '否' }}
+            </span>
+          </template>
+        </el-table-column>
       </el-table>
     </div>
-    <div v-else-if="props.type === 'edit'">
-      <el-form :model="form">
-        <el-form-item label="Promotion name" :label-width="formLabelWidth">
-          <el-input v-model="form.name" autocomplete="off" />
+    <template #footer>
+      <div class="dialog-footer">
+        <el-button type="primary" @click="handleClose"> 关闭 </el-button>
+      </div>
+    </template>
+  </el-dialog>
+  <el-dialog
+    v-model="props.show"
+    :title="props.type === 'edit' ? '修改项目信息' : '新增项目信息'"
+    width="800"
+    v-if="props.type === 'edit' || 'add'"
+  >
+    <div>
+      <el-form :model="form" :rules="rules" ref="formRef">
+        <el-form-item label="项目名称" prop="name">
+          <el-input v-model="form.name" />
         </el-form-item>
-        <el-form-item label="Zones" :label-width="formLabelWidth">
-          <el-select v-model="form.region" placeholder="Please select a zone">
-            <el-option label="Zone No.1" value="shanghai" />
-            <el-option label="Zone No.2" value="beijing" />
-          </el-select>
+
+        <el-form-item label="项目人数" prop="num">
+          <el-input v-model="form.num" />
+        </el-form-item>
+
+        <el-form-item label="项目简介" prop="introduction">
+          <el-input v-model="form.introduction" />
         </el-form-item>
       </el-form>
     </div>
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="handleClose">Cancel</el-button>
-        <el-button type="primary" @click="handleClose"> Confirm </el-button>
+        <el-button type="primary" @click="handleSubmit"> 确定 </el-button>
       </div>
     </template>
   </el-dialog>
@@ -31,6 +59,7 @@
 
 <script lang="ts" setup>
 import { reactive, ref } from 'vue'
+import ProjectAPI from '@/api/project'
 const props = defineProps({
   show: {
     type: Boolean,
@@ -40,46 +69,69 @@ const props = defineProps({
     type: String,
     default: '',
   },
+  data: {
+    type: Array,
+    default: () => [],
+  },
+  dataInfo: {
+    type: Object,
+    default: () => ({}),
+  },
+  id: {
+    type: String,
+    default: '',
+  },
 })
-console.log(props.show, props.type)
+console.log('props', props)
 
-const emit = defineEmits(['close'])
+const emit = defineEmits(['close', 'update'])
 const handleClose = () => {
   emit('close')
 }
-const formLabelWidth = '140px'
 
+const formRef = ref()
 const form = reactive({
   name: '',
-  region: '',
-  date1: '',
-  date2: '',
-  delivery: false,
-  type: [],
-  resource: '',
-  desc: '',
+  num: '',
+  introduction: '',
 })
-
-const gridData = ref([
-  {
-    date: '2016-05-02',
-    name: 'John Smith',
-    address: 'No.1518,  Jinshajiang Road, Putuo District',
+watch(
+  () => props.dataInfo,
+  (newVal) => {
+    form.name = newVal.name || ''
+    form.num = newVal.num || ''
+    form.introduction = newVal.introduction || ''
   },
-  {
-    date: '2016-05-04',
-    name: 'John Smith',
-    address: 'No.1518,  Jinshajiang Road, Putuo District',
-  },
-  {
-    date: '2016-05-01',
-    name: 'John Smith',
-    address: 'No.1518,  Jinshajiang Road, Putuo District',
-  },
-  {
-    date: '2016-05-03',
-    name: 'John Smith',
-    address: 'No.1518,  Jinshajiang Road, Putuo District',
-  },
-])
+  { immediate: true },
+)
+const rules = {
+  name: [{ required: true, message: '请输入项目名称', trigger: 'blur' }],
+  num: [{ required: true, message: '请输入项目人数', trigger: 'blur' }],
+  introduction: [{ required: true, message: '请输入项目简介', trigger: 'blur' }],
+}
+const handleSubmit = () => {
+  formRef.value.validate(async (valid) => {
+    if (valid) {
+      if (props.id) {
+        await ProjectAPI.editProject(props.id, form)
+        handleClose()
+        emit('update')
+        ElMessage({
+          message: '修改成功',
+          type: 'success',
+        })
+      } else {
+        await ProjectAPI.addProject(form)
+        handleClose()
+        emit('update')
+        ElMessage({
+          message: '添加成功',
+          type: 'success',
+        })
+      }
+    } else {
+      console.log('校验不通过')
+    }
+  })
+}
 </script>

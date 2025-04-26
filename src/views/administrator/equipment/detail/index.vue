@@ -63,10 +63,6 @@ const {
 // 新增
 async function handleAddClick() {
   addModalRef.value?.setModalVisible()
-  // 加载部门下拉数据源
-  // addModalConfig.formItems[2]!.attrs!.data = await DeptAPI.getOptions();
-  // 加载角色下拉数据源
-  // addModalConfig.formItems[4]!.options = await RoleAPI.getOptions();
 }
 // 编辑
 async function handleEditClick(row: IObject) {

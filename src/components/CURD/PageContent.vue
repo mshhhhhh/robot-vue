@@ -388,7 +388,7 @@
     <el-dialog
       v-model="importModalVisible"
       :align-center="true"
-      title="导入数据"
+      title="导入设备数据"
       width="600px"
       style="padding-right: 0"
       @close="handleCloseImportModal"
@@ -571,6 +571,7 @@ function handleToolbar(name: string) {
     case 'delete':
       handleDelete()
       break
+    // 这个
     case 'import':
       handleOpenImportModal(true)
       break
@@ -705,14 +706,18 @@ function handleFileExceed(files: File[]) {
 // 下载导入模板
 function handleDownloadTemplate() {
   const importTemplate = props.contentConfig.importTemplate
+  console.log('importTemplate', importTemplate)
+
   if (typeof importTemplate === 'string') {
     window.open(importTemplate)
   } else if (typeof importTemplate === 'function') {
     importTemplate().then((response) => {
       const fileData = response.data
-      const fileName = decodeURI(
-        response.headers['content-disposition'].split(';')[1].split('=')[1],
-      )
+      console.log('headers:', response.headers)
+      // const fileName = decodeURI(
+      //   response.headers['content-disposition'].split(';')[1].split('=')[1],
+      // )
+      const fileName = '设备导入模板.xlsx' // 默认名
       saveXlsx(fileData, fileName)
     })
   } else {
@@ -746,11 +751,28 @@ function handleImport() {
     ElMessage.error('未配置importAction')
     return
   }
-  importAction(importFormData.files[0].raw as File).then(() => {
-    ElMessage.success('导入数据成功')
-    handleCloseImportModal()
-    handleRefresh(true)
+  if (importFormData.files.length === 0) {
+    ElMessage.error('请先选择一个文件')
+    return
+  }
+  console.log(importFormData.files[0])
+  const formData = new FormData()
+  formData.append('file', importFormData.files[0].raw)
+
+  // 替换成你自己的上传接口地址
+  fetch('http://121.36.211.137:8990/api/v1/resource/import', {
+    method: 'POST',
+    body: formData,
   })
+    .then((res) => res.json())
+    .then((data) => {
+      ElMessage.success('导入数据成功')
+      handleCloseImportModal()
+      handleRefresh(true)
+    })
+    .catch(() => {
+      ElMessage.error('上传失败')
+    })
 }
 // 导入
 function handleImports() {

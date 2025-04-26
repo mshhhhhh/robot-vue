@@ -60,18 +60,18 @@ export interface IContentConfig<T = any> {
   // 页面名称(参与组成权限标识,如sys:user:xxx)
   pageName: string;
   // table组件属性
-   //   Omit<T, K> 是 TypeScript 提供的 工具类型，它的作用是 从 T 类型中移除 K 指定的属性。
+  //   Omit<T, K> 是 TypeScript 提供的 工具类型，它的作用是 从 T 类型中移除 K 指定的属性。
   // 这里 Omit<TableProps<any>, "data"> 表示 去除 TableProps<any> 类型中的 "data" 属性，即 table 配置项不能包含 data 属性。
   table?: Omit<TableProps<any>, "data">;
   // pagination组件属性
   pagination?:
-    | boolean
-    | Partial<
-        Omit<
-          PaginationProps,
-          "v-model:page-size" | "v-model:current-page" | "total" | "currentPage"
-        >
-      >;
+  | boolean
+  | Partial<
+    Omit<
+      PaginationProps,
+      "v-model:page-size" | "v-model:current-page" | "total" | "currentPage"
+    >
+  >;
   // 列表的网络请求函数(需返回promise)
   // indexAction: (queryParams: T) => Promise<any>;
   indexAction?: (queryParams: T) => any;
@@ -101,7 +101,7 @@ export interface IContentConfig<T = any> {
   // 导入模板
   importTemplate?: string | (() => Promise<any>);
   // 后端导入的网络请求函数(需返回promise)
-  importAction?: (file: File) => Promise<any>;
+  importAction?: (file) => Promise<any>;
   // 前端导入的网络请求函数(需返回promise)
   importsAction?: (data: IObject[]) => Promise<any>;
   // 主键名(默认为id)
@@ -113,12 +113,12 @@ export interface IContentConfig<T = any> {
     | "import"
     | "export"
     | {
-        auth: string;
-        icon?: string;
-        name: string;
-        text: string;
-        type?: "primary" | "success" | "warning" | "danger" | "info";
-      }
+      auth: string;
+      icon?: string;
+      name: string;
+      text: string;
+      type?: "primary" | "success" | "warning" | "danger" | "info";
+    }
   >;
   // 表格工具栏右侧图标
   defaultToolbar?: Array<
@@ -128,11 +128,11 @@ export interface IContentConfig<T = any> {
     | "exports"
     | "search"
     | {
-        name: string;
-        icon: string;
-        title?: string;
-        auth?: string;
-      }
+      name: string;
+      icon: string;
+      title?: string;
+      auth?: string;
+    }
   >;
   // table组件列属性(额外的属性templet,operat,slotName)
   cols: Array<{
@@ -147,17 +147,17 @@ export interface IContentConfig<T = any> {
     show?: boolean;
     // 模板插槽类型
     templet?:
-      | "image"
-      | "list"
-      | "url"
-      | "switch"
-      | "input"
-      | "price"
-      | "percent"
-      | "icon"
-      | "date"
-      | "tool"
-      | "custom";
+    | "image"
+    | "list"
+    | "url"
+    | "switch"
+    | "input"
+    | "price"
+    | "percent"
+    | "icon"
+    | "date"
+    | "tool"
+    | "custom";
     // image模板相关参数
     imageWidth?: number;
     imageHeight?: number;
@@ -179,13 +179,13 @@ export interface IContentConfig<T = any> {
       | "edit"
       | "delete"
       | {
-          auth?: string;//权限标识
-          icon?: string;
-          name: string;
-          text: string;
-          type?: "primary" | "success" | "warning" | "danger" | "info";
-          render?: (row: IObject) => boolean;//按钮根据条件显示
-        }
+        auth?: string;//权限标识
+        icon?: string;
+        name: string;
+        text: string;
+        type?: "primary" | "success" | "warning" | "danger" | "info";
+        render?: (row: IObject) => boolean;//按钮根据条件显示
+      }
     >;
     // filter值拼接符
     filterJoin?: string;
@@ -222,16 +222,16 @@ export type IForm = Partial<Omit<FormProps, "model" | "rules">>;
 export type IFormItems<T = any> = Array<{
   // 组件类型(如input,select,radio,custom等，默认input)
   type?:
-    | "input"
-    | "select"
-    | "radio"
-    | "switch"
-    | "checkbox"
-    | "tree-select"
-    | "date-picker"
-    | "input-number"
-    | "text"
-    | "custom";
+  | "input"
+  | "select"
+  | "radio"
+  | "switch"
+  | "checkbox"
+  | "tree-select"
+  | "date-picker"
+  | "input-number"
+  | "text"
+  | "custom";
   // 组件属性
   attrs?: IObject;
   // 组件可选项(适用于select,radio,checkbox组件)

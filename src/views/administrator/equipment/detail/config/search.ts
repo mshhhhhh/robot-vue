@@ -1,12 +1,12 @@
-import ResourceAPI from "@/api/equipment";
+
 import type { ISearchConfig } from "@/components/CURD/types";
 
 const searchConfig: ISearchConfig = {
   pageName: "sys:user",
   formItems: [
     {
-      type: 'select',
-      label: '设备列表',
+      type: 'input',
+      label: '关键字',
       prop: 'name',
       attrs: {
         placeholder: '请选择设备名称',
@@ -15,10 +15,7 @@ const searchConfig: ISearchConfig = {
           width: '200px',
         },
       },
-      options: [],
-      async initFn(colItem) {
-        colItem.options = await ResourceAPI.getSelect()
-      },
+
     },
     {
       type: "select",
