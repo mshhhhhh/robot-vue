@@ -37,7 +37,7 @@
             <v-chart :option="getGaugeOption(item.process)" style="width: 90%; height: 90%" />
           </div>
 
-          <div class="content-bottom">
+          <div class="content-bottom" style="z-index: 9999">
             <el-button type="primary" plain @click="handleClick('detail', item.id)">详情</el-button>
             <el-button
               type="info"
@@ -57,7 +57,7 @@
               type="warning"
               plain
               @click="handleClick('archive', item.id)"
-              :disabled="item.status === 0"
+              v-if="item.process === 100"
               >归档</el-button
             >
             <el-button
@@ -169,12 +169,14 @@ const isShow = ref(false)
 const dataList = ref([])
 const projectId = ref(0)
 const handleClick = (val, val1) => {
-  isShow.value = true
   projectId.value = val1
+  console.log('startProject', val1)
   if (val === 'detail') {
+    isShow.value = true
     type.value = 'detail'
     getPersonList()
   } else if (val === 'edit') {
+    isShow.value = true
     type.value = 'edit'
     getDetail()
   } else if (val === 'delete') {
@@ -182,8 +184,11 @@ const handleClick = (val, val1) => {
     deleteProject()
   } else if (val === 'archive') {
     type.value = 'archive'
+    archiveProject()
   } else if (val === 'start') {
+    isShow.value = true
     type.value = 'start'
+    console.log('startProject', val1)
   }
 }
 const handleClose = () => {
@@ -249,16 +254,9 @@ const startProject = (id) => {
 }
 
 // 归档项目
-const archiveProject = (id) => {
-  return new Promise((resolve, reject) => {
-    ProjectAPI.archiveProject(id)
-      .then((res) => {
-        resolve(res)
-      })
-      .catch((error) => {
-        reject(error)
-      })
-  })
+const archiveProject = async () => {
+  await ProjectAPI.archiveProject(projectId.value)
+  getList()
 }
 
 // 删除项目
@@ -303,6 +301,7 @@ onMounted(() => {
   position: absolute;
   right: -15px;
   top: 20px;
+  z-index: 99;
 }
 
 .project-info-page {
@@ -311,5 +310,8 @@ onMounted(() => {
 }
 .content-top {
   display: flex;
+}
+:deep(.el-button) {
+  z-index: 999 !important;
 }
 </style>

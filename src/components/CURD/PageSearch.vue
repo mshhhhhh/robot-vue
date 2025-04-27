@@ -1,6 +1,6 @@
 <template>
   <el-card
-    v-show="visible||isfixed"
+    v-show="visible || isfixed"
     v-hasPerm="[`${searchConfig.pageName}:query`]"
     shadow="never"
     class="mb-[10px]"
@@ -116,130 +116,127 @@
 </template>
 
 <script setup lang="ts">
-import type { FormInstance } from "element-plus";
-import { reactive, ref } from "vue";
-import type { IObject, ISearchConfig } from "./types";
+import type { FormInstance } from 'element-plus'
+import { reactive, ref } from 'vue'
+import type { IObject, ISearchConfig } from './types'
 
 // 定义接收的属性
 const props = defineProps<{
-  searchConfig: ISearchConfig;
-}>();
+  searchConfig: ISearchConfig
+}>()
 // 自定义事件
 const emit = defineEmits<{
-  queryClick: [queryParams: IObject];
-  resetClick: [queryParams: IObject];
-}>();
-const queryFormRef = ref<FormInstance>();
+  queryClick: [queryParams: IObject]
+  resetClick: [queryParams: IObject]
+}>()
+const queryFormRef = ref<FormInstance>()
 // 是否显示
-const visible = ref(false);
+const visible = ref(false)
 // 是否固定
-const isfixed = ref(props.searchConfig.fixed ?? false);
+const isfixed = ref(props.searchConfig.fixed ?? false)
 // 响应式的formItems
-const formItems = reactive(props.searchConfig.formItems);
+const formItems = reactive(props.searchConfig.formItems)
 // 是否可展开/收缩
-const isExpandable = ref(props.searchConfig.isExpandable ?? true);
+const isExpandable = ref(props.searchConfig.isExpandable ?? true)
 // 是否已展开
-const isExpand = ref(false);
+const isExpand = ref(false)
 // 表单项展示数量，若可展开，超出展示数量的表单项隐藏
 const showNumber = computed(() => {
   if (isExpandable.value === true) {
-    return props.searchConfig.showNumber ?? 3;
+    return props.searchConfig.showNumber ?? 2
   } else {
-    return formItems.length;
+    return formItems.length
   }
-});
-
+})
 
 // 搜索表单数据
-const queryParams = reactive<IObject>({});
-const inputTagMap = reactive<IObject>({});
+const queryParams = reactive<IObject>({})
+const inputTagMap = reactive<IObject>({})
 for (const item of formItems) {
-  item.initFn && item.initFn(item);
-  if (item.type === "input-tag") {
+  item.initFn && item.initFn(item)
+  if (item.type === 'input-tag') {
     inputTagMap[item.prop] = {
       data: Array.isArray(item.initialValue) ? item.initialValue : [],
       inputVisible: false,
-      inputValue: "",
+      inputValue: '',
       inputRef: null,
       buttonAttrs: {
-        size: item.attrs?.size ?? "default",
-        btnText: item.attrs?.btnText ?? "+ New Tag",
-        style: "color: #b0b2b7",
+        size: item.attrs?.size ?? 'default',
+        btnText: item.attrs?.btnText ?? '+ New Tag',
+        style: 'color: #b0b2b7',
       },
       inputAttrs: {
-        size: item.attrs?.size ?? "default",
+        size: item.attrs?.size ?? 'default',
         clearable: item.attrs?.clearable ?? false,
-        style: "width: 150px",
+        style: 'width: 150px',
       },
       tagAttrs: {
-        size: item.attrs?.size ?? "default",
+        size: item.attrs?.size ?? 'default',
       },
-    };
+    }
     queryParams[item.prop] = computed({
       get() {
-        return typeof item.attrs?.join === "string"
+        return typeof item.attrs?.join === 'string'
           ? inputTagMap[item.prop].data.join(item.attrs.join)
-          : inputTagMap[item.prop].data;
+          : inputTagMap[item.prop].data
       },
       set(value) {
         // resetFields时会被调用
         inputTagMap[item.prop].data =
-          typeof item.attrs?.join === "string"
-            ? value.split(item.attrs.join).filter((item: any) => item !== "")
-            : value;
+          typeof item.attrs?.join === 'string'
+            ? value.split(item.attrs.join).filter((item: any) => item !== '')
+            : value
       },
-    });
+    })
   } else {
-    queryParams[item.prop] = item.initialValue ?? "";
+    queryParams[item.prop] = item.initialValue ?? ''
   }
 }
 
 // 重置操作
 function handleReset() {
   // resetFields()-element-plus组件库form组件的重置方法
-  queryFormRef.value?.resetFields();
-  emit("resetClick", queryParams);
+  queryFormRef.value?.resetFields()
+  emit('resetClick', queryParams)
 }
 
 // 查询操作
 function handleQuery() {
-
-  emit("queryClick", queryParams);
+  emit('queryClick', queryParams)
 }
-
 
 // 获取分页数据
 function getQueryParams() {
-  return queryParams;
+  return queryParams
 }
 
 // 显示/隐藏 SearchForm
 function toggleVisible() {
-  visible.value = !visible.value;
+  visible.value = !visible.value
 }
 
 // 关闭标签
 function handleCloseTag(prop: string, tag: string) {
-  inputTagMap[prop].data.splice(inputTagMap[prop].data.indexOf(tag), 1);
+  inputTagMap[prop].data.splice(inputTagMap[prop].data.indexOf(tag), 1)
 }
 // 添加标签
 function handleInputConfirm(prop: string) {
   if (inputTagMap[prop].inputValue) {
-    inputTagMap[prop].data.push(inputTagMap[prop].inputValue);
+    inputTagMap[prop].data.push(inputTagMap[prop].inputValue)
   }
-  inputTagMap[prop].inputVisible = false;
-  inputTagMap[prop].inputValue = "";
+  inputTagMap[prop].inputVisible = false
+  inputTagMap[prop].inputValue = ''
 }
 // 显示标签输入框
 function handleShowInput(prop: string) {
-  inputTagMap[prop].inputVisible = true;
+  inputTagMap[prop].inputVisible = true
   nextTick(() => {
-    inputTagMap[prop].inputRef.focus();
-  });
+    inputTagMap[prop].inputRef.focus()
+  })
 }
 
 // 暴露的属性和方法
-defineExpose({ getQueryParams, toggleVisible });
+defineExpose({ getQueryParams, toggleVisible })
 </script>
 
 <style lang="scss" scoped></style>

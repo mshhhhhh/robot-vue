@@ -5,13 +5,23 @@ const props = defineProps({
     default: () => [],
   },
 })
+const emits = defineEmits(['handleClick'])
+const Click = (title: string) => {
+  console.log(title)
+  emits('handleClick', title)
+}
 </script>
 
 <template>
   <div style="width: 100%">
     <div class="container">
       <div class="content">
-        <div v-for="(item, index) in props.spanList" :key="index" class="card">
+        <div
+          v-for="(item, index) in props.spanList"
+          :key="index"
+          class="card"
+          @click="Click(item.title)"
+        >
           <div
             class="card-content"
             :style="`background-image: url(${item.url}); background-size: 100% 100%;`"

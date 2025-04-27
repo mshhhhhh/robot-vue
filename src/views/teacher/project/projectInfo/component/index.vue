@@ -32,7 +32,7 @@
     v-model="props.show"
     :title="props.type === 'edit' ? '修改项目信息' : '新增项目信息'"
     width="800"
-    v-if="props.type === 'edit' || 'add'"
+    v-if="props.type === 'edit' || props.type === 'add'"
   >
     <div>
       <el-form :model="form" :rules="rules" ref="formRef">
@@ -49,6 +49,24 @@
         </el-form-item>
       </el-form>
     </div>
+    <template #footer>
+      <div class="dialog-footer">
+        <el-button type="primary" @click="handleSubmit"> 确定 </el-button>
+      </div>
+    </template>
+  </el-dialog>
+  <el-dialog v-model="props.show" width="800" v-if="props.type === 'start'">
+    <el-steps
+      style="max-width: 600px"
+      :space="200"
+      :active="2"
+      finish-status="success"
+      align-center
+    >
+      <el-step title="Done" />
+      <el-step title="Processing" />
+      <el-step title="Step 3" />
+    </el-steps>
     <template #footer>
       <div class="dialog-footer">
         <el-button type="primary" @click="handleSubmit"> 确定 </el-button>

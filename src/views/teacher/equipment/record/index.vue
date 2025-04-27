@@ -8,8 +8,13 @@
     />
   </div>
 
-  <div class="record-container" v-infinite-scroll="load"  style="overflow: auto">
-    <el-timeline >
+  <div
+    class="record-container"
+    v-infinite-scroll="load"
+    style="overflow: auto"
+    v-if="dataList.length"
+  >
+    <el-timeline>
       <el-timeline-item
         :timestamp="item.date"
         v-for="(item, index) in dataList"
@@ -20,152 +25,134 @@
       >
         <div style="display: flex; flex-wrap: wrap">
           <el-card shadow="hover" v-for="(item1, index) in item.list" :key="index">
-            <el-descriptions
-              :title="`审批单号: ${item1.id}`"
-              direction="vertical"
-              border
-              style="margin-top: 20px"
-            >
+            <el-descriptions direction="vertical" border style="margin-top: 20px">
               <template #extra>
-                <el-button type="danger" :disabled="item1.status === '已归还'">催还</el-button>
+                <el-button type="danger" :disabled="item1.isReturn !== 0">催还</el-button>
               </template>
               <el-descriptions-item :rowspan="2" :width="140" label="头像" align="center">
                 <el-image style="width: 100px; height: 100px" :src="item1.avatar" />
               </el-descriptions-item>
               <el-descriptions-item label="姓名">{{ item1.name }}</el-descriptions-item>
               <el-descriptions-item label="电话"
-                >{{ item1.phone }}
-                <copy-button
-                    :text="item1.phone"
-                  style="margin-left: 2px"
+                >{{ item1.phone }} <copy-button :text="item1.phone" style="margin-left: 2px"
               /></el-descriptions-item>
               <el-descriptions-item label="负责老师"
-                ><el-tag size="small" type="warning">{{ item1.teacher }}</el-tag></el-descriptions-item
+                ><el-tag size="small" type="warning">{{
+                  item1.teacherName
+                }}</el-tag></el-descriptions-item
               >
-              <el-descriptions-item label="学号"> {{ item1.studentNum }} </el-descriptions-item>
-              <el-descriptions-item label="设备名称"> {{ item1.device }} </el-descriptions-item>
+              <el-descriptions-item label="学号"> {{ item1.username }} </el-descriptions-item>
+              <el-descriptions-item label="设备名称">
+                {{ item1.resourceName }}
+              </el-descriptions-item>
               <el-descriptions-item label="是否为消耗品">
-                <el-tag size="small" type="danger">{{ item1.consumable }}</el-tag>
+                <el-tag size="small" type="danger">{{ item1.isSupplies }}</el-tag>
               </el-descriptions-item>
               <el-descriptions-item label="借用数量">
                 <el-tag size="small">{{ item1.borrowNum }}</el-tag>
               </el-descriptions-item>
-              <el-descriptions-item label="借用时间"> {{ item1.borrowTime }} </el-descriptions-item>
-              <el-descriptions-item label="预计归还时间">
-                {{ item1.predictTime }}
+              <el-descriptions-item label="借用时间"> {{ item1.createTime }} </el-descriptions-item>
+              <el-descriptions-item label="借用天数">
+                {{ item1.borrowNum }}
               </el-descriptions-item>
               <el-descriptions-item label="实际归还时间">
-                {{ item1.returnTime }}
+                {{ item1.actualReturnTime }}
               </el-descriptions-item>
-              <el-descriptions-item label="借用状态"> {{ item1.status }} </el-descriptions-item>
-              <el-descriptions-item label="借用原因"> {{ item1.reason }} </el-descriptions-item>
+              <el-descriptions-item label="借用状态">
+                {{ item1.isReturn === 0 ? '未归还' : item1.isReturn === 1 ? '已归还' : '无需归还' }}
+              </el-descriptions-item>
+              <el-descriptions-item label="借用原因">
+                {{ item1.borrowReason }}
+              </el-descriptions-item>
             </el-descriptions>
           </el-card>
         </div>
       </el-timeline-item>
     </el-timeline>
+    <el-pagination
+      v-bind="pagination"
+      :total="page.total"
+      @size-change="handleSizeChange"
+      @current-change="handleCurrentChange"
+    />
   </div>
+  <el-empty description="无数据" v-else style="height: calc(100vh - 300px)" />
 </template>
 
 <script setup>
 import usePage from '@/components/CURD/usePage'
 import searchConfig from './config/search'
-const { searchRef, handleQueryClick, handleResetClick } = usePage()
-const dataList = [
-  {
-    date: '2024-05-01',
-    list: [
-      {
-        id: 1,
-        avatar: 'https://cube.elemecdn.com/0/88/03b0d39583f48206768a7534e55bcpng.png',
-        name: '张三',
-        phone: '18100000000',
-        teacher: '李四',
-        studentNum: '20030506',
-        device: '电子秤',
-        consumable: '是',
-        borrowNum: '7',
-        borrowTime: '2024-05-01',
-        predictTime: '2024-06-01',
-        returnTime: '2024-06-01',
-        status: '未归还',
-        reason: '借用电子秤',
-      },
-      {
-        id: 2,
-        avatar: 'https://cube.elemecdn.com/0/88/03b0d39583f48206768a7534e55bcpng.png',
-        name: '张三',
-        phone: '18100000000',
-        teacher: '李四',
-        studentNum: '20030506',
-        device: '电子秤',
-        consumable: '是',
-        borrowNum: '7',
-        borrowTime: '2024-05-01',
-        predictTime: '2024-06-01',
-        returnTime: '2024-06-01',
-        status: '未归还',
-        reason: '借用电子秤',
-      },
-      {
-        id: 3,
-        avatar: 'https://cube.elemecdn.com/0/88/03b0d39583f48206768a7534e55bcpng.png',
-        name: '张三',
-        phone: '18100000000',
-        teacher: '李四',
-        studentNum: '20030506',
-        device: '电子秤',
-        consumable: '是',
-        borrowNum: '7',
-        borrowTime: '2024-05-01',
-        predictTime: '2024-06-01',
-        returnTime: '2024-06-01',
-        status: '未归还',
-        reason: '借用电子秤',
-      },
-    ],
-  },
-  {
-    date: '2024-05-02',
-    list: [
-      {
-        id: 1,
-        avatar: 'https://cube.elemecdn.com/0/88/03b0d39583f48206768a7534e55bcpng.png',
-        name: '张三',
-        phone: '18100000000',
-        teacher: '李四',
-        studentNum: '20030506',
-        device: '电子秤',
-        consumable: '是',
-        borrowNum: '7',
-        borrowTime: '2024-05-01',
-        predictTime: '2024-06-01',
-        returnTime: '2024-06-01',
-        status: '未归还',
-        reason: '借用电子秤',
-      },
-      {
-        id: 2,
-        avatar: 'https://cube.elemecdn.com/0/88/03b0d39583f48206768a7534e55bcpng.png',
-        name: '张三',
-        phone: '18100000000',
-        teacher: '李四',
-        studentNum: '20030506',
-        device: '电子秤',
-        consumable: '是',
-        borrowNum: '7',
-        borrowTime: '2024-05-01',
-        predictTime: '2024-06-01',
-        returnTime: '2024-06-01',
-        status: '未归还',
-        reason: '借用电子秤',
-      },
-    ],
-  },
-]
-const load = () => {
-  console.log('load');
+import ResourceAPI from '@/api/equipment'
+const { searchRef } = usePage()
+const dataList = ref([])
+const pagination = {
+  background: true,
+  layout: '->, prev, pager, next, jumper,total',
+  pageSizes: [10, 20, 30, 50],
 }
+const page = reactive({
+  currentPage: 1,
+  pageSize: 10,
+  total: 10,
+})
+const handleSizeChange = (size) => {
+  page.pageSize = size
+}
+
+const handleCurrentChange = (page) => {
+  console.log('page', page)
+  page.currentPage = page
+}
+const load = () => {
+  console.log('load')
+}
+function groupByDate(list) {
+  const map = {}
+
+  list.forEach((item) => {
+    const date = item.createTime.split(' ')[0].split('T')[0] // 提取日期部分
+    const newItem = { ...item, createTime: date }
+
+    if (!map[date]) {
+      map[date] = []
+    }
+
+    map[date].push(newItem)
+  })
+
+  return Object.entries(map).map(([date, list]) => ({
+    date,
+    list,
+  }))
+}
+
+const getList = async (queryParams) => {
+  const { currentPage, pageSize } = page
+  const params = {
+    page: currentPage,
+    size: pageSize,
+    ...queryParams,
+  }
+  const res = await ResourceAPI.getRecordPage(params)
+
+  dataList.value = groupByDate(res.list)
+  console.log('dataList', dataList.value)
+  page.total = res.total
+}
+// 搜索
+const handleQueryClick = (queryParams) => {
+  console.log('queryParams', queryParams)
+  getList(queryParams)
+}
+// 重置
+const handleResetClick = (queryParams) => {
+  console.log('queryParams', queryParams)
+  getList(queryParams)
+}
+
+onMounted(() => {
+  getList()
+})
 </script>
 
 <style lang="scss" scoped>
@@ -176,17 +163,17 @@ const load = () => {
 
 .record-container {
   margin: 20px;
-  height: 750px;
+  height: calc(100vh - 240px);
   padding: 20px;
   background-color: #fff;
   :deep(.el-card) {
-    width: 780px;
+    width: 49%;
     margin-bottom: 10px;
   }
   :deep(.el-card:nth-child(odd)) {
     margin-right: 10px; /* 你可以根据需要调整右边距的值 */
   }
-  :deep(.el-timeline-item__timestamp.is-top){
+  :deep(.el-timeline-item__timestamp.is-top) {
     font-size: 20px;
     font-weight: bold;
   }

@@ -1,14 +1,14 @@
 import type { ISearchConfig } from '@/components/CURD/types'
-
+import UserAPI from '@/api/user'
 const searchConfig: ISearchConfig = {
   pageName: 'sys:user',
   formItems: [
     {
       type: 'input',
       label: '关键字',
-      prop: 'keywords',
+      prop: 'name',
       attrs: {
-        placeholder: '用户名/昵称/手机号',
+        placeholder: '请输入姓名',
         clearable: true,
         style: {
           width: '200px',
@@ -34,8 +34,8 @@ const searchConfig: ISearchConfig = {
     },
     {
       type: 'date-picker',
-      label: '加入时间',
-      prop: 'createAt',
+      label: '创建时间',
+      prop: 'times',
       attrs: {
         type: 'daterange',
         'range-separator': '~',
@@ -47,7 +47,8 @@ const searchConfig: ISearchConfig = {
         },
       },
     },
-  ],
-}
 
+
+  ]
+}
 export default searchConfig

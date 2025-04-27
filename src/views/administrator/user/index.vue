@@ -96,9 +96,9 @@ async function handleOperatClick(data: IOperatData) {
         ElMessage.warning('密码至少需要6位字符，请重新输入')
         return false
       }
-      // UserAPI.resetPassword(data.row.id, value).then(() => {
-      //   ElMessage.success("密码重置成功，新密码是：" + value);
-      // });
+      UserAPI.resetPassword(data.row.id, value).then(() => {
+        ElMessage.success('密码重置成功，新密码是：' + value)
+      })
     })
   } else if (data.name === 'detail') {
     // 禁用表单编辑

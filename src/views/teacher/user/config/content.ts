@@ -1,6 +1,5 @@
 import UserAPI from '@/api/user'
-// import RoleAPI from "@/api/system/role";
-// import type { UserPageQuery } from "@/api/system/user";
+
 import type { IContentConfig } from '@/components/CURD/types'
 
 const contentConfig: IContentConfig = {
@@ -17,11 +16,11 @@ const contentConfig: IContentConfig = {
   },
   indexAction: function (params) {
     // 获取列表数据
-    console.log('indexAction分页获取数据', params)
-
+    // 新增变量
+    params.flag = 1
     return UserAPI.getPage(params)
   },
-  deleteAction: UserAPI.deleteByIds,//删除数据
+  deleteAction: UserAPI.deleteByIds, //删除数据
   // importAction(file) {
   //   return UserAPI.import(1, file);
   // },
@@ -112,7 +111,7 @@ const contentConfig: IContentConfig = {
     { label: '编号', align: 'center', prop: 'id', width: 100, show: false },
     { label: '用户名', align: 'center', prop: 'username' },
     { label: '头像', align: 'center', prop: 'avatar', templet: 'image' },
-    { label: '姓名', align: 'center', prop: 'nickname', width: 120 },
+    { label: '姓名', align: 'center', prop: 'name', width: 120 },
     {
       label: '性别',
       align: 'center',
@@ -121,31 +120,30 @@ const contentConfig: IContentConfig = {
       templet: 'custom',
       slotName: 'gender',
     },
-    // { label: "部门", align: "center", prop: "deptName", width: 120 },
     {
       label: '角色',
       align: 'center',
-      prop: 'roleNames',
+      prop: 'role',
       width: 120,
-      columnKey: 'roleIds',
+      columnKey: 'roleId',
       filters: [],
       filterMultiple: true,
       filterJoin: ',',
       async initFn(colItem) {
-        colItem.filters=[{
-          text: "老师",
-          value: "1",
-        }, {
-          text: "学生",
-          value: "2",
-        }, {
-          text: "队长",
-          value: "3",
-        }]
-        // const roleOptions = await RoleAPI.getOptions();
-        // colItem.filters = roleOptions.map((item) => {
-        //   return { text: item.label, value: item.value };
-        // });
+        colItem.filters = [
+          {
+            text: '教师',
+            value: '2',
+          },
+          {
+            text: '学生',
+            value: '4',
+          },
+          {
+            text: '队长',
+            value: '3',
+          },
+        ]
       },
     },
     {
@@ -171,7 +169,7 @@ const contentConfig: IContentConfig = {
       templet: 'custom',
       slotName: 'status',
     },
-    { label: '加入时间', align: 'center', prop: 'createTime', width: 180 },
+    { label: '创建时间', align: 'center', prop: 'createTime', width: 180 },
     {
       label: '操作',
       align: 'center',
@@ -185,6 +183,7 @@ const contentConfig: IContentConfig = {
           text: '详情',
         },
         'delete',
+
       ],
     },
   ],

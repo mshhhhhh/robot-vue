@@ -56,13 +56,19 @@ const ProjectAPI = {
         })
     },
     // 归档项目
-    archiveProject(id) {
+    archiveProject(projectId) {
         return request({
-            url: `${BASE_URL}/archive/${id}`,
+            url: `${BASE_URL}/archive/${projectId}`,
             method: 'post',
         })
+    },
+    // 获取项目统计
+    getProjectStatistics() {
+        return request({
+            url: `${BASE_URL}/getTotal`,
+            method: 'get',
+        })
     }
-
 }
 
 export default ProjectAPI
