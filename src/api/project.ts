@@ -68,6 +68,14 @@ const ProjectAPI = {
             url: `${BASE_URL}/getTotal`,
             method: 'get',
         })
+    },
+    // 学生项目
+    getMyProject(params) {
+        return request({
+            url: `${BASE_URL}/getMyProject`,
+            method: 'get',
+            params
+        })
     }
 }
 
