@@ -360,11 +360,11 @@
                 :value="ExportsOriginEnum.SELECTED"
                 :disabled="selectionData.length <= 0"
               />
-              <el-option
+              <!-- <el-option
                 label="全量数据 (所有分页的数据)"
                 :value="ExportsOriginEnum.REMOTE"
                 :disabled="contentConfig.exportsAction === undefined"
-              />
+              /> -->
             </el-select>
           </el-form-item>
           <el-form-item label="字段" prop="fields">

@@ -20,6 +20,26 @@
             </span>
           </template>
         </el-table-column>
+        <el-table-column label="操作">
+          <template #default="scope">
+            <el-popover placement="left-start" width="600" trigger="click">
+              <template #reference>
+                <el-button type="text" @click="handleClick(scope.row)">查看任务</el-button>
+              </template>
+              <el-table :data="tableData" style="width: 100%">
+                <el-table-column prop="name" label="名称" width="180" />
+                <el-table-column prop="description" label="描述" />
+                <el-table-column prop="status" label="状态">
+                  <template #default="{ row }">
+                    <el-tag :type="row.status === 0 ? 'success' : 'info'">
+                      {{ row.status === 0 ? '进行中' : '已完成' }}
+                    </el-tag>
+                  </template>
+                </el-table-column>
+              </el-table>
+            </el-popover>
+          </template>
+        </el-table-column>
       </el-table>
     </div>
     <template #footer>
@@ -150,6 +170,13 @@ const handleSubmit = () => {
     } else {
       console.log('校验不通过')
     }
+  })
+}
+const tableData = ref([])
+const handleClick = async (row) => {
+  await ProjectAPI.getPersonTask(props.id, row.id).then((res) => {
+    console.log(res)
+    tableData.value = res
   })
 }
 </script>

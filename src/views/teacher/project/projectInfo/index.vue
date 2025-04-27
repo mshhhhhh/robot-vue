@@ -30,6 +30,9 @@
                 <el-descriptions-item label="归档时间" span="2">
                   {{ item.archivedTime || '-' }}
                 </el-descriptions-item>
+                <el-descriptions-item label="项目介绍" :span="2">
+                  {{ item.introduction || '-' }}
+                </el-descriptions-item>
               </el-descriptions>
             </div>
           </div>

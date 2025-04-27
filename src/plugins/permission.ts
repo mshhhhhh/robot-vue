@@ -38,7 +38,7 @@ export function setupPermission() {
             // 生成动态路由
             const dynamicRoutes = await permissionStore.generateRoutes()
             dynamicRoutes.forEach((route: RouteRecordRaw) => router.addRoute(route))
-            next({ ...to, replace: true })
+            await router.replace(to.fullPath)
           } catch (error) {
             console.error(error)
             // 路由加载失败，重置 token 并重定向到登录页

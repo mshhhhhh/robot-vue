@@ -1,6 +1,6 @@
 <template>
   <section class="app-main" :style="{ height: appMainHeight }">
-    <router-view>
+    <router-view :key="$route.path">
       <template #default="{ Component, route }">
         <transition enter-active-class="animate__animated animate__fadeIn" mode="out-in">
           <keep-alive :include="cachedViews">

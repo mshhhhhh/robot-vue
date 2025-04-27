@@ -87,6 +87,13 @@ const ProjectAPI = {
             method: 'post',
         })
     },
+    // 获取成员任务
+    getPersonTask(projectId, studentId) {
+        return request({
+            url: `${BASE_URL}/getTaskDetail/${projectId}/${studentId}`,
+            method: 'get',
+        })
+    },
 }
 
 export default ProjectAPI

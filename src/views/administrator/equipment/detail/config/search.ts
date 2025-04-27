@@ -9,7 +9,7 @@ const searchConfig: ISearchConfig = {
       label: '关键字',
       prop: 'name',
       attrs: {
-        placeholder: '请选择设备名称',
+        placeholder: '请输入设备名称',
         clearable: true,
         style: {
           width: '200px',

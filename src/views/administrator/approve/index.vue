@@ -101,7 +101,7 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import usePage from '@/components/CURD/usePage'
 import searchConfig from './config/search'
 import ApproveAPI from '@/api/approve'
-const { searchRef, handleResetClick } = usePage()
+const { searchRef } = usePage()
 const activeName = ref('')
 const dialogFormVisible = ref(false)
 const approveId = ref(0)
@@ -148,11 +148,12 @@ const getList = async (val) => {
   }
   const res = await ApproveAPI.getPage(params)
   data.dataList = res.list
-  console.log('列表数据', res)
-
   data.total = res.total
 }
-
+const handleResetClick = () => {
+  activeName.value = ''
+  getList('')
+}
 const handleApprove = (id) => {
   ElMessageBox.confirm('确定同意该申请？', '提示', {
     confirmButtonText: '确定',

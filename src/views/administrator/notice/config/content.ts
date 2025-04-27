@@ -15,8 +15,6 @@ const contentConfig: IContentConfig = {
   },
   indexAction: function (params) {
     // 获取列表数据
-    console.log('indexActi通知on', params);
-
     return NoticeAPI.getPage(params)
   },
   deleteAction: NoticeAPI.delete, //删除数据

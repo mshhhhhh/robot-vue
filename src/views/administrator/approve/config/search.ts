@@ -8,7 +8,7 @@ const searchConfig: ISearchConfig = {
       label: '关键字',
       prop: 'title',
       attrs: {
-        placeholder: '请输入审批标题',
+        placeholder: '请输入借用设备/借用人',
         clearable: true,
         style: {
           width: '200px',

@@ -36,18 +36,18 @@ export const constantRoutes: RouteRecordRaw[] = [
     redirect: '/guide',
   },
 
-  {
-    path: '/dashboard',
-    component: Layout,
-    children: [
-      {
-        path: '',
-        component: () => import('@/views/dashboard/index.vue'),
-        name: 'Dashboard',
-        meta: { title: 'dashboard', icon: 'homepage', affix: true },
-      },
-    ],
-  },
+  // {
+  //   path: '/dashboard',
+  //   component: Layout,
+  //   children: [
+  //     {
+  //       path: '',
+  //       component: () => import('@/views/dashboard/index.vue'),
+  //       name: 'Dashboard',
+  //       meta: { title: 'dashboard', icon: 'homepage', affix: true },
+  //     },
+  //   ],
+  // },
 ]
 
 /**

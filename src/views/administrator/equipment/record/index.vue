@@ -27,7 +27,12 @@
           <el-card shadow="hover" v-for="(item1, index) in item.list" :key="index">
             <el-descriptions direction="vertical" border style="margin-top: 20px">
               <template #extra>
-                <el-button type="danger" :disabled="item1.isReturn !== 0">催还</el-button>
+                <el-button
+                  type="danger"
+                  :disabled="item1.isReturn !== 0"
+                  @click="handleReturnClick(item1.id)"
+                  >催还</el-button
+                >
               </template>
               <el-descriptions-item :rowspan="2" :width="140" label="头像" align="center">
                 <el-image style="width: 100px; height: 100px" :src="item1.avatar" />
@@ -46,7 +51,9 @@
                 {{ item1.resourceName }}
               </el-descriptions-item>
               <el-descriptions-item label="是否为消耗品">
-                <el-tag size="small" type="danger">{{ item1.isSupplies }}</el-tag>
+                <el-tag size="small" type="danger">{{
+                  item1.isSupplies === 1 ? '是' : '否'
+                }}</el-tag>
               </el-descriptions-item>
               <el-descriptions-item label="借用数量">
                 <el-tag size="small">{{ item1.borrowNum }}</el-tag>
@@ -149,7 +156,11 @@ const handleResetClick = (queryParams) => {
   console.log('queryParams', queryParams)
   getList(queryParams)
 }
-
+// 催还
+const handleReturnClick = async (item) => {
+  console.log('item', item)
+  await ResourceAPI.remindResource(item)
+}
 onMounted(() => {
   getList()
 })

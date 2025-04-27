@@ -92,6 +92,9 @@
                 <el-descriptions-item label="归档时间" :span="2">
                   {{ item.archivedTime || '-' }}
                 </el-descriptions-item>
+                <el-descriptions-item label="项目介绍" :span="2">
+                  {{ item.introduction || '-' }}
+                </el-descriptions-item>
               </el-descriptions>
             </div>
           </div>
@@ -131,6 +134,25 @@ import usePage from '@/components/CURD/usePage'
 import PopUp from './component/index.vue'
 import * as echarts from 'echarts'
 import VChart from 'vue-echarts'
+import { GaugeChart } from 'echarts/charts'
+import {
+  TitleComponent,
+  TooltipComponent,
+  LegendComponent,
+  GridComponent,
+  AxisPointerComponent,
+} from 'echarts/components'
+import { CanvasRenderer } from 'echarts/renderers'
+import { use } from 'echarts/core'
+use([
+  CanvasRenderer,
+  GaugeChart,
+  TitleComponent,
+  TooltipComponent,
+  LegendComponent,
+  GridComponent,
+  AxisPointerComponent,
+])
 import ProjectAPI from '@/api/project'
 const { searchRef } = usePage()
 import { useTransition } from '@vueuse/core'
@@ -231,7 +253,6 @@ const dataList = ref([])
 const projectId = ref(0)
 const handleClick = (val, val1) => {
   projectId.value = val1
-  console.log('startProject', val1)
   if (val === 'detail') {
     isShow.value = true
     type.value = 'detail'

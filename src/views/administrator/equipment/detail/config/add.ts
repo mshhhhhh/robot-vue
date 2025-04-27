@@ -53,7 +53,9 @@ const modalConfig: IModalConfig = {
         activeValue: true,
         inactiveValue: false,
       },
+      initialValue: false,
     },
+
   ],
 };
 
