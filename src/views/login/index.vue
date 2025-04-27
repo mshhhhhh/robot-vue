@@ -114,8 +114,8 @@
             </div>
           </div>
           <div class="btns">
-            <span>忘记</span>
-            <span>密码</span>
+            <!-- <span>忘记</span>
+            <span>密码</span> -->
           </div>
           <div class="btns signup" @click="handleRegisterClick">注册</div>
         </div>
