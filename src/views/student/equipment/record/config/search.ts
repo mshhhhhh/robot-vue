@@ -1,13 +1,13 @@
-// import DeptAPI from "@/api/system/dept";
+import ResourceAPI from "@/api/equipment";
 import type { ISearchConfig } from "@/components/CURD/types";
 
 const searchConfig: ISearchConfig = {
   pageName: "sys:user",
   formItems: [
     {
-      type: "input",
-      label: "关键字",
-      prop: "keywords",
+      type: "select",
+      label: "设备列表",
+      prop: "resourceId",
       attrs: {
         placeholder: "请输入设备名称",
         clearable: true,
@@ -15,7 +15,12 @@ const searchConfig: ISearchConfig = {
           width: "200px",
         },
       },
+      options: [],
+      async initFn(colItem) {
+        colItem.options = await ResourceAPI.getSelect()
+      },
     },
+
     {
       type: "select",
       label: "借用状态",
@@ -28,14 +33,15 @@ const searchConfig: ISearchConfig = {
         },
       },
       options: [
-        { label: "启用", value: 1 },
-        { label: "禁用", value: 0 },
+        { label: "未归还", value: 0 },
+        { label: "已归还", value: 1 },
+        { label: "无需归还", value: 2 },
       ],
     },
     {
       type: "date-picker",
       label: "借用时间",
-      prop: "createAt",
+      prop: "times",
       attrs: {
         type: "daterange",
         "range-separator": "~",
@@ -48,7 +54,7 @@ const searchConfig: ISearchConfig = {
       },
     },
   ],
-  fixed:true,
+  fixed: true,
 };
 
 export default searchConfig;

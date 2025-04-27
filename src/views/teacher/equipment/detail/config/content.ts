@@ -29,7 +29,7 @@ const contentConfig: IContentConfig = {
   //   return res.list;
   // },
   pk: 'id',
-  toolbar: ['add', 'delete', 'import', 'export'],
+  toolbar: ['export'],
   defaultToolbar: ['refresh', 'filter', 'search'],
   cols: [
     { type: 'selection', width: 50, align: 'center' },
@@ -53,14 +53,14 @@ const contentConfig: IContentConfig = {
     },
     { label: '录入时间', align: 'center', prop: 'createTime', width: 180 },
     { label: '更新时间', align: 'center', prop: 'updateTime', width: 180 },
-    {
-      label: '操作',
-      align: 'center',
-      fixed: 'right',
-      width: 280,
-      templet: 'tool',
-      operat: ['edit', 'delete'],
-    },
+    // {
+    //   label: '操作',
+    //   align: 'center',
+    //   fixed: 'right',
+    //   width: 280,
+    //   templet: 'tool',
+    //   operat: ['edit', 'delete'],
+    // },
   ],
 }
 
