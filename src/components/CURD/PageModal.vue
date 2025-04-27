@@ -234,6 +234,7 @@ import { useThrottleFn } from '@vueuse/core'
 import type { FormInstance, FormRules } from 'element-plus'
 import { nextTick, reactive, ref, watch, watchEffect } from 'vue'
 import type { IModalConfig, IObject } from './types'
+import { log } from 'console'
 
 // 定义接收的属性
 const props = defineProps<{
@@ -293,11 +294,11 @@ function getFormData(key?: string) {
 }
 
 // 设置表单值
+
 function setFormData(data: IObject) {
   for (const key in formData) {
     if (formData.hasOwnProperty(key) && key in data) {
       formData[key] = data[key]
-      console.log('formData', formData)
     }
   }
   if (data?.hasOwnProperty(pk)) {
@@ -312,8 +313,6 @@ function setFormItemData(key: string, value: any) {
 
 // 显示modal
 function setModalVisible(data: IObject = {}) {
-  console.log('执行力')
-
   modalVisible.value = true
   // nextTick解决赋值后重置表单无效问题
   nextTick(() => {
@@ -328,6 +327,8 @@ const handleSubmit = useThrottleFn(() => {
       if (typeof props.modalConfig.beforeSubmit === 'function') {
         props.modalConfig.beforeSubmit(formData)
       }
+      console.log('设备formData', formData)
+
       props.modalConfig.formAction(formData).then(() => {
         let msg = '操作成功'
         if (props.modalConfig.component === 'drawer') {

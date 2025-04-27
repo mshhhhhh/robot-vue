@@ -4,13 +4,29 @@ const NOTICE_BASE_URL = '/api/v1/notices'
 
 const NoticeAPI = {
   /** 获取通知公告分页数据 */
-  getPage(queryParams?: NoticePageQuery) {
-    return request<any, PageResult<NoticePageVO[]>>({
-      url: `${NOTICE_BASE_URL}/page`,
+  getPage(queryParams) {
+    return request({
+      url: `${NOTICE_BASE_URL}/my-page`,
       method: 'get',
       params: queryParams,
     })
   },
+  /** 删除通知 */
+  delete(id) {
+    return request({
+      url: `${NOTICE_BASE_URL}/${id}`,
+      method: 'delete',
+    })
+  },
+  /* 全部已读 */
+  readAll() {
+    return request({
+      url: `${NOTICE_BASE_URL}/readAll`,
+      method: 'post',
+    })
+  },
+
+
 
   /**
    * 获取通知公告表单数据
@@ -102,13 +118,7 @@ const NoticeAPI = {
     })
   },
 
-  /* 全部已读 */
-  readAll() {
-    return request({
-      url: `${NOTICE_BASE_URL}/read-all`,
-      method: 'put',
-    })
-  },
+
 
   /** 获取我的通知分页列表 */
   getMyNoticePage(queryParams?: NoticePageQuery) {

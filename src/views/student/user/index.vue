@@ -11,6 +11,7 @@
     <page-content
       ref="contentRef"
       :content-config="contentConfig"
+      @toolbar-click="handleToolbarClick"
       @edit-click="handleEditClick"
       @export-click="handleExportClick"
       @search-click="handleSearchClick"
@@ -85,22 +86,7 @@ async function handleEditClick(row: IObject) {
 
 // 其他操作列
 async function handleOperatClick(data: IOperatData) {
-  console.log(data)
-  // 重置密码
-  if (data.name === 'reset_pwd') {
-    ElMessageBox.prompt('请输入用户「' + data.row.username + '」的新密码', '重置密码', {
-      confirmButtonText: '确定',
-      cancelButtonText: '取消',
-    }).then(({ value }) => {
-      if (!value || value.length < 6) {
-        ElMessage.warning('密码至少需要6位字符，请重新输入')
-        return false
-      }
-      UserAPI.resetPassword(data.row.id, value).then(() => {
-        ElMessage.success('密码重置成功，新密码是：' + value)
-      })
-    })
-  } else if (data.name === 'detail') {
+  if (data.name === 'detail') {
     // 禁用表单编辑
     editModalRef.value?.handleDisabled(true)
     // 打开抽屉
@@ -112,6 +98,21 @@ async function handleOperatClick(data: IOperatData) {
     // 设置表单数据
     editModalRef.value?.setFormData(formData)
   }
+}
+// 左侧操作栏
+const handleToolbarClick = (name: string) => {
+  console.log(name)
+  // 退出团队
+  ElMessageBox.confirm('确定要退出该团队吗？', '提示', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    type: 'warning',
+  }).then(() => {
+    ElMessage({
+      type: 'success',
+      message: ' 退出成功',
+    })
+  })
 }
 </script>
 

@@ -20,7 +20,7 @@ import variables from '@/styles/variables.module.scss'
 const cachedViews = computed(() => useTagsViewStore().cachedViews)
 const appMainHeight = computed(() => {
   if (useSettingsStore().tagsView) {
-    return `calc(100vh - ${variables['navbar-height']} - ${variables['tags-view-height']})`
+    return `calc(100vh - ${variables['navbar-height']} })`
   } else {
     return `calc(100vh - ${variables['navbar-height']})`
   }

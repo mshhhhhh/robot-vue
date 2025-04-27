@@ -1,5 +1,5 @@
 <template>
- <!-- 整理页面布局 -->
+  <!-- 整理页面布局 -->
   <div class="wh-full" :class="classObj">
     <!-- 遮罩层 -->
     <!-- <div
@@ -31,9 +31,9 @@
       </div>
     </div> -->
     <!-- 左侧和顶部布局 -->
-    <div  :class="{ hasTagsView: showTagsView }" class="main-container">
+    <div :class="{ hasTagsView: showTagsView }" class="main-container">
       <NavBar />
-      <TagsView v-if="showTagsView" />
+      <!-- <TagsView v-if="showTagsView" /> -->
       <AppMain />
       <Settings v-if="defaultSettings.showSettings" />
       <!-- 返回顶部 -->

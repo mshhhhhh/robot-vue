@@ -104,7 +104,12 @@ const contentConfig: IContentConfig = {
     return res.list
   },
   pk: 'id',
-  toolbar: ['export'],
+  toolbar: ['export', {
+    name: 'tuichu',
+    auth: 'password:reset',
+    type: "danger",
+    text: '退出团队',
+  },],
   defaultToolbar: ['refresh', 'filter', 'search'],
   cols: [
     { type: 'selection', width: 50, align: 'center' },

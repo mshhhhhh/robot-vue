@@ -10,10 +10,9 @@
       ref="contentRef"
       :content-config="contentConfig"
       @add-click="handleAddClick"
-      @edit-click="handleEditClick"
       @export-click="handleExportClick"
       @search-click="handleSearchClick"
-      @toolbar-click="handleToolbarClick"
+      @operat-click="handleOperatClick"
       @filter-change="handleFilterChange"
     >
       <!-- 状态插槽 -->
@@ -23,12 +22,7 @@
         </el-tag>
       </template>
     </page-content>
-    <!-- 新增 -->
-    <page-modal ref="addModalRef" :modal-config="addModalConfig" @submit-click="handleSubmitClick">
-      <template #gender="scope">
-        <Dict v-model="scope.formData[scope.prop]" code="gender" />
-      </template>
-    </page-modal>
+
     <!-- 编辑 -->
     <page-modal
       ref="editModalRef"
@@ -46,8 +40,7 @@ import ResourceAPI from '@/api/equipment'
 import contentConfig from './config/content' //获取表格配置
 import searchConfig from './config/search'
 import editModalConfig from './config/edit'
-import addModalConfig from './config/add'
-import { log } from 'node:console'
+// import addModalConfig from './config/add'
 const {
   searchRef,
   contentRef,
@@ -57,29 +50,37 @@ const {
   handleResetClick,
   handleExportClick,
   handleSearchClick,
-  handleSubmitClick,
   handleFilterChange,
+  handleSubmitClick,
 } = usePage()
 // 新增
 async function handleAddClick() {
   addModalRef.value?.setModalVisible()
 }
 // 编辑
-async function handleEditClick(row: IObject) {
+// async function handleEditClick(row: IObject) {
+//   editModalRef.value?.handleDisabled(false)
+//   editModalRef.value?.setModalVisible()
+//   // 根据id获取数据进行填充
+//   const data = await ResourceAPI.getForm(row.id)
+//   console.log('编辑', row, data)
+//   editModalRef.value?.setFormData(data)
+// }
+// 借用设备
+const handleOperatClick = (data: IOperatData) => {
+  console.log('借用index设备', data.row)
   editModalRef.value?.handleDisabled(false)
   editModalRef.value?.setModalVisible()
   // 根据id获取数据进行填充
-  const data = await ResourceAPI.getForm(row.id)
-  console.log('编辑', row, data)
-  editModalRef.value?.setFormData(data)
+  // const data = await ResourceAPI.getForm(row.id)
+  // console.log('编辑', row, data)
+  editModalRef.value?.setFormData(data.row)
 }
-// 其他工具栏
-function handleToolbarClick(name: string) {
-  console.log(name)
-  if (name === 'custom1') {
-    ElMessage.success('点击了自定义1按钮')
-  }
-}
+// const handleSubmitClick = (row: IObject) => {
+//   console.log('提交', row)
+//   // editModalRef.value?.handleDisabled(true)
+//   // editModalRef.value?.setModalVisible()
+// }
 </script>
 
 <style lang="less" scoped></style>

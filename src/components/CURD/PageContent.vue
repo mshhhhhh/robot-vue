@@ -956,6 +956,8 @@ function fetchPageData(formData: IObject = {}, isRestart = false) {
         : formData,
     )
     .then((data) => {
+      console.log('列表数据', data)
+
       if (showPagination) {
         if (props.contentConfig.parseData) {
           data = props.contentConfig.parseData(data)

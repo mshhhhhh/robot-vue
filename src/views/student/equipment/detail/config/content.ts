@@ -32,7 +32,7 @@ const contentConfig: IContentConfig = {
   toolbar: ['export'],
   defaultToolbar: ['refresh', 'filter', 'search'],
   cols: [
-    { type: 'selection', width: 50, align: 'center' },
+    // { type: 'selection', width: 50, align: 'center' },
     { label: '编号', align: 'center', prop: 'id', width: 100, show: false },
     { label: '设备名称', align: 'center', prop: 'name', width: 100, },
     { label: '存放位置', align: 'center', prop: 'location', width: 100, },
@@ -53,14 +53,19 @@ const contentConfig: IContentConfig = {
     },
     { label: '录入时间', align: 'center', prop: 'createTime', width: 180 },
     { label: '更新时间', align: 'center', prop: 'updateTime', width: 180 },
-    // {
-    //   label: '操作',
-    //   align: 'center',
-    //   fixed: 'right',
-    //   width: 280,
-    //   templet: 'tool',
-    //   operat: ['edit', 'delete'],
-    // },
+    {
+      label: '操作',
+      align: 'center',
+      fixed: 'right',
+      width: 180,
+      templet: 'tool',
+      operat: [{
+        name: 'record',
+        auth: 'password:reset',
+        icon: 'Tickets',
+        text: '借用设备',
+      },],
+    },
   ],
 }
 

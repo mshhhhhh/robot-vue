@@ -58,7 +58,7 @@
                 </el-link>
               </div>
             </el-tab-pane>
-            <el-tab-pane label="消息" name="message">
+            <!-- <el-tab-pane label="消息" name="message">
               <template v-if="messages.length > 0">
                 <div
                   v-for="(item, index) in messages"
@@ -155,7 +155,7 @@
                   <span class="text-xs">全部已读</span>
                 </el-link>
               </div>
-            </el-tab-pane>
+            </el-tab-pane> -->
           </el-tabs>
         </div>
       </template>
@@ -215,7 +215,7 @@ function handleReadNotice(id: string) {
 
 // 查看更多
 function handleViewMore() {
-  router.push({ path: '/myNotice' })
+  router.push({ path: '/info/notice' })
 }
 
 // 全部已读
