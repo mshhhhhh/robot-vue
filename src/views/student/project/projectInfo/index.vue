@@ -38,6 +38,9 @@
 
           <div class="content-bottom" style="z-index: 9999">
             <el-button type="primary" plain @click="handleClick('detail', item.id)">详情</el-button>
+            <el-button type="success" plain @click="handleClick('add', item.id)"
+              >加入项目</el-button
+            >
           </div>
         </div>
       </el-card>
@@ -70,6 +73,7 @@ import PopUp from './component/index.vue'
 import * as echarts from 'echarts'
 import VChart from 'vue-echarts'
 import ProjectAPI from '@/api/project'
+import ApproveAPI from '@/api/approve'
 const userStore = useUserStore()
 const id = userStore.userInfo.teacherId
 const { searchRef } = usePage()
@@ -145,6 +149,19 @@ const handleClick = (val, val1) => {
     isShow.value = true
     type.value = 'detail'
     getPersonList()
+  } else {
+    ElMessageBox.prompt('', '请输入申请理由', {
+      confirmButtonText: '确定',
+      cancelButtonText: '取消',
+      inputPattern: /^.+$/,
+      inputErrorMessage: '申请理由不能为空',
+    }).then(async ({ value }) => {
+      await ApproveAPI.startForm({ type: 1, projectId: projectId.value, applyReason: value })
+      ElMessage({
+        type: 'success',
+        message: '申请成功',
+      })
+    })
   }
 }
 const handleClose = () => {

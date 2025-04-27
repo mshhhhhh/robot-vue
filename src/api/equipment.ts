@@ -74,8 +74,22 @@ const ResourceAPI = {
       params,
       paramsSerializer: params => qs.stringify(params, { arrayFormat: 'repeat' })
     })
-  }
+  },
+  // 归还设备
+  returnResource(userResourceId) {
+    return request({
+      url: `${BASE_URL_RECORD}/${userResourceId}`,
+      method: 'post',
 
+    })
+  },
+  // 催还设备
+  remindResource(userResourceId) {
+    return request({
+      url: `${BASE_URL_RECORD}/urge/${userResourceId}`,
+      method: 'post',
+    })
+  }
 }
 
 export default ResourceAPI

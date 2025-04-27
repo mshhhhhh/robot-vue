@@ -27,7 +27,12 @@
           <el-card shadow="hover" v-for="(item1, index) in item.list" :key="index">
             <el-descriptions direction="vertical" border style="margin-top: 20px">
               <template #extra>
-                <el-button type="danger" :disabled="item1.isReturn !== 0">催还</el-button>
+                <el-button
+                  type="danger"
+                  :disabled="item1.isReturn !== 0"
+                  @click="handleReturn(item1.id)"
+                  >催还</el-button
+                >
               </template>
               <el-descriptions-item :rowspan="2" :width="140" label="头像" align="center">
                 <el-image style="width: 100px; height: 100px" :src="item1.avatar" />
@@ -149,7 +154,11 @@ const handleResetClick = (queryParams) => {
   console.log('queryParams', queryParams)
   getList(queryParams)
 }
-
+const handleReturn = async (resourceId) => {
+  console.log('resourceId', resourceId)
+  await ResourceAPI.remindResource(resourceId)
+  getList()
+}
 onMounted(() => {
   getList()
 })

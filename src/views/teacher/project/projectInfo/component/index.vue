@@ -56,20 +56,80 @@
     </template>
   </el-dialog>
   <el-dialog v-model="props.show" width="800" v-if="props.type === 'start'">
-    <el-steps
-      style="max-width: 600px"
-      :space="200"
-      :active="2"
-      finish-status="success"
-      align-center
-    >
-      <el-step title="Done" />
-      <el-step title="Processing" />
-      <el-step title="Step 3" />
+    <el-steps :space="2000" :active="active" finish-status="success" align-center>
+      <el-step title="选择队长" />
+      <el-step title="设置项目节点" />
     </el-steps>
+    <div v-if="active === 1">
+      <!-- 设置队长 -->
+      <el-table :data="aa">
+        <el-table-column property="id" label="id" v-show="false" />
+        <el-table-column property="username" label="学号" />
+        <el-table-column property="name" label="姓名" />
+        <el-table-column property="email" label="邮箱" />
+        <el-table-column property="mobile" label="手机号" />
+        <el-table-column property="gender" label="性别">
+          <template #default="scope">
+            <span>
+              {{ scope.row.gender ? '男' : '女' }}
+            </span>
+          </template>
+        </el-table-column>
+        <el-table-column label="选择队长">
+          <template #default="scope">
+            <el-button
+              link
+              type="primary"
+              size="small"
+              @click.prevent="xuanze(scope.row)"
+              :disabled="isXz"
+            >
+              选择
+            </el-button>
+          </template>
+        </el-table-column>
+      </el-table>
+    </div>
+    <div v-if="active === 2">
+      <el-table :data="projectNodes" style="width: 100%">
+        <el-table-column prop="sort" label="节点序号（按步骤排列）" width="200" />
+        <el-table-column prop="name" label="节点名称" width="250" />
+        <el-table-column prop="description" label="节点描述" width="220" />
+        <el-table-column label="操作">
+          <template #default="scope">
+            <el-button link type="primary" size="small" @click.prevent="deleteRow(scope.$index)">
+              删除
+            </el-button>
+          </template>
+        </el-table-column>
+      </el-table>
+      <el-button class="mt-4" style="width: 100%" @click="onAddItem"> 添加项目节点 </el-button>
+      <el-dialog v-model="innerVisible" width="500" title="输入节点信息" append-to-body>
+        <div>
+          <el-form :model="form1" :rules="rules1" ref="formRef1">
+            <el-form-item label="节点序号" prop="sort">
+              <el-input v-model="form1.sort" />
+            </el-form-item>
+
+            <el-form-item label="节点名称" prop="name">
+              <el-input v-model="form1.name" />
+            </el-form-item>
+
+            <el-form-item label="节点描述" prop="description">
+              <el-input v-model="form1.description" />
+            </el-form-item>
+          </el-form>
+        </div>
+        <template #footer>
+          <div class="dialog-footer">
+            <el-button type="primary" @click="handleAddItem"> 完成 </el-button>
+          </div>
+        </template>
+      </el-dialog>
+    </div>
     <template #footer>
       <div class="dialog-footer">
-        <el-button type="primary" @click="handleSubmit"> 确定 </el-button>
+        <el-button type="primary" @click="handleNext" :disabled="!isXz">下一步 </el-button>
       </div>
     </template>
   </el-dialog>
@@ -89,7 +149,16 @@ const props = defineProps({
   },
   data: {
     type: Array,
-    default: () => [],
+    default: () => [
+      {
+        username: '2017010101',
+        name: '张三',
+        email: '123@123.com',
+        mobile: '13812345678',
+        gender: true,
+        isCaptain: false,
+      },
+    ],
   },
   dataInfo: {
     type: Object,
@@ -100,8 +169,19 @@ const props = defineProps({
     default: '',
   },
 })
-console.log('props', props)
+console.log('props', props.data)
 
+const aa = ref([
+  {
+    id: 1,
+    username: '2017010101',
+    name: '张三',
+    email: '123@123.com',
+    mobile: '13812345678',
+    gender: true,
+    isCaptain: false,
+  },
+])
 const emit = defineEmits(['close', 'update'])
 const handleClose = () => {
   emit('close')
@@ -151,5 +231,90 @@ const handleSubmit = () => {
       console.log('校验不通过')
     }
   })
+}
+
+import dayjs from 'dayjs'
+import { set } from 'nprogress'
+const active = ref(1)
+const now = new Date()
+const projectNodes = ref([])
+const innerVisible = ref(false)
+const form1 = reactive({
+  sort: '',
+  name: '',
+  description: '',
+})
+const rules1 = {
+  sort: [{ required: true, message: '请输入节点序号', trigger: 'blur' }],
+  name: [{ required: true, message: '请输入节点名称', trigger: 'blur' }],
+  description: [{ required: true, message: '请输入节点描述', trigger: 'blur' }],
+}
+const formRef1 = ref()
+// 删除节点
+const deleteRow = (index: number) => {
+  projectNodes.value.splice(index, 1)
+}
+// 添加节点
+const onAddItem = () => {
+  innerVisible.value = true
+}
+
+const handleAddItem = () => {
+  formRef1.value.validate(async (valid) => {
+    if (valid) {
+      now.setDate(now.getDate() + 1)
+      projectNodes.value.push(form1)
+      innerVisible.value = false
+      ElMessage({
+        message: '添加成功',
+        type: 'success',
+      })
+      isXz.value = true
+      // setTimeout(() => {
+      //   form1.sort = ''
+      //   form1.name = ''
+      //   form1.description = ''
+      // }, 2000)
+    } else {
+      console.log('校验不通过')
+    }
+  })
+}
+// 选择队长
+const isXz = ref(false)
+const xuanze = (item) => {
+  console.log(item.id, props.id)
+  ProjectAPI.setLeader(props.id, item.id)
+    .then((res) => {
+      ElMessage({
+        message: '设置成功',
+        type: 'success',
+      })
+      isXz.value = true
+    })
+    .catch((err) => {
+      console.log('err', err)
+    })
+}
+// 下一步
+const handleNext = () => {
+  isXz.value = false
+  ++active.value
+  if (active.value === 3) {
+    console.log('sdf', props.id)
+
+    ProjectAPI.startProject(props.id, { projectNodes: projectNodes.value })
+      .then((res) => {
+        emit('close')
+        ElMessage({
+          message: '启动成功',
+          type: 'success',
+        })
+        emit('update')
+      })
+      .catch((err) => {
+        console.log('err', err)
+      })
+  }
 }
 </script>

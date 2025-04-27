@@ -859,6 +859,8 @@ function handleDelete(id?: number | string) {
     type: 'warning',
   }).then(function () {
     if (props.contentConfig.deleteAction) {
+      console.log('删除', ids)
+
       props.contentConfig.deleteAction(ids).then(() => {
         ElMessage.success('删除成功')
         removeIds.value = []

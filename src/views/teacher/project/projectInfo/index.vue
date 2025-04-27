@@ -188,7 +188,7 @@ const handleClick = (val, val1) => {
   } else if (val === 'start') {
     isShow.value = true
     type.value = 'start'
-    console.log('startProject', val1)
+    // getPersonList()
   }
 }
 const handleClose = () => {

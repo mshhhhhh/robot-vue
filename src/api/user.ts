@@ -214,6 +214,22 @@ const UserAPI = {
       method: "get",
     });
   },
+  /**
+   *  老师移除成员
+   */
+  removeStudent(studentId) {
+    return request({
+      url: `${USER_BASE_URL}/remove/${studentId}`,
+      method: "post",
+    });
+  },
+  // 主动退出
+  quitTeam() {
+    return request({
+      url: `${USER_BASE_URL}/quit`,
+      method: "post",
+    });
+  },
 };
 
 export default UserAPI;

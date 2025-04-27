@@ -49,10 +49,13 @@ const ProjectAPI = {
         })
     },
     // 启动项目
-    startProject(id) {
+    startProject(id, data) {
+        console.log('启动项目', data);
+
         return request({
             url: `${BASE_URL}/start/${id}`,
             method: 'post',
+            data
         })
     },
     // 归档项目
@@ -76,7 +79,14 @@ const ProjectAPI = {
             method: 'get',
             params
         })
-    }
+    },
+    // 设置队长
+    setLeader(projectId, userId) {
+        return request({
+            url: `${BASE_URL}/setCaptain/${projectId}/${userId}`,
+            method: 'post',
+        })
+    },
 }
 
 export default ProjectAPI

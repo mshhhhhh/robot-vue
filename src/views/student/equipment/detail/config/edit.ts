@@ -15,6 +15,11 @@ const modalConfig: IModalConfig = {
   formAction: function (data) {
     console.log("借用设备", data);
     data.type = 2
+
+    // 把 id 改成 resourceId
+    data.resourceId = data.id
+    delete data.id
+
     return ApproveAPI.startForm(data);
   },
   beforeSubmit(data) {

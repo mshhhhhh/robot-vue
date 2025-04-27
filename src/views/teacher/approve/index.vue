@@ -241,7 +241,7 @@ const handleReject = (id) => {
   display: flex;
   justify-content: center;
   width: 100%;
-  height: 100%;
+  height: calc(100vh - 50px);
 
   background: repeating-linear-gradient(
       -1deg,

@@ -20,7 +20,7 @@ const contentConfig: IContentConfig = {
     params.flag = 1
     return UserAPI.getPage(params)
   },
-  deleteAction: UserAPI.deleteByIds, //删除数据
+  deleteAction: UserAPI.removeStudent, //删除数据
   // importAction(file) {
   //   return UserAPI.import(1, file);
   // },
