@@ -17,25 +17,11 @@
       @toolbar-click="handleToolbar"
     >
       <!-- 状态插槽 -->
-      <template #status="scope">
+      <!-- <template #status="scope">
         <el-tag :type="scope.row[scope.prop] == 1 ? 'success' : 'info'">
           {{ scope.row[scope.prop] == 1 ? '启用' : '禁用' }}
         </el-tag>
-      </template>
-      <!-- 性别插槽 -->
-      <template #gender="scope">
-        {{ scope.row[scope.prop] === 1 ? '男' : '女' }}
-        <!-- <DictLabel v-model="scope.row[scope.prop]" code="gender" /> -->
-      </template>
-      <!-- 手机号插槽 -->
-      <template #mobile="scope">
-        <el-text>{{ scope.row[scope.prop] }}</el-text>
-        <copy-button
-          v-if="scope.row[scope.prop]"
-          :text="scope.row[scope.prop]"
-          style="margin-left: 2px"
-        />
-      </template>
+      </template> -->
     </page-content>
     <!-- 编辑 -->
     <page-modal
@@ -48,6 +34,86 @@
       </template>
     </page-modal>
   </div>
+  <el-dialog v-model="dialogTableVisible">
+    <el-steps :space="600" :active="active" finish-status="success" align-center>
+      <el-step title="选择项目" />
+      <el-step title="选择项目节点" />
+      <el-step title="填写任务表单" />
+    </el-steps>
+    <div
+      v-if="active === 1"
+      style="width: 300px; display: flex; justify-content: center; margin: 30px 200px"
+    >
+      <el-table :data="gridData" v-if="active === 1">
+        <el-table-column property="date" label="项目名称" width="150" />
+        <el-table-column label="操作" width="150">
+          <template #default="scope">
+            <el-button
+              link
+              type="primary"
+              size="small"
+              @click.prevent="xuanze(scope.row)"
+              :disabled="isXz"
+            >
+              选择
+            </el-button>
+          </template>
+        </el-table-column>
+      </el-table>
+    </div>
+    <div v-if="active === 2">
+      <el-table :data="projectNodes" style="width: 100%">
+        <el-table-column prop="sort" label="节点序号（按步骤排列）" width="200" />
+        <el-table-column prop="name" label="节点名称" width="250" />
+        <el-table-column prop="description" label="节点描述" width="220" />
+        <el-table-column label="操作">
+          <template #default="scope">
+            <el-button link type="primary" size="small" @click.prevent="xuanze(scope.row)">
+              选择
+            </el-button>
+          </template>
+        </el-table-column>
+      </el-table>
+    </div>
+    <div v-if="active === 3" style="width: 600px; margin-top: 30px">
+      <el-form ref="formRef" :model="formData" :rules="rules" label-width="100px">
+        <!-- 任务名称 -->
+        <el-form-item label="任务名称" prop="name">
+          <el-input v-model="formData.name" placeholder="请输入任务名称"></el-input>
+        </el-form-item>
+
+        <!-- 任务描述 -->
+        <el-form-item label="任务描述" prop="description">
+          <el-input v-model="formData.description" placeholder="请输入任务描述"></el-input>
+        </el-form-item>
+
+        <!-- 预计开始时间 -->
+        <el-form-item label="开始时间" prop="expectedStartTime">
+          <el-date-picker
+            v-model="formData.expectedStartTime"
+            type="datetime"
+            placeholder="请选择预计开始时间"
+          ></el-date-picker>
+        </el-form-item>
+
+        <!-- 预计结束时间 -->
+        <el-form-item label="结束时间" prop="endTime">
+          <el-date-picker
+            v-model="formData.endTime"
+            type="datetime"
+            placeholder="请选择预计结束时间"
+          ></el-date-picker>
+        </el-form-item>
+      </el-form>
+    </div>
+    <template #footer>
+      <div class="dialog-footer">
+        <el-button type="primary" @click="handleNext" :disabled="!isXz && !formData.name"
+          >下一步
+        </el-button>
+      </div>
+    </template>
+  </el-dialog>
 </template>
 
 <script setup lang="ts">
@@ -70,7 +136,100 @@ const {
 } = usePage()
 
 // 其他操作列
-const handleToolbar = (name: string) => {}
+const dialogTableVisible = ref(false)
+const active = ref(1)
+//项目表格
+const gridData = [
+  {
+    date: '2016-05-02',
+    name: 'John Smith',
+    address: 'No.1518,  Jinshajiang Road, Putuo District',
+  },
+  {
+    date: '2016-05-04',
+    name: 'John Smith',
+    address: 'No.1518,  Jinshajiang Road, Putuo District',
+  },
+  {
+    date: '2016-05-01',
+    name: 'John Smith',
+    address: 'No.1518,  Jinshajiang Road, Putuo District',
+  },
+  {
+    date: '2016-05-03',
+    name: 'John Smith',
+    address: 'No.1518,  Jinshajiang Road, Putuo District',
+  },
+]
+const projectNodes = [
+  {
+    sort: 1,
+    name: '项目节点1',
+    description: '项目节点1描述',
+  },
+  {
+    sort: 2,
+    name: '项目节点2',
+    description: '项目节点2描述',
+  },
+  {
+    sort: 3,
+    name: '项目节点3',
+    description: '项目节点3描述',
+  },
+]
+const projectID = ref(0)
+const projectNodeId = ref(0)
+const isXz = ref(false)
+const xuanze = (row) => {
+  console.log(row, active.value)
+  isXz.value = true
+  if (active.value === 1) {
+    projectID.value = row.id
+  } else if (active.value === 2) {
+    projectNodeId.value = row.id
+  }
+}
+
+const handleToolbar = (name: string) => {
+  // 打开弹窗
+  dialogTableVisible.value = true
+}
+// 表单
+const formData = ref({
+  name: '',
+  description: '',
+  expectedStartTime: '',
+  endTime: '',
+})
+
+const rules = {
+  name: [{ required: true, message: '任务名称不能为空', trigger: 'blur' }],
+  description: [{ required: true, message: '任务描述不能为空', trigger: 'blur' }],
+  expectedStartTime: [{ required: true, message: '请选择预计开始时间', trigger: 'change' }],
+  endTime: [{ required: true, message: '请选择预计结束时间', trigger: 'change' }],
+}
+const formRef = ref(null)
+const handleNext = () => {
+  ++active.value
+  isXz.value = false
+  // 任务fenfen
+  if (active.value === 4) {
+    // 创建任务接口
+    formRef.value.validate((valid) => {
+      if (valid) {
+        console.log('表单提交数据:', formData.value)
+
+        // 提交表单数据到服务器或进行其他处理
+        // 清空表单数据
+        formRef.value.resetFields() // 重置表单数据和验证状态
+        dialogTableVisible.value = false
+      } else {
+        console.log('表单验证失败')
+      }
+    })
+  }
+}
 </script>
 
 <style lang="less" scoped></style>

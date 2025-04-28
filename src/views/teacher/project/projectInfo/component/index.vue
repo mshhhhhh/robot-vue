@@ -82,7 +82,7 @@
     </el-steps>
     <div v-if="active === 1">
       <!-- 设置队长 -->
-      <el-table :data="aa">
+      <el-table :data="props.data">
         <el-table-column property="id" label="id" v-show="false" />
         <el-table-column property="username" label="学号" />
         <el-table-column property="name" label="姓名" />

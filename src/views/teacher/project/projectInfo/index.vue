@@ -237,7 +237,7 @@ const handleClick = (val, val1) => {
   } else if (val === 'start') {
     isShow.value = true
     type.value = 'start'
-    // getPersonList()
+    getPersonList()
   }
 }
 const handleClose = () => {
