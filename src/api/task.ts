@@ -17,8 +17,21 @@ const TaskAPI = {
             url: `${BASE_URL}/start/${taskId}/${flag}`,
             method: 'put',
         })
-    }
-
-
+    },
+    // 队长分配任务列表
+    getCaptainPage(params) {
+        return request({
+            url: `${BASE_URL}/page/captain`,
+            method: 'get',
+            params,
+        })
+    },
+    // 队长删除任务
+    deleteByIds(taskId) {
+        return request({
+            url: `${BASE_URL}/delete/${taskId}`,
+            method: 'post',
+        })
+    },
 }
 export default TaskAPI
