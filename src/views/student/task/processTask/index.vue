@@ -38,6 +38,7 @@
     <el-steps :space="600" :active="active" finish-status="success" align-center>
       <el-step title="选择项目" />
       <el-step title="选择项目节点" />
+      <el-step title="选择项目成员" />
       <el-step title="填写任务表单" />
     </el-steps>
     <div
@@ -45,7 +46,7 @@
       style="width: 300px; display: flex; justify-content: center; margin: 30px 200px"
     >
       <el-table :data="gridData" v-if="active === 1">
-        <el-table-column property="date" label="项目名称" width="150" />
+        <el-table-column property="name" label="项目名称" width="150" />
         <el-table-column label="操作" width="150">
           <template #default="scope">
             <el-button
@@ -63,9 +64,10 @@
     </div>
     <div v-if="active === 2">
       <el-table :data="projectNodes" style="width: 100%">
-        <el-table-column prop="sort" label="节点序号（按步骤排列）" width="200" />
-        <el-table-column prop="name" label="节点名称" width="250" />
-        <el-table-column prop="description" label="节点描述" width="220" />
+        <el-table-column prop="id" label="节点id" />
+        <el-table-column prop="sort" label="节点序号（按步骤排列）" />
+        <el-table-column prop="name" label="节点名称" />
+        <el-table-column prop="description" label="节点描述" />
         <el-table-column label="操作">
           <template #default="scope">
             <el-button link type="primary" size="small" @click.prevent="xuanze(scope.row)">
@@ -75,7 +77,36 @@
         </el-table-column>
       </el-table>
     </div>
-    <div v-if="active === 3" style="width: 600px; margin-top: 30px">
+    <div v-if="active === 3">
+      <el-table :data="personData">
+        <el-table-column property="username" label="学号" />
+        <el-table-column property="name" label="姓名" />
+        <el-table-column property="email" label="邮箱" />
+        <el-table-column property="mobile" label="手机号" />
+        <el-table-column property="gender" label="性别">
+          <template #default="scope">
+            <span>
+              {{ scope.row.gender ? '男' : '女' }}
+            </span>
+          </template>
+        </el-table-column>
+        <el-table-column property="isCaptain" label="是否为队长">
+          <template #default="scope">
+            <span>
+              {{ scope.row.isCaptain ? '是' : '否' }}
+            </span>
+          </template>
+        </el-table-column>
+        <el-table-column label="操作">
+          <template #default="scope">
+            <el-button link type="primary" size="small" @click.prevent="xuanze(scope.row)">
+              选择
+            </el-button>
+          </template>
+        </el-table-column>
+      </el-table>
+    </div>
+    <div v-if="active === 4" style="width: 600px; margin-top: 30px">
       <el-form ref="formRef" :model="formData" :rules="rules" label-width="100px">
         <!-- 任务名称 -->
         <el-form-item label="任务名称" prop="name">
@@ -139,47 +170,33 @@ const {
 const dialogTableVisible = ref(false)
 const active = ref(1)
 //项目表格
-const gridData = [
-  {
-    date: '2016-05-02',
-    name: 'John Smith',
-    address: 'No.1518,  Jinshajiang Road, Putuo District',
-  },
-  {
-    date: '2016-05-04',
-    name: 'John Smith',
-    address: 'No.1518,  Jinshajiang Road, Putuo District',
-  },
-  {
-    date: '2016-05-01',
-    name: 'John Smith',
-    address: 'No.1518,  Jinshajiang Road, Putuo District',
-  },
-  {
-    date: '2016-05-03',
-    name: 'John Smith',
-    address: 'No.1518,  Jinshajiang Road, Putuo District',
-  },
-]
-const projectNodes = [
-  {
-    sort: 1,
-    name: '项目节点1',
-    description: '项目节点1描述',
-  },
-  {
-    sort: 2,
-    name: '项目节点2',
-    description: '项目节点2描述',
-  },
-  {
-    sort: 3,
-    name: '项目节点3',
-    description: '项目节点3描述',
-  },
-]
+const gridData = ref([])
+const getList = async () => {
+  await TaskAPI.getProjectList({ flag: 1 }).then((res) => {
+    console.log('项目列表', res)
+    gridData.value = res
+  })
+}
+
+const projectNodes = ref([])
+// 选择项目节点
+const getProjectList = async () => {
+  await TaskAPI.getProjectNodeList(projectID.value).then((res) => {
+    console.log('项目节点列表', res)
+    projectNodes.value = res
+  })
+}
+const personData = ref([])
+const getPersonList = async () => {
+  await TaskAPI.getProjectMemberList(projectID.value).then((res) => {
+    console.log('项目成员列表', res)
+    personData.value = res
+  })
+}
+
 const projectID = ref(0)
 const projectNodeId = ref(0)
+const personId = ref(0)
 const isXz = ref(false)
 const xuanze = (row) => {
   console.log(row, active.value)
@@ -188,12 +205,15 @@ const xuanze = (row) => {
     projectID.value = row.id
   } else if (active.value === 2) {
     projectNodeId.value = row.id
+  } else if (active.value === 3) {
+    personId.value = row.id
   }
 }
 
 const handleToolbar = (name: string) => {
   // 打开弹窗
   dialogTableVisible.value = true
+  getList()
 }
 // 表单
 const formData = ref({
@@ -213,17 +233,30 @@ const formRef = ref(null)
 const handleNext = () => {
   ++active.value
   isXz.value = false
+  if (active.value === 2) {
+    getProjectList()
+  }
+  if (active.value === 3) {
+    // 项目成员列表
+    getPersonList()
+  }
   // 任务fenfen
   if (active.value === 4) {
     // 创建任务接口
-    formRef.value.validate((valid) => {
+    formRef.value.validate(async (valid) => {
       if (valid) {
         console.log('表单提交数据:', formData.value)
+        await TaskAPI.captainAssignTask({
+          projectId: projectID.value,
+          projectNodeId: projectNodeId.value,
+          personId: personId.value,
+          ...formData.value,
+        }).then((res) => {
+          console.log('创建任务成功', res)
 
-        // 提交表单数据到服务器或进行其他处理
-        // 清空表单数据
-        formRef.value.resetFields() // 重置表单数据和验证状态
-        dialogTableVisible.value = false
+          formRef.value.resetFields() // 重置表单数据和验证状态
+          dialogTableVisible.value = false
+        })
       } else {
         console.log('表单验证失败')
       }

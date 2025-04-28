@@ -34,18 +34,34 @@ const TaskAPI = {
         })
     },
     // 获取担任队长的项目列表
-    getProjectList() {
+    getProjectList(params) {
         return request({
-            url: `${BASE_URL}/project/list`,
+            url: '/api/v1/project/getMyCaptainProjectList',
             method: 'get',
+            params
         })
     },
     // 获取项目节点列表
     getProjectNodeList(projectId) {
         return request({
-            url: `${BASE_URL}/project/node/list/${projectId}`,
+            url: `/api/v1/project/getProjectNodeList/${projectId}`,
             method: 'get',
         })
     },
+    // 获取项目成员列表
+    getProjectMemberList(projectId) {
+        return request({
+            url: `/api/v1/project/getProjectMemberList/${projectId}`,
+            method: 'get',
+        })
+    },
+    // 队长分配任务
+    captainAssignTask(params) {
+        return request({
+            url: `${BASE_URL}/give`,
+            method: 'post',
+            params
+        })
+    }
 }
 export default TaskAPI
