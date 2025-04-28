@@ -7,7 +7,6 @@
     </div>
   </div>
   <el-dialog v-model="dialogVisible" fullscreen top="40vh" width="70%" draggable>
-    <span>{{ Title }}</span>
     <!-- 搜索组件 -->
     <page-search
       ref="searchRef"
@@ -41,7 +40,7 @@
                 <el-descriptions :column="2">
                   <el-descriptions-item label="姓名">{{ item.name }}</el-descriptions-item>
                   <el-descriptions-item label="手机号">{{ item.mobile }}</el-descriptions-item>
-                  <el-descriptions-item label="负责教师">{{
+                  <el-descriptions-item label="负责教师" v-if="Title==='设备借用审批'">{{
                     item.teacherName
                   }}</el-descriptions-item>
                   <el-descriptions-item label="学号">
@@ -70,11 +69,11 @@
                   <el-descriptions-item label="申请时间">{{
                     item.createTime
                   }}</el-descriptions-item>
-                  <el-descriptions-item label="借用天数">{{ item.days }}</el-descriptions-item>
-                  <el-descriptions-item label="借用设备名称">{{
+                  <el-descriptions-item label="借用天数"  v-if="Title==='设备借用审批'">{{ item.days }}</el-descriptions-item>
+                  <el-descriptions-item label="借用设备名称"  v-if="Title==='设备借用审批'">{{
                     item.resourceName
-                  }}</el-descriptions-item>
-                  <el-descriptions-item label="借用设备总数">
+                  }}</el-descriptions-item  v-if="Title==='设备借用审批'">
+                  <el-descriptions-item label="借用设备总数"  v-if="Title==='设备借用审批'">
                     <el-tag size="small">{{ item.num }}</el-tag>
                   </el-descriptions-item>
                   <el-descriptions-item label="申请说明">
@@ -141,8 +140,10 @@ const cardList = [
 ]
 const dialogVisible = ref(false)
 const flagType = ref('0')
+const Title = ref('')
 const handleClick = (title: string) => {
   console.log(title)
+  Title.value = title
   if (title === '人员流动审批') {
     flagType.value = '1'
   } else if (title === '项目成员审批') {
