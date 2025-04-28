@@ -147,9 +147,9 @@ const handleClick = (title: string) => {
   if (title === '人员流动审批') {
     flagType.value = '1'
   } else if (title === '项目成员审批') {
-    flagType.value = '2'
+    flagType.value = '3'
   } else if (title === '设备借用审批') {
-    flagType.value = '4'
+    flagType.value = '2'
   }
   dialogVisible.value = true
   getList('')
