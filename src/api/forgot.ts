@@ -1,6 +1,6 @@
 import request from '@/utils/request'
 import qs from 'qs';
-const BASE_URL = '/api/v1/users/'
+const BASE_URL = '/api/v1/users'
 
 const ForgotAPI = {
     sendEmail(data) {

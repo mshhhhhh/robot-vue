@@ -386,6 +386,7 @@ function submitForm() {
         password: form.value.confirmPassword,
       }).then(() => {
         ElMessage.success('提交成功！')
+        location.reload()
       })
     }
   })
