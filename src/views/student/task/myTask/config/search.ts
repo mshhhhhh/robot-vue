@@ -1,5 +1,5 @@
 import type { ISearchConfig } from '@/components/CURD/types'
-import UserAPI from '@/api/user'
+import ProjectAPI from '@/api/project'
 const searchConfig: ISearchConfig = {
   pageName: 'sys:user',
   formItems: [
@@ -28,7 +28,7 @@ const searchConfig: ISearchConfig = {
       },
       options: [],
       async initFn(colItem) {
-        colItem.options = await UserAPI.getTeachersOptions()
+        colItem.options = await ProjectAPI.getProjectOptions()
       },
     },
 

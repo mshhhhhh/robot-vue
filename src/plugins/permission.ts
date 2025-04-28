@@ -18,6 +18,7 @@ export function setupPermission() {
       if (to.path === '/login') {
         // 已登录，访问登录页，跳转到首页
         next({ path: '/dashboard' }) // 登录后跳转到 dashboard，而不是 /
+
       } else {
         const permissionStore = usePermissionStore()
         // 判断路由是否加载完成

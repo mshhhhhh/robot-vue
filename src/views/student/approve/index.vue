@@ -32,8 +32,7 @@
               <el-descriptions :column="2">
                 <el-descriptions-item label="姓名">{{ item.name }}</el-descriptions-item>
                 <el-descriptions-item label="手机号">{{ item.mobile }}</el-descriptions-item>
-                <el-descriptions-item label="负责教师">{{ item.teacherName }}</el-descriptions-item>
-                <el-descriptions-item label="学号">
+                <el-descriptions-item label="工号">
                   <el-tag size="small">{{ item.username }}</el-tag>
                 </el-descriptions-item>
               </el-descriptions>
@@ -56,14 +55,8 @@
                     >拒绝</el-button
                   >
                 </template>
-                <el-descriptions-item label="申请时间">{{ item.createTime }}</el-descriptions-item>
-                <el-descriptions-item label="借用天数">{{ item.days }}</el-descriptions-item>
-                <el-descriptions-item label="借用设备名称">{{
-                  item.resourceName
-                }}</el-descriptions-item>
-                <el-descriptions-item label="借用设备总数">
-                  <el-tag size="small">{{ item.num }}</el-tag>
-                </el-descriptions-item>
+                <el-descriptions-item label="邀请时间">{{ item.createTime }}</el-descriptions-item>
+                <el-descriptions-item label="项目名称">{{ item.projectName }}</el-descriptions-item>
                 <el-descriptions-item label="申请说明">
                   {{ item.applyReason }}
                 </el-descriptions-item>

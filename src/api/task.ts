@@ -10,6 +10,15 @@ const TaskAPI = {
             method: 'get',
             params,
         })
+    },
+    // 任务状态修改
+    updateStatus(taskId, flag) {
+        return request({
+            url: `${BASE_URL}/start/${taskId}/${flag}`,
+            method: 'put',
+        })
     }
+
+
 }
 export default TaskAPI

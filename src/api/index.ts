@@ -15,6 +15,14 @@ const TAPI = {
             method: 'get',
         })
     },
+    // 学生饼图
+    getPie() {
+        return request({
+            url: ' /task/getPie',
+            method: 'get',
+        })
+    },
+
     // 用户数量
     getUserCount() {
         return request({
@@ -35,7 +43,26 @@ const TAPI = {
             url: '/api/v1/project/getEcharts',
             method: 'get',
         })
-    }
+    },
     //
+    getPage2() {
+        return request({
+            url: '/api/v1/project/getTeacherProject',
+            method: 'get',
+        })
+    },
+    getPage3() {
+        return request({
+            url: '/api/v1/users/getTeacherStudent',
+            method: 'get',
+        })
+    },
+    // 教师饼图
+    getPie2() {
+        return request({
+            url: '/api/v1/users/getEcharts',
+            method: 'get',
+        })
+    }
 }
 export default TAPI

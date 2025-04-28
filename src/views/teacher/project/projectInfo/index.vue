@@ -70,6 +70,13 @@
               :disabled="item.status !== 0"
               >启动</el-button
             >
+            <el-button
+              type="warning"
+              plain
+              @click="handleAddPerson(item.id)"
+              :disabled="item.status !== 0"
+              >邀请成员</el-button
+            >
           </div>
         </div>
       </el-card>
@@ -93,19 +100,58 @@
     @close="handleClose"
     @update="handleUpdate"
   />
+  <el-dialog v-model="dialogTableVisible" title="邀请项目成员" width="1400">
+    <page-content
+      ref="contentRef"
+      :content-config="contentConfig"
+      @operat-click="handleOperatClick"
+    >
+      <!-- 状态插槽 -->
+      <template #status="scope">
+        <el-tag :type="scope.row[scope.prop] == 1 ? 'success' : 'info'">
+          {{ scope.row[scope.prop] == 1 ? '启用' : '禁用' }}
+        </el-tag>
+      </template>
+      <!-- 性别插槽 -->
+      <template #gender="scope">
+        {{ scope.row[scope.prop] === 1 ? '男' : '女' }}
+        <!-- <DictLabel v-model="scope.row[scope.prop]" code="gender" /> -->
+      </template>
+      <!-- 手机号插槽 -->
+      <template #mobile="scope">
+        <el-text>{{ scope.row[scope.prop] }}</el-text>
+        <copy-button
+          v-if="scope.row[scope.prop]"
+          :text="scope.row[scope.prop]"
+          style="margin-left: 2px"
+        />
+      </template>
+    </page-content>
+  </el-dialog>
+  <el-dialog v-model="dialogFormVisible" title="邀请" width="500">
+    <el-input v-model="textarea" :rows="2" type="textarea" placeholder="请输入邀请理由" />
+    <template #footer>
+      <div class="dialog-footer">
+        <el-button @click="dialogFormVisible = false">取消</el-button>
+        <el-button type="primary" @click="handeldInvite"> 确定 </el-button>
+      </div>
+    </template>
+  </el-dialog>
 </template>
 
 <script setup>
 import { useUserStore } from '@/store'
 import searchConfig from './config/search'
+import contentConfig from './config/content' //获取表格配置
 import usePage from '@/components/CURD/usePage'
 import PopUp from './component/index.vue'
 import * as echarts from 'echarts'
 import VChart from 'vue-echarts'
 import ProjectAPI from '@/api/project'
+import ApproveAPI from '@/api/approve'
 const userStore = useUserStore()
 const id = userStore.userInfo.userId
-const { searchRef } = usePage()
+const { searchRef, contentRef } = usePage()
 const data = reactive({
   pageNum: 1,
   pageSize: 10,
@@ -278,7 +324,42 @@ const deleteProject = () => {
     getList()
   })
 }
+const dialogTableVisible = ref(false)
+const data2 = reactive({
+  pageNum: 1,
+  pageSize: 10,
+  total: 0,
+})
+const handleAddPerson = async (id) => {
+  console.log('邀请成员', id)
+  projectId.value = id
+  dialogTableVisible.value = true
+}
+const dialogFormVisible = ref(false)
+const textarea = ref('')
+const studentId = ref(0)
+const handeldInvite = async () => {
+  const params = {
+    projectId: projectId.value,
+    type: 4,
+    applyReason: textarea.value,
+    studentId: id,
+  }
+  await ApproveAPI.startForm(params)
+  ElMessage({
+    message: '邀请成功',
+    type: 'success',
+  })
+  dialogFormVisible.value = false
+  dialogTableVisible.value = false
+}
+const handleOperatClick = (val, row) => {
+  setTimeout(() => {
+    dialogFormVisible.value = true
+  }, 1000)
 
+  studentId.value = row.id
+}
 onMounted(() => {
   getList()
 })

@@ -1,63 +1,66 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
 
-const router = useRouter();
-const videoRef = ref<HTMLVideoElement | null>(null);
-const pRef = ref<HTMLParagraphElement | null>(null);
+const router = useRouter()
+const videoRef = ref<HTMLVideoElement | null>(null)
+const pRef = ref<HTMLParagraphElement | null>(null)
 
 const onceAgain = () => {
   if (pRef.value) {
-    Array.prototype.forEach.call(
-      pRef.value.children,
-      (span: HTMLSpanElement) => {
-        let className = "span1";
-        if (span.className === "span1") {
-          className = "span2";
-        }
-        span.className = className;
+    Array.prototype.forEach.call(pRef.value.children, (span: HTMLSpanElement) => {
+      let className = 'span1'
+      if (span.className === 'span1') {
+        className = 'span2'
       }
-    );
+      span.className = className
+    })
   }
-  videoRef.value?.load();
-};
-
+  videoRef.value?.load()
+}
 
 const goToLogin = () => {
-  router.push('/login');
-};
+  console.log('go to login')
+
+  router.push('/login')
+}
 </script>
 
 <template>
-
-    <div class="container1" @click="goToLogin">
-      <video muted autoPlay preload="true" x5-video-player-fullscreen="true" x5-playsinline="true" playsInline
-        webkit-playsinline="true" ref="videoRef">
-        <source src="../../../public/smoke/smoke.mp4" />
-      </video>
-      <p ref="pRef">
-        <span class="span1">大</span>
-        <span class="span1">学</span>
-        <span class="span1">生</span>
-        <span class="span1">机</span>
-        <span class="span1">器</span>
-        <span class="span1">人</span>
-        <span class="span1">创</span>
-        <span class="span1">新</span>
-        <span class="span1">创</span>
-        <span class="span1">业</span>
-        <span class="span1">团</span>
-        <span class="span1">队</span>
-        <span class="span1">信</span>
-        <span class="span1">息</span>
-        <span class="span1">管</span>
-        <span class="span1">理</span>
-        <span class="span1">系</span>
-        <span class="span1">统</span>
-      </p>
-
-    </div>
-
+  <div class="container1" @click="goToLogin">
+    <video
+      muted
+      autoPlay
+      preload="true"
+      x5-video-player-fullscreen="true"
+      x5-playsinline="true"
+      playsInline
+      webkit-playsinline="true"
+      ref="videoRef"
+    >
+      <source src="../../../public/smoke/smoke.mp4" />
+    </video>
+    <p ref="pRef">
+      <span class="span1">大</span>
+      <span class="span1">学</span>
+      <span class="span1">生</span>
+      <span class="span1">机</span>
+      <span class="span1">器</span>
+      <span class="span1">人</span>
+      <span class="span1">创</span>
+      <span class="span1">新</span>
+      <span class="span1">创</span>
+      <span class="span1">业</span>
+      <span class="span1">团</span>
+      <span class="span1">队</span>
+      <span class="span1">信</span>
+      <span class="span1">息</span>
+      <span class="span1">管</span>
+      <span class="span1">理</span>
+      <span class="span1">系</span>
+      <span class="span1">统</span>
+    </p>
+  </div>
 </template>
 
 <style scoped lang="scss">
@@ -73,19 +76,13 @@ const goToLogin = () => {
   position: relative;
 
   &::before {
-    content: "";
+    content: '';
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: linear-gradient(to right,
-        #f00,
-        #f00,
-        #0f0,
-        #0ff,
-        #ff0,
-        #0ff);
+    background-image: linear-gradient(to right, #f00, #f00, #0f0, #0ff, #ff0, #0ff);
     mix-blend-mode: color;
     pointer-events: none;
   }
@@ -135,7 +132,6 @@ const goToLogin = () => {
 
       &:nth-child(6) {
         animation-delay: 1.5s;
-
       }
 
       &:nth-child(7) {
@@ -184,10 +180,6 @@ const goToLogin = () => {
       &:nth-child(18) {
         animation-delay: 4.2s;
       }
-
-
-
-
     }
 
     .span1 {

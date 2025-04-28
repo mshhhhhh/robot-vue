@@ -94,6 +94,14 @@ const ProjectAPI = {
             method: 'get',
         })
     },
+    // 项目下拉列表
+    getProjectOptions() {
+        return request({
+            url: `${BASE_URL}/project`,
+            method: 'get',
+        })
+    },
+
 }
 
 export default ProjectAPI

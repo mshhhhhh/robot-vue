@@ -51,34 +51,39 @@ const contentConfig: IContentConfig = {
       align: 'center',
       prop: 'description',
       width: 200
-
     },
     {
       label: '任务状态',
       align: 'center',
       prop: 'status',
-      width: 120,
-      columnKey: 'roleId',
-      filters: [],
-      filterMultiple: true,
-      filterJoin: ',',
-      async initFn(colItem) {
-        colItem.filters = [
-          {
-            text: '教师',
-            value: '2',
-          },
-          {
-            text: '学生',
-            value: '4',
-          },
-          {
-            text: '队长',
-            value: '3',
-          },
-        ]
-      },
+      width: 200
     },
+    // {
+    //   label: '任务状态',
+    //   align: 'center',
+    //   prop: 'status',
+    //   width: 120,
+    //   columnKey: 'status',
+    //   filters: [],
+    //   filterMultiple: true,
+    //   filterJoin: ',',
+    //   async initFn(colItem) {
+    //     colItem.filters = [
+    //       {
+    //         text: '未开始',
+    //         value: '0',
+    //       },
+    //       {
+    //         text: '进行中',
+    //         value: '1',
+    //       },
+    //       {
+    //         text: '已完成',
+    //         value: '2',
+    //       },
+    //     ]
+    //   },
+    // },
     {
       label: '预计开始时间',
       align: 'center',
@@ -106,7 +111,7 @@ const contentConfig: IContentConfig = {
       label: '操作',
       align: 'center',
       fixed: 'right',
-      width: 100,
+      width: 150,
       templet: 'tool',
       operat: [
         {

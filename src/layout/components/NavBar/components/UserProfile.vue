@@ -19,13 +19,13 @@
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-const {  t } = useI18n();
+const { t } = useI18n()
 defineOptions({
   name: 'UserProfile',
 })
 
 import { useTagsViewStore, useUserStore } from '@/store'
-
+import { clearToken } from '@/utils/auth'
 const tagsViewStore = useTagsViewStore()
 const userStore = useUserStore()
 

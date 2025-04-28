@@ -323,7 +323,7 @@ async function handleLoginSubmit() {
           // const { path, queryParams } = parseRedirect()
 
           // await router.push({ path: path, query: queryParams })
-          await router.push('/dashboard') // 强制跳转到 dashboard
+          router.push('/dashboard') // 强制跳转到 dashboard
         })
         .catch((error) => {
           ElMessage.error(error)

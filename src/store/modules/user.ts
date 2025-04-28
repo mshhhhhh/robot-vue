@@ -37,7 +37,7 @@ export const useUserStore = defineStore('userInfo', () => {
             return
           }
           Object.assign(userInfo.value, { ...data })
-          console.log('啊啊userInfo', Object.assign(userInfo.value, { ...data }));
+
 
           resolve(data)
         })

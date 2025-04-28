@@ -46,7 +46,7 @@ function usePage() {
   // 筛选数据
   function handleFilterChange(filterParams: IObject) {
     const queryParams = searchRef.value?.getQueryParams()
-    console.log('筛选', { ...queryParams, ...filterParams })
+    console.log('筛选', { ...filterParams })
 
     contentRef.value?.fetchPageData({ ...queryParams, ...filterParams }, true)
   }
