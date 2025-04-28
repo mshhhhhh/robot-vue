@@ -104,11 +104,7 @@ const modalConfig: IModalConfig = {
       prop: 'password',
       rules: [
         { required: true, message: '密码不能为空', trigger: 'blur' },
-        {
-          pattern: /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,12}$/,
-          message: '密码必须是8-12位字母和数字的组合',
-          trigger: 'blur',
-        },
+        { min: 6, message: '密码长度不能少于6位', trigger: 'blur' },
       ],
       type: 'input',
       attrs: {

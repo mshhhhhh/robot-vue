@@ -16,7 +16,7 @@
       <div class="container">
         <div class="content">
           <div class="drop">
-            <div class="contentBox">
+            <div class="contentBox" v-if="!isShow">
               <div class="form-title">
                 <h2>{{ defaultSettings.title }}</h2>
                 <el-dropdown style="position: absolute; right: 0">
@@ -77,21 +77,6 @@
                     </el-form-item>
                   </el-tooltip>
                 </div>
-                <!-- <div class="inputBox">
-                  <el-form-item prop="captchaCode">
-                    <el-input
-                      v-model="loginData.captchaCode"
-                      auto-complete="off"
-                      size="large"
-                      class="flex-1"
-                      placeholder="请输入验证码"
-                      @keyup.enter="handleLoginSubmit"
-                      :prefix-icon="Search"
-                    />
-
-                    <el-image :src="captchaBase64" class="captcha-img" @click="getCaptcha" />
-                  </el-form-item>
-                </div> -->
                 <div class="inputBox">
                   <!-- 登录按钮 -->
                   <div
@@ -112,10 +97,67 @@
                 </div>
               </el-form>
             </div>
+            <div v-else>
+              <el-form :model="form" :rules="rules" ref="formRef" label-width="0">
+                <!-- 学号/工号 -->
+                <div class="inputBox" style="margin-bottom: 10px">
+                  <el-form-item prop="account">
+                    <el-input
+                      v-model="form.account"
+                      placeholder="请输入学号/工号"
+                      class="h-[48px]"
+                    />
+                  </el-form-item>
+                </div>
+                <!-- 验证码 -->
+                <div class="inputBox" style="margin-bottom: 10px">
+                  <el-form-item prop="code">
+                    <div class="flex gap-2">
+                      <el-input
+                        v-model="form.code"
+                        placeholder="输入验证码"
+                        class="flex-1 h-[48px]"
+                      />
+                      <span @click="getCode" style="line-height: 48px">
+                        {{ countdown > 0 ? `${countdown}s后重试` : '获取验证码' }}
+                      </span>
+                    </div>
+                  </el-form-item>
+                </div>
+                <!-- 新密码 -->
+                <div class="inputBox" style="margin-bottom: 10px">
+                  <el-form-item prop="password">
+                    <el-input
+                      v-model="form.password"
+                      type="password"
+                      placeholder="请输入新密码"
+                      show-password
+                      class="h-[48px]"
+                    />
+                  </el-form-item>
+                </div>
+                <!-- 确认密码 -->
+                <div class="inputBox" style="margin-bottom: 10px">
+                  <el-form-item prop="confirmPassword">
+                    <el-input
+                      v-model="form.confirmPassword"
+                      type="password"
+                      placeholder="请再次输入新密码"
+                      show-password
+                      class="h-[48px]"
+                    />
+                  </el-form-item>
+                </div>
+                <!-- 提交按钮 -->
+                <el-form-item>
+                  <el-button type="primary" class="w-full" @click="submitForm">提交</el-button>
+                </el-form-item>
+              </el-form>
+            </div>
           </div>
-          <div class="btns">
-            <!-- <span>忘记</span>
-            <span>密码</span> -->
+          <div class="btns" @click="forgot">
+            <span>忘记</span>
+            <span>密码</span>
           </div>
           <div class="btns signup" @click="handleRegisterClick">注册</div>
         </div>
@@ -130,112 +172,6 @@
         <Dict v-model="scope.formData[scope.prop]" code="gender" v-bind="scope.attrs" />
       </template>
     </page-modal>
-    <!-- 登录页内容 -->
-    <!-- <div class="login-form"> -->
-    <!-- <el-form ref="loginFormRef" :model="loginData" :rules="loginRules"> -->
-    <!-- <div class="form-title">
-          <h2>{{ defaultSettings.title }}</h2>
-          <el-dropdown style="position: absolute; right: 0">
-            <div class="cursor-pointer">
-              <el-icon>
-                <arrow-down />
-              </el-icon>
-            </div>
-            <template #dropdown>
-              <el-dropdown-menu>
-                <el-dropdown-item>
-                  <el-tag>{{ defaultSettings.version }}</el-tag>
-                </el-dropdown-item>
-                <el-dropdown-item @click="setLoginCredentials('root', '123456')">
-                  管理员：root/123456
-                </el-dropdown-item>
-                <el-dropdown-item @click="setLoginCredentials('teacher', '123456')">
-                  教师：teacher/123456
-                </el-dropdown-item>
-                <el-dropdown-item @click="setLoginCredentials('captain', '123456')">
-                  队长：captain/123456
-                </el-dropdown-item>
-                <el-dropdown-item @click="setLoginCredentials('student', '123456')">
-                  学生：student/123456
-                </el-dropdown-item>
-              </el-dropdown-menu>
-            </template>
-          </el-dropdown>
-        </div> -->
-
-    <!-- 用户名 -->
-    <!-- <el-form-item prop="username">
-          <div class="input-wrapper">
-            <el-icon class="mx-2">
-              <User />
-            </el-icon>
-            <el-input
-              ref="username"
-              v-model="loginData.username"
-              placeholder="请输入用户名"
-              name="username"
-              size="large"
-              class="h-[48px]"
-            />
-          </div>
-        </el-form-item> -->
-
-    <!-- 密码 -->
-    <!-- <el-tooltip :visible="isCapslock" content="大写锁定已打开" placement="right">
-          <el-form-item prop="password">
-            <div class="input-wrapper">
-              <el-icon class="mx-2">
-                <Lock />
-              </el-icon>
-              <el-input
-                v-model="loginData.password"
-                placeholder="请输入密码"
-                type="password"
-                name="password"
-                size="large"
-                class="h-[48px] pr-2"
-                show-password
-                @keyup="checkCapslock"
-              />
-            </div>
-          </el-form-item>
-        </el-tooltip> -->
-
-    <!-- 验证码 -->
-    <!-- <el-form-item prop="captchaCode">
-          <div class="input-wrapper">
-            <svg-icon icon-class="captcha" class="mx-2" />
-            <el-input
-              v-model="loginData.captchaCode"
-              auto-complete="off"
-              size="large"
-              class="flex-1"
-              placeholder="请输入验证码"
-              @keyup.enter="handleLoginSubmit"
-            />
-
-            <el-image :src="captchaBase64" class="captcha-img" @click="getCaptcha" />
-          </div>
-        </el-form-item> -->
-
-    <!-- <div class="flex-x-between w-full py-1">
-          <el-checkbox> 记住我 </el-checkbox>
-
-          <el-link type="primary" href="/forget-password"> 忘记密码 </el-link>
-        </div> -->
-
-    <!-- 登录按钮 -->
-    <!-- <el-button
-          :loading="loading"
-          type="primary"
-          size="large"
-          class="w-full"
-          @click.prevent="handleLoginSubmit"
-        >
-          登录
-        </el-button> -->
-    <!-- </el-form> -->
-    <!-- </div> -->
   </div>
 </template>
 
@@ -250,6 +186,7 @@ import AuthAPI, { type LoginData } from '@/api/auth'
 import { Search } from '@element-plus/icons-vue'
 import usePage from '@/components/CURD/usePage'
 import editModalConfig from './config/edit'
+import ForgotAPI from '@/api/forgot'
 const { editModalRef, handleSubmitClick } = usePage()
 const userStore = useUserStore()
 const settingsStore = useSettingsStore()
@@ -360,7 +297,6 @@ function parseRedirect(): {
   url.searchParams.forEach((value, key) => {
     queryParams[key] = value
   })
-  console.log('等', path, queryParams)
 
   return { path, queryParams }
 }
@@ -384,7 +320,76 @@ const setLoginCredentials = (username: string, password: string) => {
   loginData.value.username = username
   loginData.value.password = password
 }
+// 忘记密码
+const isShow = ref(false)
+const forgot = () => {
+  isShow.value = true
+}
+const formRef = ref()
+const form = ref({
+  account: '',
+  code: '',
+  password: '',
+  confirmPassword: '',
+})
 
+const rules = {
+  account: [{ required: true, message: '学号/工号不能为空', trigger: 'blur' }],
+  code: [{ required: true, message: '请输入验证码', trigger: 'blur' }],
+  password: [
+    { required: true, message: '请输入新密码', trigger: 'blur' },
+    { min: 6, message: '密码长度不能少于6位', trigger: 'blur' },
+  ],
+  confirmPassword: [
+    { required: true, message: '请再次输入新密码', trigger: 'blur' },
+    { min: 6, message: '密码长度不能少于6位', trigger: 'blur' },
+    { validator: validateConfirmPassword, trigger: 'blur' },
+  ],
+}
+
+// 自定义确认密码校验
+function validateConfirmPassword(rule, value, callback) {
+  if (value !== form.value.password) {
+    callback(new Error('两次密码输入不一致'))
+  } else {
+    callback()
+  }
+}
+
+// 倒计时逻辑
+const countdown = ref(0)
+let timer = null
+
+function getCode() {
+  if (!form.value.account) {
+    ElMessage.warning('请先输入学号/工号')
+    return
+  }
+  ForgotAPI.sendEmail({ username: form.value.account }).then(() => {
+    ElMessage.success('验证码已发送')
+    countdown.value = 60
+    timer = setInterval(() => {
+      countdown.value--
+      if (countdown.value <= 0) {
+        clearInterval(timer)
+      }
+    }, 1000)
+  })
+}
+// 提交表单
+function submitForm() {
+  formRef.value.validate((valid) => {
+    if (valid) {
+      ForgotAPI.sendEmail({
+        username: form.value.account,
+        code: form.value.code,
+        password: form.value.confirmPassword,
+      }).then(() => {
+        ElMessage.success('提交成功！')
+      })
+    }
+  })
+}
 onMounted(() => {
   getCaptcha()
 })
@@ -438,66 +443,64 @@ onMounted(() => {
           flex-direction: column;
           align-items: center;
           gap: 20px;
+        }
+      }
+      .inputBox {
+        width: 305px;
+        height: 50px;
+        padding: 0px 10px;
+        box-shadow:
+          inset 2px 5px 10px rgba(0, 0, 0, 0.1),
+          inset -2px -5px 10px rgba(255, 255, 255, 1),
+          15px 15px 10px rgba(0, 0, 0, 0.05),
+          15px 10px 15px rgba(0, 0, 0, 0.025);
+        border-radius: 25px;
+        position: relative;
 
-          .inputBox {
-            width: 305px;
-            height: 50px;
-            padding: 0px 10px;
-            box-shadow:
-              inset 2px 5px 10px rgba(0, 0, 0, 0.1),
-              inset -2px -5px 10px rgba(255, 255, 255, 1),
-              15px 15px 10px rgba(0, 0, 0, 0.05),
-              15px 10px 15px rgba(0, 0, 0, 0.025);
-            border-radius: 25px;
-            position: relative;
+        input {
+          border: none;
+          outline: none;
+          background-color: transparent;
+          width: 100%;
+          font-size: 1em;
+          padding: 10px 15px;
+        }
 
-            input {
-              border: none;
-              outline: none;
-              background-color: transparent;
-              width: 100%;
-              font-size: 1em;
-              padding: 10px 15px;
-            }
+        &::before {
+          content: '';
+          position: absolute;
+          top: 8px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 65%;
+          height: 5px;
+          background-color: rgba(255, 255, 255, 0.5);
+          border-radius: 5px;
+        }
 
-            &::before {
-              content: '';
-              position: absolute;
-              top: 8px;
-              left: 50%;
-              transform: translateX(-50%);
-              width: 65%;
-              height: 5px;
-              background-color: rgba(255, 255, 255, 0.5);
-              border-radius: 5px;
-            }
+        &:last-child {
+          transition: 0.6s;
+          width: 120px;
+          background-color: #ff0f5b;
+          box-shadow:
+            inset 2px 5px 10px rgba(0, 0, 0, 0.1),
+            15px 15px 10px rgba(0, 0, 0, 0.05),
+            15px 10px 15px rgba(0, 0, 0, 0.025);
 
-            &:last-child {
-              transition: 0.6s;
-              width: 120px;
-              background-color: #ff0f5b;
-              box-shadow:
-                inset 2px 5px 10px rgba(0, 0, 0, 0.1),
-                15px 15px 10px rgba(0, 0, 0, 0.05),
-                15px 10px 15px rgba(0, 0, 0, 0.025);
+          input {
+            color: #fff;
+            text-transform: uppercase;
+            font-size: 1em;
+            cursor: pointer;
+            letter-spacing: 0.1em;
+            font-weight: 500;
+          }
 
-              input {
-                color: #fff;
-                text-transform: uppercase;
-                font-size: 1em;
-                cursor: pointer;
-                letter-spacing: 0.1em;
-                font-weight: 500;
-              }
-
-              &:hover {
-                width: 150px;
-              }
-            }
+          &:hover {
+            width: 150px;
           }
         }
       }
-
       &:hover {
         border-radius: 50%;
       }

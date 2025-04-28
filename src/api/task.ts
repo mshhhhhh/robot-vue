@@ -33,5 +33,19 @@ const TaskAPI = {
             method: 'post',
         })
     },
+    // 获取担任队长的项目列表
+    getProjectList() {
+        return request({
+            url: `${BASE_URL}/project/list`,
+            method: 'get',
+        })
+    },
+    // 获取项目节点列表
+    getProjectNodeList(projectId) {
+        return request({
+            url: `${BASE_URL}/project/node/list/${projectId}`,
+            method: 'get',
+        })
+    },
 }
 export default TaskAPI

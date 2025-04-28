@@ -42,7 +42,7 @@
         {{ notice.createTime }}
       </el-descriptions-item>
       <el-descriptions-item label="公告内容：">
-        <div v-html="notice.content" />
+        {{ notice.content || '-' }}
       </el-descriptions-item>
     </el-descriptions>
   </el-dialog>
