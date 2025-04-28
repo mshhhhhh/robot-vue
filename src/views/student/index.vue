@@ -75,7 +75,7 @@
                 <el-text truncated class="!mx-2 flex-1 !text-xs !text-gray">
                   {{ item.title }}
                 </el-text>
-                <el-link @click="handleOpenNoticeDetail(item.id)">
+                <el-link @click="handleOpenNoticeDetail(item)">
                   <el-icon class="text-sm">
                     <View />
                   </el-icon>
@@ -118,7 +118,6 @@ const getStatistics = async () => {
   const res = await TAPI.getPage()
   // 更新动画源
   source.value = res
-  console.log('sdiufvo', res)
 }
 getStatistics()
 const getStatistics1 = async () => {
@@ -202,8 +201,8 @@ function handleViewMoreNotice() {
   })
 }
 // 打开通知公告
-function handleOpenNoticeDetail(id: string) {
-  noticeDetailRef.value.openNotice(id)
+function handleOpenNoticeDetail(item) {
+  noticeDetailRef.value.openNotice(item)
 }
 import axios from 'axios'
 
@@ -211,16 +210,16 @@ const weatherInfo = ref('加载中...')
 onMounted(async () => {
   // loadVisitStatsData()
   loadMyNotice()
-  try {
-    // 这里用一个免费天气 API 示例
-    const response = await axios.get('https://api.example.com/weather/today')
-    const data = response.data
-    // 假设接口返回 { weather: '晴朗', low: 15, high: 25, wind: '东南风' }
-    weatherInfo.value = `今日天气${data.weather}，气温在${data.low}℃至${data.high}℃之间，${data.wind}。`
-  } catch (error) {
-    weatherInfo.value = '天气信息加载失败'
-    console.error(error)
-  }
+  // try {
+  //   // 这里用一个免费天气 API 示例
+  //   const response = await axios.get('https://api.example.com/weather/today')
+  //   const data = response.data
+  //   // 假设接口返回 { weather: '晴朗', low: 15, high: 25, wind: '东南风' }
+  //   weatherInfo.value = `今日天气${data.weather}，气温在${data.low}℃至${data.high}℃之间，${data.wind}。`
+  // } catch (error) {
+  //   weatherInfo.value = '天气信息加载失败'
+  //   console.error(error)
+  // }
 })
 </script>
 

@@ -61,7 +61,7 @@
                 <el-text truncated class="!mx-2 flex-1 !text-xs !text-gray">
                   {{ item.title }}
                 </el-text>
-                <el-link @click="handleOpenNoticeDetail(item.id)">
+                <el-link @click="handleOpenNoticeDetail(item)">
                   <el-icon class="text-sm">
                     <View />
                   </el-icon>
@@ -236,8 +236,8 @@ function handleViewMoreNotice() {
   })
 }
 // 打开通知公告
-function handleOpenNoticeDetail(id: string) {
-  noticeDetailRef.value.openNotice(id)
+function handleOpenNoticeDetail(item) {
+  noticeDetailRef.value.openNotice(item)
 }
 import axios from 'axios'
 

@@ -30,16 +30,16 @@
       <el-descriptions-item label="标题：">
         {{ notice.title }}
       </el-descriptions-item>
-      <el-descriptions-item label="发布状态：">
+      <!-- <el-descriptions-item label="发布状态：">
         <el-tag v-if="notice.publishStatus == 0" type="info">未发布</el-tag>
         <el-tag v-else-if="notice.publishStatus == 1" type="success">已发布</el-tag>
         <el-tag v-else-if="notice.publishStatus == -1" type="warning">已撤回</el-tag>
-      </el-descriptions-item>
+      </el-descriptions-item> -->
       <el-descriptions-item label="发布人：">
-        {{ notice.publisherName }}
+        {{ notice.createName }}
       </el-descriptions-item>
       <el-descriptions-item label="发布时间：">
-        {{ notice.publishTime }}
+        {{ notice.createTime }}
       </el-descriptions-item>
       <el-descriptions-item label="公告内容：">
         <div v-html="notice.content" />
@@ -49,32 +49,32 @@
 </template>
 
 <script setup lang="ts">
-import NoticeAPI, {type NoticeDetailVO } from "@/api/notice";
+import NoticeAPI, { type NoticeDetailVO } from '@/api/notice'
 
-const visible = ref(false);
-const notice = ref<NoticeDetailVO>({});
-const isFullscreen = ref(false); // 控制全屏状态
+const visible = ref(false)
+const notice = ref<NoticeDetailVO>({})
+const isFullscreen = ref(false) // 控制全屏状态
 
 // 切换全屏
 const toggleFullscreen = () => {
-  isFullscreen.value = !isFullscreen.value;
-};
+  isFullscreen.value = !isFullscreen.value
+}
 
 // 关闭弹窗
 const handleClose = () => {
-  visible.value = false;
-};
+  visible.value = false
+}
 
 // 接收公告详情
-const openNotice = async (id: string) => {
-  visible.value = true;
-  const noticeDetail = await NoticeAPI.getDetail(id);
-  notice.value = noticeDetail;
-};
+const openNotice = async (item) => {
+  visible.value = true
+  // const noticeDetail = await NoticeAPI.getDetail(id);
+  notice.value = item
+}
 
 defineExpose({
   openNotice,
-});
+})
 </script>
 
 <style scoped></style>
