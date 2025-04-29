@@ -14,9 +14,25 @@ const searchConfig: ISearchConfig = {
         },
       },
     },
+    {
+      type: 'select',
+      label: '项目状态',
+      prop: 'status',
+      attrs: {
+        placeholder: '全部',
+        clearable: true,
+        style: {
+          width: '100px',
+        },
+      },
+      options: [
+        { label: '已立项', value: 0 },
+        { label: '进行中', value: 1 },
+        { label: '已归档', value: 2 },
+      ],
+    },
 
-
-],
-fixed:true,
+  ],
+  fixed: true,
 }
 export default searchConfig

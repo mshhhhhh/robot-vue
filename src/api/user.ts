@@ -237,6 +237,21 @@ const UserAPI = {
       method: "get",
     });
   },
+  // 个人中心
+  getProfileInfo(userId) {
+    return request({
+      url: `${USER_BASE_URL}/${userId}/form`,
+      method: "get",
+    });
+  },
+  // 修改个人中心
+  updateProfileInfo(data) {
+    return request({
+      url: `${USER_BASE_URL}/${data.id}`,
+      method: "put",
+      data: data,
+    })
+  }
 };
 
 export default UserAPI;

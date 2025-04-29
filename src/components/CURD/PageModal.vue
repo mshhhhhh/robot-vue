@@ -234,7 +234,8 @@ import { useThrottleFn } from '@vueuse/core'
 import type { FormInstance, FormRules } from 'element-plus'
 import { nextTick, reactive, ref, watch, watchEffect } from 'vue'
 import type { IModalConfig, IObject } from './types'
-import { log } from 'console'
+import { useUserStore } from '@/store'
+const userStore = useUserStore()
 
 // 定义接收的属性
 const props = defineProps<{

@@ -244,14 +244,17 @@ const handleClose = () => {
   isShow.value = false
 }
 const search = ref('')
+const status = ref('')
 // 搜索
 const handleQueryClick = (queryParams) => {
   search.value = queryParams.name
+  status.value = queryParams.status
   getList()
 }
 // 重置
 const handleResetClick = () => {
   search.value = ''
+  status.value = ''
   getList()
 }
 // 获取列表数据
@@ -261,6 +264,7 @@ const getList = async () => {
     pageNum: data.pageNum,
     pageSize: 10,
     teacherId: id,
+    status: status.value,
   }
   const res = await ProjectAPI.getPage(params)
   dataList.value = res.list
