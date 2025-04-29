@@ -2,7 +2,7 @@ import type { RouteRecordRaw } from 'vue-router'
 import { constantRoutes } from '@/router'
 import { store } from '@/store'
 import router from '@/router'
-
+import { useUserStore } from '@/store'
 import MenuAPI, { type RouteVO } from '@/api/menu'
 
 const modules = import.meta.glob('../../views/**/**.vue')
@@ -23,12 +23,73 @@ export const usePermissionStore = defineStore('permission', () => {
     return new Promise<RouteRecordRaw[]>((resolve, reject) => {
       MenuAPI.getRoutes()
         .then((data) => {
-          console.log("data", data);
 
-          const dynamicRoutes = transformRoutes(data)
-          routes.value = constantRoutes.concat(dynamicRoutes)//静态路由和动态
-          isRoutesLoaded.value = true
-          resolve(dynamicRoutes)
+          if (useUserStore().userInfo.roles[0] === 'STUDENT' && useUserStore().userInfo.teacherId === null) {
+            const studentRoutes = [
+              {
+                "path": "/",
+                "component": "Layout",
+                "name": "/",
+                "meta": {
+                  "title": "",
+                  "icon": "fullscreen",
+                  "hidden": false,
+                  "alwaysShow": false,
+                  "params": null
+                },
+                "children": [
+                  {
+                    "path": "dashboard",
+                    "component": "student/noteam/index",
+                    "name": "Dashboard",
+                    "meta": {
+                      "title": "加入团队",
+                      "icon": "el-icon-Promotion",
+                      "hidden": false,
+                      "alwaysShow": false,
+                      "params": null
+                    }
+                  }
+                ]
+              },
+              {
+                "path": "/info",
+                "component": "Layout",
+                "name": "/info",
+                "meta": {
+                  "title": "",
+                  "icon": "bilibili",
+                  "hidden": false,
+                  "alwaysShow": false,
+                  "params": null
+                },
+                "children": [
+                  {
+                    "path": "notice",
+                    "component": "administrator/notice/index",
+                    "name": "Notice",
+                    "meta": {
+                      "title": "通知公告",
+                      "icon": "bilibili",
+                      "hidden": false,
+                      "alwaysShow": false,
+                      "params": null
+                    }
+                  }
+                ]
+              }
+            ]
+            const dynamicRoutes = transformRoutes(studentRoutes)
+            routes.value = constantRoutes.concat(dynamicRoutes)//静态路由和动态
+            isRoutesLoaded.value = true
+            resolve(dynamicRoutes)
+          } else {
+            const dynamicRoutes = transformRoutes(data)
+            routes.value = constantRoutes.concat(dynamicRoutes)//静态路由和动态
+            isRoutesLoaded.value = true
+            resolve(dynamicRoutes)
+          }
+
         })
         .catch((error) => {
           reject(error)

@@ -230,6 +230,13 @@ const UserAPI = {
       method: "post",
     });
   },
+  // 获取全部老师列表
+  getAllTeachers() {
+    return request({
+      url: `${USER_BASE_URL}/getAllTeacherAndMember`,
+      method: "get",
+    });
+  },
 };
 
 export default UserAPI;

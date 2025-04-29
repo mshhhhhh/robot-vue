@@ -36,10 +36,14 @@ export function setupPermission() {
           }
         } else {
           try {
-            // 生成动态路由
             const dynamicRoutes = await permissionStore.generateRoutes()
+            console.log('动态路由', dynamicRoutes);
+            // 生成动态路由
+
+
             dynamicRoutes.forEach((route: RouteRecordRaw) => router.addRoute(route))
             await router.replace(to.fullPath)
+
           } catch (error) {
             console.error(error)
             // 路由加载失败，重置 token 并重定向到登录页

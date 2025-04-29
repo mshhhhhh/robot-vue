@@ -31,7 +31,7 @@
                         <el-tag>{{ defaultSettings.version }}</el-tag>
                       </el-dropdown-item>
                       <el-dropdown-item @click="setLoginCredentials('root', '123456')">
-                        管理员：root/123456
+                        管理员：admin/123456
                       </el-dropdown-item>
                       <el-dropdown-item @click="setLoginCredentials('teacher', '123456')">
                         教师：teacher/123456

@@ -5,6 +5,7 @@
         <el-col :span="16" :xs="24">
           <div class="flex-x-start">
             <img
+              style="width: 80px; height: 80px"
               class="wh-80px rounded-full"
               :src="userStore.userInfo.avatar + '?imageView2/1/w/80/h/80'"
             />
