@@ -1,14 +1,20 @@
 <script setup lang="ts">
+import { ro } from 'element-plus/es/locale'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRouter } from 'vue-router'
 
+const router = useRouter()
 const { t } = useI18n()
 const text = computed(() => t('大学生机器人'))
 const text1 = computed(() => t('创新创业团队信息管理系统'))
+const handleClick = () => {
+  router.push('/login')
+}
 </script>
 
 <template>
-  <div style="width: 100%">
+  <div style="width: 100%" @click="handleClick">
     <div class="container1">
       <div class="content" :data-text="text">
         {{ text }}
