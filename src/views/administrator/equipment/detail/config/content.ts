@@ -18,7 +18,7 @@ const contentConfig: IContentConfig = {
   },
   deleteAction: ResourceAPI.delete,
   importAction(file) {
-    return ResourceAPI.import(file);
+    return ResourceAPI.import(file)
   },
   // exportAction: UserAPI.export,
   importTemplate: ResourceAPI.template,
@@ -33,15 +33,14 @@ const contentConfig: IContentConfig = {
   defaultToolbar: ['refresh', 'filter', 'search'],
   cols: [
     { type: 'selection', width: 50, align: 'center' },
-    { label: '编号', align: 'center', prop: 'id', width: 100, show: false },
-    { label: '设备名称', align: 'center', prop: 'name', width: 100, },
-    { label: '存放位置', align: 'center', prop: 'location', width: 100, },
-    { label: '总数量', align: 'center', prop: 'number', width: 100 },
+    { label: '编号', align: 'center', prop: 'id', show: false },
+    { label: '设备名称', align: 'center', prop: 'name' },
+    { label: '存放位置', align: 'center', prop: 'location' },
+    { label: '总数量', align: 'center', prop: 'number' },
     {
       label: '剩余数量',
       align: 'center',
       prop: 'remainNum',
-      width: 100,
     },
     {
       label: '是否为消耗品',
@@ -49,10 +48,9 @@ const contentConfig: IContentConfig = {
       prop: 'isSupplies',
       templet: 'custom',
       slotName: 'status',
-      width: 200,
     },
-    { label: '录入时间', align: 'center', prop: 'createTime', width: 180 },
-    { label: '更新时间', align: 'center', prop: 'updateTime', width: 180 },
+    { label: '录入时间', align: 'center', prop: 'createTime' },
+    { label: '更新时间', align: 'center', prop: 'updateTime' },
     {
       label: '操作',
       align: 'center',

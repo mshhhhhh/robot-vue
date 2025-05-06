@@ -45,17 +45,14 @@ const contentConfig: IContentConfig = {
     { label: '通知标题', align: 'center', prop: 'title' },
     { label: '发布人姓名', align: 'center', prop: 'publisherName' },
     { label: '发布时间', align: 'center', prop: 'publishTime' },
-
+    { label: '通知内容', align: 'center', prop: 'content' },
     {
       label: '操作',
       align: 'center',
       fixed: 'right',
       width: 280,
       templet: 'tool',
-      operat: [
-
-        'delete',
-      ],
+      operat: ['delete'],
     },
   ],
 }

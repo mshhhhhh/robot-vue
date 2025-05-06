@@ -20,10 +20,11 @@ const ApproveAPI = {
     })
   },
   // 审批拒绝
-  refuseForm(approveId: number) {
+  refuseForm(approveId: number, data: string) {
     return request({
       url: `${BASE_URL}/refuse/${approveId}`,
       method: 'post',
+      data,
     })
   },
   // 发起审批

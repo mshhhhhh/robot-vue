@@ -29,8 +29,10 @@
             v-if="data.dataList.length"
             style="margin-bottom: 10px"
           >
-            <div class="card-header">{{ formatStatus(item.status) }}</div>
+          <!-- {{item.status}} -->
+
             <div class="content">
+            <div class="card-header">{{formatStatus(item.status)}}</div>
               <el-popover placement="right" :width="400">
                 <template #reference>
                   <div class="left">
@@ -97,7 +99,7 @@
         </el-tab-pane>
       </el-tabs>
     </div>
-    <el-dialog v-model="dialogFormVisible" title="删除" width="500">
+    <el-dialog v-model="dialogFormVisible" title="拒绝" width="500">
       <el-input v-model="data.textarea" :rows="2" type="textarea" placeholder="请输入拒绝理由" />
       <template #footer>
         <div class="dialog-footer">
@@ -119,11 +121,10 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import usePage from '@/components/CURD/usePage'
 import searchConfig from './config/search'
 import ApproveAPI from '@/api/approve'
-const { searchRef, handleResetClick } = usePage()
+const { searchRef} = usePage()
 import { ref } from 'vue'
 import card1 from '@/assets/images/login-bg.jpg'
 import Card from './components/index.vue'
-import { get } from 'http'
 const cardList = [
   {
     url: card1,
@@ -173,9 +174,9 @@ const tabsList = [
   { value: '2', label: '已拒绝' },
 ]
 const statusMap = {
-  '0': '待审批',
-  '1': '已通过',
-  '2': '已拒绝',
+  0: '待审批',
+  1: '已通过',
+  2: '已拒绝',
 }
 // 分页
 const handleCurrentChange = (currentPage: number) => {
@@ -183,10 +184,14 @@ const handleCurrentChange = (currentPage: number) => {
   getList('')
 }
 const formatStatus = (status: string | number) => {
-  return statusMap[status] || '未知状态'
+  console.log('status', status,statusMap[status-1])
+  return statusMap[status-1] || '未知状态'
 }
 const handleQueryClick = (queryParams) => {
   getList(queryParams)
+}
+const handleResetClick = (queryParams) => {
+  getList('')
 }
 watch(activeName, (val) => {
   console.log('切换后 activeName 变成：', val)
@@ -202,7 +207,7 @@ const getList = async (val) => {
   }
   const res = await ApproveAPI.getPage(params)
   data.dataList = res.list
-  console.log('列表数据', res)
+  console.log('列表数据', res.list)
 
   data.total = res.total
 }
@@ -224,11 +229,14 @@ const handleApprove = (id) => {
   })
 }
 const handelDelect = async () => {
-  const res = await ApproveAPI.refuseForm(approveId.value)
+  const res = await ApproveAPI.refuseForm(approveId.value, data.textarea)
   ElMessage({
     type: 'success',
     message: '审批拒绝成功',
   })
+  dialogFormVisible.value = false
+  data.textarea=''
+  getList('')
 }
 const handleReject = (id) => {
   dialogFormVisible.value = true
@@ -311,12 +319,12 @@ const handleReject = (id) => {
   margin: 20px;
   padding: 10px;
   background-color: #fff;
-  position: relative;
+
   .content {
     display: flex;
     width: 100%;
     height: 120px;
-
+    position: relative;
     img {
       width: 100px;
       height: 100px;
@@ -337,14 +345,15 @@ const handleReject = (id) => {
       background-color: #fff;
     }
   }
-}
-.card-header {
+  .card-header {
   position: absolute;
-  top: 0;
-  left: 0;
+  top: -20px;
+  left: -20px;
   background-color: #c7e8fa;
   color: #4080ff;
   border-radius: 5px;
   padding: 3px 8px;
 }
+}
+
 </style>

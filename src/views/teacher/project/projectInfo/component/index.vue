@@ -205,6 +205,9 @@ const aa = ref([
 const emit = defineEmits(['close', 'update'])
 const handleClose = () => {
   emit('close')
+  form.name = ''
+  form.num = ''
+  form.introduction = ''
 }
 
 const formRef = ref()

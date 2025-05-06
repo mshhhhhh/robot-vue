@@ -18,7 +18,7 @@ const contentConfig: IContentConfig = {
     // 获取列表数据
     // 新增变量
     // params.flag = 2
-    return UserAPI.getAllTeachers()
+    return UserAPI.getAllTeachers(params)
   },
   deleteAction: UserAPI.deleteByIds, //删除数据
   // importAction(file) {
@@ -40,55 +40,53 @@ const contentConfig: IContentConfig = {
   //   return res.list
   // },
   pk: 'id',
-  toolbar: ['export',],
+  toolbar: ['export'],
   defaultToolbar: ['refresh', 'filter', 'search'],
   cols: [
     { type: 'selection', width: 50, align: 'center' },
     { label: '编号', align: 'center', prop: 'id', width: 100, show: false },
-    { label: '用户名', align: 'center', prop: 'username' },
+    // { label: '用户名', align: 'center', prop: 'username' },
     { label: '头像', align: 'center', prop: 'avatar', templet: 'image' },
-    { label: '姓名', align: 'center', prop: 'name', width: 120 },
+    { label: '姓名', align: 'center', prop: 'name' },
     {
       label: '性别',
       align: 'center',
       prop: 'gender',
-      width: 80,
       templet: 'custom',
       slotName: 'gender',
     },
-    {
-      label: '角色',
-      align: 'center',
-      prop: 'role',
-      width: 120,
-      columnKey: 'roleId',
-      filters: [],
-      filterMultiple: true,
-      filterJoin: ',',
-      async initFn(colItem) {
-        colItem.filters = [
-          {
-            text: '教师',
-            value: '2',
-          },
-          {
-            text: '学生',
-            value: '4',
-          },
-          {
-            text: '队长',
-            value: '3',
-          },
-        ]
-      },
-    },
+    // {
+    //   label: '角色',
+    //   align: 'center',
+    //   prop: 'role',
+    //   width: 120,
+    //   columnKey: 'roleId',
+    //   filters: [],
+    //   filterMultiple: true,
+    //   filterJoin: ',',
+    //   async initFn(colItem) {
+    //     colItem.filters = [
+    //       {
+    //         text: '教师',
+    //         value: '2',
+    //       },
+    //       {
+    //         text: '学生',
+    //         value: '4',
+    //       },
+    //       {
+    //         text: '队长',
+    //         value: '3',
+    //       },
+    //     ]
+    //   },
+    // },
     {
       label: '手机号码',
       align: 'center',
       prop: 'mobile',
       templet: 'custom',
       slotName: 'mobile',
-      width: 150,
     },
     {
       label: '邮箱',
@@ -96,7 +94,6 @@ const contentConfig: IContentConfig = {
       prop: 'email',
       templet: 'custom',
       slotName: 'mobile',
-      width: 200,
     },
     {
       label: '状态',
@@ -105,7 +102,7 @@ const contentConfig: IContentConfig = {
       templet: 'custom',
       slotName: 'status',
     },
-    { label: '创建时间', align: 'center', prop: 'createTime', width: 180 },
+    // { label: '创建时间', align: 'center', prop: 'createTime', width: 180 },
     {
       label: '操作',
       align: 'center',
@@ -121,15 +118,15 @@ const contentConfig: IContentConfig = {
         {
           name: 'jiaru',
           type: 'success',
-          icon: "plus",
+          icon: 'plus',
           text: '加入团队',
         },
         {
           name: 'kan',
           type: 'danger',
-          icon: "UserFilled",
+          icon: 'UserFilled',
           text: '查看成员',
-        }
+        },
       ],
     },
   ],
