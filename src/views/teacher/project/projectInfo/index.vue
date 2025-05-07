@@ -347,7 +347,7 @@ const handeldInvite = async () => {
     projectId: projectId.value,
     type: 4,
     applyReason: textarea.value,
-    studentId: id,
+    studentId: studentId.value,
   }
   await ApproveAPI.startForm(params)
   ElMessage({
@@ -356,13 +356,15 @@ const handeldInvite = async () => {
   })
   dialogFormVisible.value = false
   dialogTableVisible.value = false
+  textarea.value = ''
+  studentId.value = 0
 }
-const handleOperatClick = (val, row) => {
+const handleOperatClick = (val) => {
   setTimeout(() => {
     dialogFormVisible.value = true
   }, 1000)
-
-  studentId.value = row.id
+  console.log('handleOperatClick', val.row)
+  studentId.value = val.row.id
 }
 onMounted(() => {
   getList()
