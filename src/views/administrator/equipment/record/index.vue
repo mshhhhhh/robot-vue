@@ -159,7 +159,10 @@ const handleResetClick = (queryParams) => {
 // 催还
 const handleReturnClick = async (item) => {
   console.log('item', item)
-  await ResourceAPI.remindResource(item)
+  await ResourceAPI.remindResource(item).then(() => {
+    ElMessage.success('催还成功')
+    getList()
+  })
 }
 onMounted(() => {
   getList()

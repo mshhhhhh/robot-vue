@@ -18,7 +18,7 @@ const TAPI = {
     // 学生饼图
     getPie() {
         return request({
-            url: ' /task/getPie',
+            url: '/task/getPie',
             method: 'get',
         })
     },

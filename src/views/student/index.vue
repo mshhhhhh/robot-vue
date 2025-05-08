@@ -166,6 +166,7 @@ const getBar = async () => {
     { value: res.completing, name: '进行中' },
   ]
 }
+getBar()
 // defineOptions({
 //   name: 'Dashboard',
 //   inheritAttrs: false,
