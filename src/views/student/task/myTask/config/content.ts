@@ -56,7 +56,9 @@ const contentConfig: IContentConfig = {
       label: '任务状态',
       align: 'center',
       prop: 'status',
-      width: 200
+      width: 200,
+      templet: 'custom',
+      slotName: 'gender',
     },
     // {
     //   label: '任务状态',

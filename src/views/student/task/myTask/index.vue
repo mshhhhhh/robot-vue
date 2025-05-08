@@ -25,7 +25,9 @@
       </template>
       <!-- 性别插槽 -->
       <template #gender="scope">
-        {{ scope.row[scope.prop] === 1 ? '男' : '女' }}
+        {{
+          scope.row[scope.prop] === 0 ? '未开始' : scope.row[scope.prop] === 1 ? '进行中' : '已完成'
+        }}
         <!-- <DictLabel v-model="scope.row[scope.prop]" code="gender" /> -->
       </template>
       <!-- 手机号插槽 -->
