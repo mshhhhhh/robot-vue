@@ -56,11 +56,11 @@ const TaskAPI = {
         })
     },
     // 队长分配任务
-    captainAssignTask(params) {
+    captainAssignTask(data) {
         return request({
             url: `${BASE_URL}/give`,
             method: 'post',
-            params
+            data
         })
     }
 }
