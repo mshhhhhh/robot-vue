@@ -136,6 +136,8 @@
             v-model="formData.expectedStartTime"
             type="datetime"
             placeholder="请选择预计开始时间"
+            format="YYYY-MM-DD HH:mm:ss"
+            value-format="YYYY-MM-DD HH:mm:ss"
           ></el-date-picker>
         </el-form-item>
 
@@ -145,6 +147,8 @@
             v-model="formData.endTime"
             type="datetime"
             placeholder="请选择预计结束时间"
+            format="YYYY-MM-DD HH:mm:ss"
+            value-format="YYYY-MM-DD HH:mm:ss"
           ></el-date-picker>
         </el-form-item>
       </el-form>
