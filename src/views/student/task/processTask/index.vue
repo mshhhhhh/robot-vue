@@ -268,11 +268,16 @@ const handleNext = async () => {
           nodeId: projectNodeId.value,
           studentId: personId.value,
           ...formData.value,
-        }).then((res) => {
-          console.log('创建任务成功', res)
-
-          formRef.value.resetFields() // 重置表单数据和验证状态
+        }).then(async (res) => {
+          formData.value = {
+            name: '',
+            description: '',
+            expectedStartTime: '',
+            endTime: '',
+          }
           dialogTableVisible.value = false
+          contentRef.value?.fetchPageData()
+          ElMessage.success('创建任务成功')
         })
       } else {
         console.log('表单验证失败')

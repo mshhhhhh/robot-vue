@@ -80,10 +80,14 @@ async function handleOperatClick(data: IOperatData) {
       cancelButtonText: '取消',
       type: 'warning',
     }).then(() => {
-      TaskAPI.updateStatus(data.row.id, 1).then(() => {})
+      TaskAPI.updateStatus(data.row.id, 1).then(() => {
+        contentRef.value?.fetchPageData()
+      })
     })
   } else {
-    TaskAPI.updateStatus(data.row.id, 0).then(() => {})
+    TaskAPI.updateStatus(data.row.id, 0).then(() => {
+      contentRef.value?.fetchPageData()
+    })
   }
 }
 </script>

@@ -15,7 +15,7 @@ const TaskAPI = {
     updateStatus(taskId, flag) {
         return request({
             url: `${BASE_URL}/start/${taskId}/${flag}`,
-            method: 'put',
+            method: 'post',
         })
     },
     // 队长分配任务列表

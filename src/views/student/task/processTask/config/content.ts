@@ -42,22 +42,21 @@ const contentConfig: IContentConfig = {
   cols: [
     { type: 'selection', width: 50, align: 'center' },
     { label: '编号', align: 'center', prop: 'id', show: false },
-    { label: '任务名', align: 'center', prop: 'name', width: 100 },
+    { label: '任务名', align: 'center', prop: 'name', },
     {
       label: '任务描述',
       align: 'center',
       prop: 'description',
-      width: 200
+
     },
-    { label: '项目名称', align: 'center', prop: 'projectName', width: 100, },
-    { label: '项目节点', align: 'center', prop: 'nodeName', width: 100, },
-    { label: '任务执行者', align: 'center', prop: 'studentName', width: 100, },
+    { label: '项目名称', align: 'center', prop: 'projectName', },
+    { label: '项目节点', align: 'center', prop: 'nodeName' },
+    { label: '任务执行者', align: 'center', prop: 'studentName' },
 
     {
       label: '任务状态',
       align: 'center',
       prop: 'status',
-      width: 200
     },
     // {
     //   label: '任务状态',
@@ -89,17 +88,15 @@ const contentConfig: IContentConfig = {
       label: '预计开始时间',
       align: 'center',
       prop: 'expectedStartTime',
-      templet: 'custom',
-      slotName: 'mobile',
       width: 200,
+
     },
     {
       label: '实际开始时间',
       align: 'center',
       prop: 'actualStartTime',
-      templet: 'custom',
-      slotName: 'mobile',
       width: 200,
+
     },
     {
       label: '截止时间',
@@ -112,7 +109,7 @@ const contentConfig: IContentConfig = {
       label: '操作',
       align: 'center',
       fixed: 'right',
-      width: 150,
+
       templet: 'tool',
       operat: [
         'delete'
