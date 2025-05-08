@@ -1,7 +1,7 @@
 import request from '@/utils/request'
 
 const NOTICE_BASE_URL = '/api/v1/notices'
-
+import qs from 'qs'
 const NoticeAPI = {
   /** 获取通知公告分页数据 */
   getPage(queryParams) {
@@ -9,6 +9,7 @@ const NoticeAPI = {
       url: `${NOTICE_BASE_URL}/my-page`,
       method: 'get',
       params: queryParams,
+      paramsSerializer: (params) => qs.stringify(params, { arrayFormat: 'repeat' }),
     })
   },
   /** 删除通知 */
