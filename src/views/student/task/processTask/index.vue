@@ -261,8 +261,8 @@ const handleNext = async () => {
         console.log('表单提交数据:', formData.value)
         await TaskAPI.captainAssignTask({
           projectId: projectID.value,
-          projectNodeId: projectNodeId.value,
-          personId: personId.value,
+          nodeId: projectNodeId.value,
+          studentId: personId.value,
           ...formData.value,
         }).then((res) => {
           console.log('创建任务成功', res)
