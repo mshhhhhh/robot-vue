@@ -256,8 +256,6 @@ const handleSubmit = () => {
   })
 }
 
-import dayjs from 'dayjs'
-import { set } from 'nprogress'
 const active = ref(1)
 const now = new Date()
 const projectNodes = ref([])
@@ -286,18 +284,18 @@ const handleAddItem = () => {
   formRef1.value.validate(async (valid) => {
     if (valid) {
       now.setDate(now.getDate() + 1)
-      projectNodes.value.push(form1)
+      projectNodes.value.push({ ...form1 })
       innerVisible.value = false
       ElMessage({
         message: '添加成功',
         type: 'success',
       })
       isXz.value = true
-      // setTimeout(() => {
-      //   form1.sort = ''
-      //   form1.name = ''
-      //   form1.description = ''
-      // }, 2000)
+      setTimeout(() => {
+        form1.sort = ''
+        form1.name = ''
+        form1.description = ''
+      }, 200)
     } else {
       console.log('校验不通过')
     }

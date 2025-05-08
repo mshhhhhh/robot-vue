@@ -184,8 +184,7 @@ const handleCurrentChange = (currentPage: number) => {
   getList('')
 }
 const formatStatus = (status: string | number) => {
-  console.log('status', status,statusMap[status-1])
-  return statusMap[status-1] || '未知状态'
+  return statusMap[status] || '未知状态'
 }
 const handleQueryClick = (queryParams) => {
   getList(queryParams)

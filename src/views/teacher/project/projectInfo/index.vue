@@ -282,6 +282,7 @@ const dataInfo = ref({})
 const getDetail = async () => {
   const res = await ProjectAPI.getDetail(projectId.value)
   dataInfo.value = res
+  console.log('获取详情', dataInfo.value)
 }
 // 编辑回调
 const handleUpdate = () => {

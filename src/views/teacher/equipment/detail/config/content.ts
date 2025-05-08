@@ -18,7 +18,7 @@ const contentConfig: IContentConfig = {
   },
   deleteAction: ResourceAPI.delete,
   importAction(file) {
-    return ResourceAPI.import(file);
+    return ResourceAPI.import(file)
   },
   // exportAction: UserAPI.export,
   importTemplate: ResourceAPI.template,
@@ -32,7 +32,7 @@ const contentConfig: IContentConfig = {
   toolbar: ['export'],
   defaultToolbar: ['refresh', 'filter', 'search'],
   cols: [
-    // { type: 'selection', width: 50, align: 'center' },
+    { type: 'selection', width: 50, align: 'center' },
     { label: '编号', align: 'center', prop: 'id', show: false },
     { label: '设备名称', align: 'center', prop: 'name' },
     { label: '存放位置', align: 'center', prop: 'location' },
@@ -48,11 +48,9 @@ const contentConfig: IContentConfig = {
       prop: 'isSupplies',
       templet: 'custom',
       slotName: 'status',
-
     },
     { label: '录入时间', align: 'center', prop: 'createTime' },
     { label: '更新时间', align: 'center', prop: 'updateTime' },
-
   ],
 }
 

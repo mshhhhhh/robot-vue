@@ -758,10 +758,14 @@ function handleImport() {
   console.log(importFormData.files[0])
   const formData = new FormData()
   formData.append('file', importFormData.files[0].raw)
+  const token = localStorage.getItem('access_token')
 
   // 替换成你自己的上传接口地址
   fetch('http://121.36.211.137:8990/api/v1/resource/import', {
     method: 'POST',
+    headers: {
+      Authorization: token, // 如果你的后端用的是 Bearer token
+    },
     body: formData,
   })
     .then((res) => res.json())

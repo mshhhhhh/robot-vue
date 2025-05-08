@@ -160,35 +160,39 @@ const handleApprove = (id) => {
     cancelButtonText: '取消',
     type: 'warning',
   }).then(async () => {
-    const res = await ApproveAPI.approveForm(id)
-    console.log('审批通过', res)
-    if (res.code === 200) {
-      ElMessage({
-        type: 'success',
-        message: '审批通过成功',
+    await ApproveAPI.approveForm(id)
+      .then(() => {
+        ElMessage({
+          type: 'success',
+          message: '审批通过成功',
+        })
+        getList('')
       })
-      getList('')
-    } else {
-      ElMessage({
-        type: 'info',
-        message: '审批通过失败',
+      .catch(() => {
+        ElMessage({
+          type: 'info',
+          message: '审批通过失败',
+        })
       })
-    }
   })
 }
 const handelDelect = async () => {
-  const res = await ApproveAPI.refuseForm(approveId.value)
-  if (res.code === 200) {
-    ElMessage({
-      type: 'success',
-      message: '审批拒绝成功',
+  await ApproveAPI.refuseForm(approveId.value, data.textarea)
+    .then(() => {
+      dialogFormVisible.value = false
+      data.textarea = ''
+      ElMessage({
+        type: 'success',
+        message: '审批拒绝成功',
+      })
+      getList('')
     })
-  } else {
-    ElMessage({
-      type: 'info',
-      message: '审批拒绝失败',
+    .catch(() => {
+      ElMessage({
+        type: 'info',
+        message: '审批拒绝失败',
+      })
     })
-  }
 }
 const handleReject = (id) => {
   dialogFormVisible.value = true

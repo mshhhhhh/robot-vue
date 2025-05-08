@@ -32,7 +32,7 @@ const contentConfig: IContentConfig = {
   toolbar: ['export'],
   defaultToolbar: ['refresh', 'filter', 'search'],
   cols: [
-    // { type: 'selection', width: 50, align: 'center' },
+    { type: 'selection', width: 50, align: 'center' },
     { label: '编号', align: 'center', prop: 'id', show: false },
     { label: '设备名称', align: 'center', prop: 'name' },
     { label: '存放位置', align: 'center', prop: 'location' },

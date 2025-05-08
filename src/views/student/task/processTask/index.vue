@@ -70,7 +70,13 @@
         <el-table-column prop="description" label="节点描述" />
         <el-table-column label="操作">
           <template #default="scope">
-            <el-button link type="primary" size="small" @click.prevent="xuanze(scope.row)">
+            <el-button
+              link
+              type="primary"
+              size="small"
+              @click.prevent="xuanze(scope.row)"
+              :disabled="isXz"
+            >
               选择
             </el-button>
           </template>
@@ -79,7 +85,7 @@
     </div>
     <div v-if="active === 3">
       <el-table :data="personData">
-        <el-table-column property="username" label="学号" />
+        <!-- <el-table-column property="username" label="学号" /> -->
         <el-table-column property="name" label="姓名" />
         <el-table-column property="email" label="邮箱" />
         <el-table-column property="mobile" label="手机号" />
@@ -99,7 +105,13 @@
         </el-table-column>
         <el-table-column label="操作">
           <template #default="scope">
-            <el-button link type="primary" size="small" @click.prevent="xuanze(scope.row)">
+            <el-button
+              link
+              type="primary"
+              size="small"
+              @click.prevent="xuanze(scope.row)"
+              :disabled="isXz"
+            >
               选择
             </el-button>
           </template>
@@ -230,7 +242,7 @@ const rules = {
   endTime: [{ required: true, message: '请选择预计结束时间', trigger: 'change' }],
 }
 const formRef = ref(null)
-const handleNext = () => {
+const handleNext = async () => {
   ++active.value
   isXz.value = false
   if (active.value === 2) {
@@ -241,8 +253,9 @@ const handleNext = () => {
     getPersonList()
   }
   // 任务fenfen
-  if (active.value === 4) {
+  if (active.value === 5) {
     // 创建任务接口
+    // await nextTick()
     formRef.value.validate(async (valid) => {
       if (valid) {
         console.log('表单提交数据:', formData.value)

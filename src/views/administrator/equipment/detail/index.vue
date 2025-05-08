@@ -47,7 +47,6 @@ import contentConfig from './config/content' //获取表格配置
 import searchConfig from './config/search'
 import editModalConfig from './config/edit'
 import addModalConfig from './config/add'
-import { log } from 'node:console'
 const {
   searchRef,
   contentRef,

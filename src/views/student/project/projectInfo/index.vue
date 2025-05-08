@@ -41,7 +41,11 @@
 
           <div class="content-bottom" style="z-index: 9999">
             <el-button type="primary" plain @click="handleClick('detail', item.id)">详情</el-button>
-            <el-button type="success" plain @click="handleClick('add', item.id)"
+            <el-button
+              type="success"
+              plain
+              @click="handleClick('add', item.id)"
+              :disabled="item.status !== 0"
               >加入项目</el-button
             >
           </div>
@@ -159,11 +163,14 @@ const handleClick = (val, val1) => {
       inputPattern: /^.+$/,
       inputErrorMessage: '申请理由不能为空',
     }).then(async ({ value }) => {
-      await ApproveAPI.startForm({ type: 3, projectId: projectId.value, applyReason: value })
-      ElMessage({
-        type: 'success',
-        message: '申请成功',
-      })
+      await ApproveAPI.startForm({ type: 3, projectId: projectId.value, applyReason: value }).then(
+        () => {
+          ElMessage({
+            type: 'success',
+            message: '申请成功',
+          })
+        },
+      )
     })
   }
 }
@@ -194,7 +201,10 @@ const getList = async () => {
     status: status.value,
   }
   const res = await ProjectAPI.getPage(params)
-  dataList.value = res.list
+  dataList.value = res.list.map((item) => ({
+    ...item,
+    joined: false,
+  }))
   data.total = res.total
 }
 

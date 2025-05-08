@@ -16,25 +16,25 @@ const searchConfig: ISearchConfig = {
       },
     },
 
-    {
-      type: 'select',
-      label: '状态',
-      prop: 'isRead',
-      attrs: {
-        placeholder: '全部',
-        clearable: true,
-        style: {
-          width: '100px',
-        },
-      },
-      options: [
-        { label: '已读', value: 1 },
-        { label: '未读', value: 0 },
-      ],
-    },
+    // {
+    //   type: 'select',
+    //   label: '状态',
+    //   prop: 'isRead',
+    //   attrs: {
+    //     placeholder: '全部',
+    //     clearable: true,
+    //     style: {
+    //       width: '100px',
+    //     },
+    //   },
+    //   options: [
+    //     { label: '已读', value: 1 },
+    //     { label: '未读', value: 0 },
+    //   ],
+    // },
     {
       type: 'date-picker',
-      label: '创建时间',
+      label: '发布时间',
       prop: 'times',
       attrs: {
         type: 'daterange',
@@ -47,7 +47,6 @@ const searchConfig: ISearchConfig = {
         },
       },
     },
-
-  ]
+  ],
 }
 export default searchConfig

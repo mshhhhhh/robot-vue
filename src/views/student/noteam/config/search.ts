@@ -32,23 +32,21 @@ const searchConfig: ISearchConfig = {
         { label: '禁用', value: 0 },
       ],
     },
-    {
-      type: 'date-picker',
-      label: '创建时间',
-      prop: 'times',
-      attrs: {
-        type: 'daterange',
-        'range-separator': '~',
-        'start-placeholder': '开始时间',
-        'end-placeholder': '截止时间',
-        'value-format': 'YYYY-MM-DD',
-        style: {
-          width: '240px',
-        },
-      },
-    },
-
-
-  ]
+    // {
+    //   type: 'date-picker',
+    //   label: '创建时间',
+    //   prop: 'times',
+    //   attrs: {
+    //     type: 'daterange',
+    //     'range-separator': '~',
+    //     'start-placeholder': '开始时间',
+    //     'end-placeholder': '截止时间',
+    //     'value-format': 'YYYY-MM-DD',
+    //     style: {
+    //       width: '240px',
+    //     },
+    //   },
+    // },
+  ],
 }
 export default searchConfig

@@ -21,8 +21,8 @@
           v-if="data.dataList.length"
           style="margin-bottom: 10px"
         >
-          <div class="card-header">{{ formatStatus(item.status) }}</div>
           <div class="content">
+            <div class="card-header">{{ formatStatus(item.status) }}</div>
             <el-popover placement="right" :width="400">
               <template #reference>
                 <div class="left">
@@ -94,7 +94,7 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import usePage from '@/components/CURD/usePage'
 import searchConfig from './config/search'
 import ApproveAPI from '@/api/approve'
-const { searchRef, handleResetClick } = usePage()
+const { searchRef } = usePage()
 const activeName = ref('')
 const dialogFormVisible = ref(false)
 const approveId = ref(0)
@@ -152,39 +152,44 @@ const handleApprove = (id) => {
     cancelButtonText: '取消',
     type: 'warning',
   }).then(async () => {
-    const res = await ApproveAPI.approveForm(id)
-    console.log('审批通过', res)
-    if (res.code === 200) {
-      ElMessage({
-        type: 'success',
-        message: '审批通过成功',
+    await ApproveAPI.approveForm(id)
+      .then((res) => {
+        ElMessage({
+          type: 'success',
+          message: '审批通过成功',
+        })
+        getList('')
       })
-      getList('')
-    } else {
-      ElMessage({
-        type: 'info',
-        message: '审批通过失败',
+      .catch((err) => {
+        ElMessage({
+          type: 'info',
+          message: '审批通过失败',
+        })
       })
-    }
   })
 }
 const handelDelect = async () => {
-  const res = await ApproveAPI.refuseForm(approveId.value)
-  if (res.code === 200) {
-    ElMessage({
-      type: 'success',
-      message: '审批拒绝成功',
+  await ApproveAPI.refuseForm(approveId.value, data.textarea)
+    .then((res) => {
+      ElMessage({
+        type: 'success',
+        message: '审批拒绝成功',
+      })
+      getList('')
     })
-  } else {
-    ElMessage({
-      type: 'info',
-      message: '审批拒绝失败',
+    .catch((err) => {
+      ElMessage({
+        type: 'info',
+        message: '审批拒绝失败',
+      })
     })
-  }
 }
 const handleReject = (id) => {
   dialogFormVisible.value = true
   approveId.value = id
+}
+const handleResetClick = (queryParams) => {
+  getList(queryParams)
 }
 onMounted(() => {
   getList('')
@@ -199,12 +204,12 @@ onMounted(() => {
   margin: 20px;
   padding: 10px;
   background-color: #fff;
-  position: relative;
+
   .content {
     display: flex;
     width: 100%;
     height: 120px;
-
+    position: relative;
     img {
       width: 100px;
       height: 100px;
@@ -228,8 +233,8 @@ onMounted(() => {
 }
 .card-header {
   position: absolute;
-  top: 0;
-  left: 0;
+  top: -20px;
+  left: -20px;
   background-color: #c7e8fa;
   color: #4080ff;
   border-radius: 5px;

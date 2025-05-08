@@ -43,8 +43,8 @@ const contentConfig: IContentConfig = {
     { type: 'selection', width: 50, align: 'center' },
     { label: '编号', align: 'center', prop: 'id', width: 100, show: false },
     { label: '通知标题', align: 'center', prop: 'title' },
-    { label: '发布人姓名', align: 'center', prop: 'publisherName' },
-    { label: '发布时间', align: 'center', prop: 'publishTime' },
+    { label: '发布人姓名', align: 'center', prop: 'createName' },
+    { label: '发布时间', align: 'center', prop: 'createTime' },
     { label: '通知内容', align: 'center', prop: 'content' },
     {
       label: '操作',

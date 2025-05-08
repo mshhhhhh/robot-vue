@@ -45,7 +45,7 @@ const contentConfig: IContentConfig = {
   cols: [
     { type: 'selection', width: 50, align: 'center' },
     { label: '编号', align: 'center', prop: 'id', width: 100, show: false },
-    // { label: '用户名', align: 'center', prop: 'username' },
+    { label: '用户名', align: 'center', prop: 'username' },
     { label: '头像', align: 'center', prop: 'avatar', templet: 'image' },
     { label: '姓名', align: 'center', prop: 'name' },
     {
