@@ -269,6 +269,7 @@
                       :icon="item"
                       size="small"
                       link
+                      :disabled="scope.row.actualStartTime"
                       @click="
                         handleOperat({
                           name: item,

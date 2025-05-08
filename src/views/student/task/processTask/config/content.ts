@@ -109,10 +109,11 @@ const contentConfig: IContentConfig = {
       label: '操作',
       align: 'center',
       fixed: 'right',
-
+      width: 150,
       templet: 'tool',
       operat: [
-        'delete'
+        'delete',
+
       ],
     },
   ],
