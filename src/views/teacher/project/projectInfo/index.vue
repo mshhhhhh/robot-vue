@@ -290,6 +290,7 @@ const handleUpdate = () => {
 }
 // 新增项目
 const handleAdd = () => {
+  console.log('新增', isShow.value)
   type.value = 'add'
   isShow.value = true
 }

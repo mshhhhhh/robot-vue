@@ -1,5 +1,11 @@
 <template>
-  <el-dialog v-model="props.show" title="成员信息" width="800" v-if="props.type === 'detail'">
+  <el-dialog
+    v-model="props.show"
+    title="成员信息"
+    width="800"
+    v-if="props.type === 'detail'"
+    :before-close="handleClose"
+  >
     <div>
       <el-table :data="props.data">
         <el-table-column property="username" label="学号" />
@@ -53,6 +59,7 @@
     :title="props.type === 'edit' ? '修改项目信息' : '新增项目信息'"
     width="800"
     v-if="props.type === 'edit' || props.type === 'add'"
+    :before-close="handleClose"
   >
     <div>
       <el-form :model="form" :rules="rules" ref="formRef">
@@ -75,7 +82,12 @@
       </div>
     </template>
   </el-dialog>
-  <el-dialog v-model="props.show" width="800" v-if="props.type === 'start'">
+  <el-dialog
+    v-model="props.show"
+    width="800"
+    v-if="props.type === 'start'"
+    :before-close="handleClose"
+  >
     <el-steps :space="2000" :active="active" finish-status="success" align-center>
       <el-step title="选择队长" />
       <el-step title="设置项目节点" />
@@ -124,7 +136,13 @@
         </el-table-column>
       </el-table>
       <el-button class="mt-4" style="width: 100%" @click="onAddItem"> 添加项目节点 </el-button>
-      <el-dialog v-model="innerVisible" width="500" title="输入节点信息" append-to-body>
+      <el-dialog
+        v-model="innerVisible"
+        width="500"
+        title="输入节点信息"
+        append-to-body
+        :before-close="handleClose"
+      >
         <div>
           <el-form :model="form1" :rules="rules1" ref="formRef1">
             <el-form-item label="节点序号" prop="sort">
