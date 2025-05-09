@@ -150,7 +150,8 @@
                 </div>
                 <!-- 提交按钮 -->
                 <el-form-item>
-                  <el-button type="primary" class="w-full" @click="submitForm">提交</el-button>
+                  <el-button type="primary" style="width: 48%" @click="submitForm">提交</el-button>
+                  <el-button type="primary" style="width: 48%" @click="back">返回</el-button>
                 </el-form-item>
               </el-form>
             </div>
@@ -390,6 +391,9 @@ function submitForm() {
       })
     }
   })
+}
+const back = () => {
+  location.reload()
 }
 onMounted(() => {
   getCaptcha()

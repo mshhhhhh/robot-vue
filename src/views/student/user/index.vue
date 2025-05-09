@@ -59,6 +59,10 @@ import type { IObject, IOperatData } from '@/components/CURD/types'
 import contentConfig from './config/content' //获取表格配置
 import searchConfig from './config/search'
 import editModalConfig from './config/edit'
+// import router from '@/router'
+import { useRouter } from 'vue-router'
+import { set } from 'nprogress'
+const router = useRouter()
 const {
   searchRef,
   contentRef,
@@ -108,10 +112,15 @@ const handleToolbarClick = (name: string) => {
     cancelButtonText: '取消',
     type: 'warning',
   }).then(async () => {
-    await UserAPI.quitTeam()
-    ElMessage({
-      type: 'success',
-      message: ' 退出成功',
+    await UserAPI.quitTeam().then(() => {
+      ElMessage({
+        type: 'success',
+        message: ' 退出成功',
+      })
+      localStorage.removeItem('access_token')
+      setTimeout(() => {
+        router.push('/login')
+      }, 500)
     })
   })
 }
