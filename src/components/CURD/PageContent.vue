@@ -294,6 +294,11 @@
                     :type="item.type ?? 'primary'"
                     size="small"
                     link
+                    :disabled="
+                      (scope.row.status === 0 && item.name === 'end') ||
+                      (scope.row.status === 1 && item.name === 'start') ||
+                      scope.row.status === 2
+                    "
                     @click="
                       handleOperat({
                         name: item.name,
