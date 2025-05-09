@@ -6,7 +6,7 @@
       </div>
     </div>
   </div>
-  <el-dialog v-model="dialogVisible" fullscreen top="40vh" width="70%" draggable>
+  <el-dialog v-model="dialogVisible" fullscreen top="40vh" width="70%" draggable   :before-close="handleClose">
     <!-- 搜索组件 -->
     <page-search
       ref="searchRef"
@@ -99,7 +99,7 @@
         </el-tab-pane>
       </el-tabs>
     </div>
-    <el-dialog v-model="dialogFormVisible" title="拒绝" width="500">
+    <el-dialog v-model="dialogFormVisible" title="拒绝" width="500"   :before-close="handleClose1">
       <el-input v-model="data.textarea" :rows="2" type="textarea" placeholder="请输入拒绝理由" />
       <template #footer>
         <div class="dialog-footer">
@@ -142,6 +142,12 @@ const cardList = [
 const dialogVisible = ref(false)
 const flagType = ref('0')
 const Title = ref('')
+const handleClose = () => {
+  dialogVisible.value = false
+}
+const handleClose1 = () => {
+  dialogFormVisible.value = false
+}
 const handleClick = (title: string) => {
   console.log(title)
   Title.value = title

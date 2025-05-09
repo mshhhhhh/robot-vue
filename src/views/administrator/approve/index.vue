@@ -85,7 +85,7 @@
       </el-tab-pane>
     </el-tabs>
   </div>
-  <el-dialog v-model="dialogFormVisible" title="删除" width="500">
+  <el-dialog v-model="dialogFormVisible" title="删除" width="500" :before-close="handleClose">
     <el-input v-model="data.textarea" :rows="2" type="textarea" placeholder="请输入拒绝理由" />
     <template #footer>
       <div class="dialog-footer">
@@ -175,6 +175,9 @@ const handleApprove = (id) => {
         })
       })
   })
+}
+const handleClose = () => {
+  dialogFormVisible.value = false
 }
 const handelDelect = async () => {
   await ApproveAPI.refuseForm(approveId.value, data.textarea)

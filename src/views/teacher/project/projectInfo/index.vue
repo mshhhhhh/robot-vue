@@ -100,7 +100,12 @@
     @close="handleClose"
     @update="handleUpdate"
   />
-  <el-dialog v-model="dialogTableVisible" title="邀请项目成员" width="1400">
+  <el-dialog
+    v-model="dialogTableVisible"
+    title="邀请项目成员"
+    width="1400"
+    :before-close="handleClose1"
+  >
     <page-content
       ref="contentRef"
       :content-config="contentConfig"
@@ -128,7 +133,7 @@
       </template>
     </page-content>
   </el-dialog>
-  <el-dialog v-model="dialogFormVisible" title="邀请" width="500">
+  <el-dialog v-model="dialogFormVisible" title="邀请" width="500" :before-close="handleClose2">
     <el-input v-model="textarea" :rows="2" type="textarea" placeholder="请输入邀请理由" />
     <template #footer>
       <div class="dialog-footer">
@@ -367,6 +372,12 @@ const handleOperatClick = (val) => {
   }, 1000)
   console.log('handleOperatClick', val.row)
   studentId.value = val.row.id
+}
+const handleClose1 = () => {
+  dialogTableVisible.value = false
+}
+const handleClose2 = () => {
+  dialogFormVisible.value = false
 }
 onMounted(() => {
   getList()

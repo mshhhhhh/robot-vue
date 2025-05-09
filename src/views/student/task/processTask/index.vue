@@ -34,7 +34,7 @@
       </template>
     </page-modal>
   </div>
-  <el-dialog v-model="dialogTableVisible">
+  <el-dialog v-model="dialogTableVisible" :before-close="handleClose">
     <el-steps :space="600" :active="active" finish-status="success" align-center>
       <el-step title="选择项目" />
       <el-step title="选择项目节点" />
@@ -181,7 +181,9 @@ const {
   handleSubmitClick,
   handleFilterChange,
 } = usePage()
-
+const handleClose = () => {
+  dialogTableVisible.value = false
+}
 // 其他操作列
 const dialogTableVisible = ref(false)
 const active = ref(1)

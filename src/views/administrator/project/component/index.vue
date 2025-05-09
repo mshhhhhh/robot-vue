@@ -1,5 +1,11 @@
 <template>
-  <el-dialog v-model="props.show" title="成员信息" width="800" v-if="props.type === 'detail'">
+  <el-dialog
+    v-model="props.show"
+    title="成员信息"
+    width="800"
+    v-if="props.type === 'detail'"
+    :before-close="handleClose"
+  >
     <div>
       <el-table :data="props.data">
         <el-table-column property="username" label="学号" />

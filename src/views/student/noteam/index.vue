@@ -50,7 +50,7 @@
       </template>
     </page-modal>
   </div>
-  <el-dialog v-model="dialogTableVisible" title="成员信息" width="800">
+  <el-dialog v-model="dialogTableVisible" title="成员信息" width="800" :before-close="handleClose">
     <el-table :data="gridData">
       <el-table-column property="name" label="姓名" />
       <el-table-column property="gender" label="性别">
@@ -158,6 +158,9 @@ const handleToolbarClick = (name: string) => {
       message: ' 退出成功',
     })
   })
+}
+const handleClose = () => {
+  dialogTableVisible.value = false
 }
 </script>
 

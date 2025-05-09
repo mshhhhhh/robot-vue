@@ -1,5 +1,11 @@
 <template>
-  <el-dialog v-model="props.show" title="成员信息" width="800" v-if="props.type === 'detail'">
+  <el-dialog
+    v-model="props.show"
+    title="成员信息"
+    width="800"
+    v-if="props.type === 'detail'"
+    :before-close="handleClose"
+  >
     <div>
       <el-table :data="props.data">
         <el-table-column property="username" label="学号" />
@@ -53,6 +59,7 @@
     :title="props.type === 'edit' ? '修改项目信息' : '新增项目信息'"
     width="800"
     v-if="props.type === 'edit' || props.type === 'add'"
+    :before-close="handleClose"
   >
     <div>
       <el-form :model="form" :rules="rules" ref="formRef">
@@ -75,7 +82,12 @@
       </div>
     </template>
   </el-dialog>
-  <el-dialog v-model="props.show" width="800" v-if="props.type === 'start'">
+  <el-dialog
+    v-model="props.show"
+    width="800"
+    v-if="props.type === 'start'"
+    :before-close="handleClose"
+  >
     <el-steps
       style="max-width: 600px"
       :space="200"
