@@ -476,6 +476,7 @@ import ExcelJS from 'exceljs'
 import { reactive, ref } from 'vue'
 import type { IContentConfig, IObject, IOperatData } from './types'
 import UserAPI from '@/api/user'
+import { status } from 'nprogress'
 // 定义接收的属性
 const props = defineProps<{
   contentConfig: IContentConfig
@@ -902,7 +903,7 @@ function handleOperat(data: IOperatData) {
 function handleModify(field: string, value: boolean | string | number, row: Record<string, any>) {
   console.log('修改', field, value, row)
 
-  UserAPI.updateStatus(row.id, value).then(() => {
+  UserAPI.updateStatus(row.id, { status: value }).then(() => {
     ElMessage.success('修改成功')
     handleRefresh(true)
   })

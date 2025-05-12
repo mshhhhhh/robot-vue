@@ -1,4 +1,5 @@
 import request from '@/utils/request'
+import { status } from 'nprogress'
 import qs from 'qs'
 const USER_BASE_URL = '/api/v1/users'
 
@@ -255,12 +256,12 @@ const UserAPI = {
   },
   // 修改状态
   updateStatus(userId, params) {
-    console.log('updateStatus', userId, params)
+    // console.log('updateStatus', userId, params)
 
     return request({
       url: `${USER_BASE_URL}/${userId}/status`,
       method: 'patch',
-      data: params,
+      params,
     })
   },
 }
