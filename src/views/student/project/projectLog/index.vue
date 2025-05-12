@@ -41,6 +41,13 @@
 
           <div class="content-bottom" style="z-index: 9999">
             <el-button type="primary" plain @click="handleClick('detail', item.id)">详情</el-button>
+            <el-button
+              type="success"
+              plain
+              @click="handleClick('tui', item.id)"
+              :disabled="item.status !== 0"
+              >退出项目</el-button
+            >
           </div>
         </div>
       </el-card>
@@ -149,7 +156,23 @@ const handleClick = (val, val1) => {
     type.value = 'detail'
     getPersonList()
   }
+  if (val === 'tui') {
+    console.log('tuiProject', val1)
+    ElMessageBox.confirm('确认退出该项目吗？')
+      .then(() => {
+        ProjectAPI.quitProject(val1)
+          .then(() => {
+            console.log('退出成功')
+            getList()
+          })
+          .catch((err) => {
+            console.log('退出失败', err)
+          })
+      })
+      .catch(() => {})
+  }
 }
+
 const handleClose = () => {
   isShow.value = false
 }

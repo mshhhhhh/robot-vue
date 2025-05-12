@@ -41,7 +41,9 @@
           </div>
 
           <div class="content-bottom" style="z-index: 9999">
-            <el-button type="primary" plain @click="handleClick('detail', item.id)">详情</el-button>
+            <el-button type="primary" plain @click="handleClick('detail', item.id, item.status)"
+              >详情</el-button
+            >
             <el-button
               type="info"
               plain
@@ -94,6 +96,7 @@
   <PopUp
     :show="isShow"
     :type="type"
+    :status="statusp"
     :data="detailList"
     :id="projectId"
     :dataInfo="dataInfo"
@@ -222,8 +225,10 @@ const type = ref('')
 const isShow = ref(false)
 const dataList = ref([])
 const projectId = ref(0)
-const handleClick = (val, val1) => {
+const statusp = ref('')
+const handleClick = (val, val1, val2) => {
   projectId.value = val1
+  statusp.value = val2
   console.log('startProject', val1)
   if (val === 'detail') {
     isShow.value = true

@@ -26,7 +26,8 @@
             </span>
           </template>
         </el-table-column>
-        <el-table-column label="操作">
+
+        <el-table-column label="操作" width="200">
           <template #default="scope">
             <el-popover placement="left-start" width="600" trigger="click">
               <template #reference>
@@ -44,6 +45,9 @@
                 </el-table-column>
               </el-table>
             </el-popover>
+            <el-button type="text" @click="handledelete(scope.row)" :disabled="props.status !== 0"
+              >移出项目</el-button
+            >
           </template>
         </el-table-column>
       </el-table>
@@ -176,6 +180,7 @@
 <script lang="ts" setup>
 import { reactive, ref } from 'vue'
 import ProjectAPI from '@/api/project'
+import { number } from 'echarts'
 const props = defineProps({
   show: {
     type: Boolean,
@@ -206,8 +211,11 @@ const props = defineProps({
     type: String,
     default: '',
   },
+  status: {
+    type: number,
+    default: 0,
+  },
 })
-console.log('props', props.data)
 
 const aa = ref([
   {
@@ -273,7 +281,21 @@ const handleSubmit = () => {
     }
   })
 }
-
+const handledelete = (row) => {
+  ProjectAPI.deleteMember(props.id, row.id)
+    .then((res) => {
+      console.log(res)
+      ElMessage({
+        message: '移出成功',
+        type: 'success',
+      })
+      emit('update')
+      handleClose()
+    })
+    .catch((err) => {
+      console.log('err', err)
+    })
+}
 const active = ref(1)
 const now = new Date()
 const projectNodes = ref([])
