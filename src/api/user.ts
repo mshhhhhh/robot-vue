@@ -253,6 +253,16 @@ const UserAPI = {
       data: data,
     })
   },
+  // 修改状态
+  updateStatus(userId, params) {
+    console.log('updateStatus', userId, params)
+
+    return request({
+      url: `${USER_BASE_URL}/${userId}/status`,
+      method: 'patch',
+      data: params,
+    })
+  },
 }
 
 export default UserAPI

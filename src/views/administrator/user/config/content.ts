@@ -31,78 +31,13 @@ const contentConfig: IContentConfig = {
     console.log('importsAction', data)
     return Promise.resolve()
   },
-  exportsAction: async function (params) {
-    // 模拟获取到的是全量数据
-    // const res = await UserAPI.getPage(params);
-    // console.log("exportsAction", res.list);
-    //模拟接口获取全部数据
-    const res = {
-      list: [
-        {
-          id: '1',
-          username: '20030501',
-          avatar: 'https://foruda.gitee.com/images/1723603502796844527/03cdca2a_716974.gif',
-          nickname: '王五',
-          gender: 1,
-          roleNames: '老师',
-          mobile: '18812345678',
-          email: '2963583735@qq.com',
-          status: 0,
-          createTime: '2019/10/10 13:41',
-        },
-        {
-          id: '2',
-          username: '20030502',
-          avatar: 'https://foruda.gitee.com/images/1723603502796844527/03cdca2a_716974.gif',
-          nickname: '张三',
-          gender: 1,
-          roleNames: '老师',
-          mobile: '18812345679',
-          email: '2963583738@qq.com',
-          status: 0,
-          createTime: '2019/10/10 13:41',
-        },
-        {
-          id: '3',
-          username: '20030503',
-          avatar: 'https://foruda.gitee.com/images/1723603502796844527/03cdca2a_716974.gif',
-          nickname: '李四',
-          gender: 1,
-          roleNames: '学生',
-          mobile: '18812345677',
-          email: '2963583732@qq.com',
-          status: 0,
-          createTime: '2019/10/10 13:41',
-        },
-        {
-          id: '4',
-          username: '20030504',
-          avatar: 'https://foruda.gitee.com/images/1723603502796844527/03cdca2a_716974.gif',
-          nickname: '啊啊',
-          gender: 0,
-          roleNames: '学生',
-          mobile: '18812345671',
-          email: '2963583731@qq.com',
-          status: 1,
-          createTime: '2019/10/10 13:41',
-        },
-        {
-          id: '5',
-          username: '20030505',
-          avatar: 'https://foruda.gitee.com/images/1723603502796844527/03cdca2a_716974.gif',
-          nickname: '额嗯',
-          gender: 1,
-          roleNames: '队长',
-          mobile: '18812345670',
-          email: '2963583730@qq.com',
-          status: 0,
-          createTime: '2019/10/10 13:41',
-        },
-      ],
-      total: 3,
-    }
-    return res.list
-  },
+  // exportsAction: async function (params) {
+  //   // 模拟获取到的是全量数据
+  //   // const res = await UserAPI.getPage(params);
+  //   // console.log("exportsAction", res.list);
+  //   //模拟接口获取全部数据
+  //   // return res.list
+  // },
   pk: 'id',
   toolbar: ['delete', 'export'],
   defaultToolbar: ['refresh', 'filter', 'search'],
@@ -166,8 +101,10 @@ const contentConfig: IContentConfig = {
       label: '状态',
       align: 'center',
       prop: 'status',
-      templet: 'custom',
-      slotName: 'status',
+      templet: 'switch',
+      activeText: '启用',
+      inactiveText: '禁用',
+      activeValue: 1,
     },
     { label: '创建时间', align: 'center', prop: 'createTime', width: 180 },
     {

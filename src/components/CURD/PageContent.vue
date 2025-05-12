@@ -205,7 +205,6 @@
                   :active-text="col.activeText ?? ''"
                   :inactive-text="col.inactiveText ?? ''"
                   :validate-event="false"
-                  :disabled="!hasAuth(`${contentConfig.pageName}:modify`)"
                   @change="
                     pageData.length > 0 && handleModify(col.prop, scope.row[col.prop], scope.row)
                   "
@@ -476,7 +475,7 @@ import {
 import ExcelJS from 'exceljs'
 import { reactive, ref } from 'vue'
 import type { IContentConfig, IObject, IOperatData } from './types'
-
+import UserAPI from '@/api/user'
 // 定义接收的属性
 const props = defineProps<{
   contentConfig: IContentConfig
@@ -901,15 +900,21 @@ function handleOperat(data: IOperatData) {
 
 // 属性修改
 function handleModify(field: string, value: boolean | string | number, row: Record<string, any>) {
-  if (props.contentConfig.modifyAction) {
-    props.contentConfig.modifyAction({
-      [pk]: row[pk],
-      field: field,
-      value: value,
-    })
-  } else {
-    ElMessage.error('未配置modifyAction')
-  }
+  console.log('修改', field, value, row)
+
+  UserAPI.updateStatus(row.id, value).then(() => {
+    ElMessage.success('修改成功')
+    handleRefresh(true)
+  })
+  // if (props.contentConfig.modifyAction) {
+  //   props.contentConfig.modifyAction({
+  //     [pk]: row[pk],
+  //     field: field,
+  //     value: value,
+  //   })
+  // } else {
+  //   ElMessage.error('未配置modifyAction')
+  // }
 }
 
 // 分页切换

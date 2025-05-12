@@ -155,6 +155,7 @@
     </div>
     <template #footer>
       <div class="dialog-footer">
+        <el-button type="primary" @click="handlePrev" :disabled="active === 1">上一步 </el-button>
         <el-button type="primary" @click="handleNext" :disabled="!isXz && !formData.name"
           >下一步
         </el-button>
@@ -285,6 +286,12 @@ const handleNext = async () => {
         console.log('表单验证失败')
       }
     })
+  }
+}
+const handlePrev = () => {
+  if (active.value > 1) {
+    active.value--
+    isXz.value = false
   }
 }
 </script>
